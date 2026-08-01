@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EA FC Mobile Hub - Utility Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>EA FC Mobile Hub - Utility & Neon Arcade</title>
   <style>
     :root {
       --bg: #090a0f;
@@ -19,6 +19,10 @@
       --muted: #94a3b8;
       --input-bg: #1a1d29;
       --cyan: #06b6d4;
+      --neon-blue: #00f0ff;
+      --neon-red: #ff0055;
+      --neon-glow-blue: rgba(0, 240, 255, 0.4);
+      --neon-glow-red: rgba(255, 0, 85, 0.4);
     }
 
     * { 
@@ -27,6 +31,7 @@
       padding: 0; 
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body { 
@@ -41,7 +46,7 @@
 
     .app { 
       width: 100%; 
-      max-width: 1100px; /* Expands gracefully on desktops and laptops */
+      max-width: 1100px; 
       position: relative;
     }
 
@@ -227,6 +232,7 @@
     input, select { 
       width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); 
       color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; outline: none; 
+      user-select: text;
     }
     input:focus, select:focus { border-color: var(--gold); }
 
@@ -255,14 +261,10 @@
       gap: 12px;
     }
     @media (min-width: 640px) {
-      .squad-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .squad-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 950px) {
-      .squad-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .squad-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .p-row-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; }
@@ -280,34 +282,125 @@
       padding: 12px 16px; margin-top: 14px; font-size: 0.82rem; color: var(--gold); font-weight: 800; display: flex; justify-content: space-between; 
     }
 
-    /* QUIZ STYLES */
-    .quiz-opt { 
-      width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text); 
-      padding: 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-align: left; margin-bottom: 10px; cursor: pointer; 
+    /* NEON ARCADE GENERAL */
+    .arcade-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .arcade-btn {
+      flex: 1;
+      min-width: 120px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
       transition: all 0.2s ease;
     }
-    .quiz-opt:hover { border-color: var(--gold); }
-    .quiz-opt.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--green); color: var(--green); }
-    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--red); color: var(--red); }
-
-    /* REPAIR BANNER */
-    .repair-box {
-      background: rgba(239, 68, 68, 0.1); border: 1px solid var(--red); border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 16px;
-    }
-    .repair-btn {
-      background: var(--gold); color: #000; font-weight: 900; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; font-size: 0.9rem;
+    .arcade-btn.active {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-glow-blue);
+      background: var(--card-bg);
     }
 
-    /* PENALTY GAME STYLES */
-    .pen-canvas-wrap {
-      position: relative; width: 100%; height: 300px; background: #152315; border: 2px solid var(--card-border); border-radius: 14px; overflow: hidden; margin-bottom: 14px;
+    /* AIR HOCKEY CANVAS CONTAINER & OVERLAY */
+    .hockey-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 520px;
+      margin: 0 auto;
+      background: #000;
+      border: 2px solid var(--neon-blue);
+      border-radius: 16px;
+      box-shadow: 0 0 20px var(--neon-glow-blue);
+      overflow: hidden;
+      touch-action: none;
     }
-    #pen-canvas { width: 100%; height: 100%; display: block; }
-    .diff-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .diff-btn {
-      background: var(--input-bg); border: 1px solid var(--card-border); color: var(--muted); padding: 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; text-align: center;
+    #hockey-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    .diff-btn.active { border-color: var(--gold); color: var(--gold); background: var(--card-bg); }
+    .hockey-score-overlay {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+    .p1-score { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-glow-blue); }
+    .p2-score { color: var(--neon-red); text-shadow: 0 0 8px var(--neon-glow-red); }
+
+    .hockey-start-screen {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 20px;
+      text-align: center;
+    }
+    .hockey-start-btn {
+      background: linear-gradient(135deg, var(--neon-blue), #0088ff);
+      color: #000;
+      font-weight: 900;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--neon-glow-blue);
+      transition: transform 0.2s ease;
+      margin-top: 14px;
+    }
+    .hockey-start-btn:active { transform: scale(0.95); }
+
+    /* TIC TAC TOE GRID */
+    .ttt-container {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .ttt-cell {
+      aspect-ratio: 1;
+      background: var(--input-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      font-size: 2.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ttt-cell:hover { border-color: var(--gold); }
+    .ttt-cell.x { color: var(--neon-blue); text-shadow: 0 0 12px var(--neon-glow-blue); border-color: var(--neon-blue); }
+    .ttt-cell.o { color: var(--neon-red); text-shadow: 0 0 12px var(--neon-glow-red); border-color: var(--neon-red); }
 
     /* TACTICS STYLES */
     .tactics-grid {
@@ -316,14 +409,10 @@
       gap: 16px;
     }
     @media (min-width: 768px) {
-      .tactics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .tactics-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 1024px) {
-      .tactics-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .tactics-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .tactic-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
@@ -347,18 +436,8 @@
       color: var(--muted);
       font-size: 0.8rem;
     }
-    footer .footer-brand {
-      color: var(--text);
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    footer .footer-sub {
-      font-size: 0.68rem;
-      color: var(--muted);
-      opacity: 0.8;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
+    footer .footer-brand { color: var(--text); font-weight: 800; margin-bottom: 4px; }
+    footer .footer-sub { font-size: 0.68rem; color: var(--muted); opacity: 0.8; letter-spacing: 0.5px; text-transform: uppercase; }
 
     /* CELEBRATION OVERLAY */
     #anim-overlay {
@@ -397,8 +476,8 @@
       <li class="menu-item active" onclick="selectNav(0)">📈 Single Rank Up</li>
       <li class="menu-item" onclick="selectNav(1)">⚡ Team OVR Calculator</li>
       <li class="menu-item" onclick="selectNav(2)">💰 Market Tax Calculator</li>
-      <li class="menu-item" onclick="selectNav(3)">🧠 Daily Trivia Quiz</li>
-      <li class="menu-item" onclick="selectNav(4)">⚽ Penalty Shootout</li>
+      <li class="menu-item" onclick="selectNav(3)">🏒 Neon Air Hockey</li>
+      <li class="menu-item" onclick="selectNav(4)">❌ Neon Tic-Tac-Toe</li>
       <li class="menu-item" onclick="selectNav(5)">📋 Meta Tactics Guide</li>
     </ul>
   </div>
@@ -423,7 +502,7 @@
       </div>
       <div class="header-right">
         <div class="coin-badge">🪙 <span id="top-coin-count">0</span></div>
-        <div class="header-streak-badge" onclick="showTab(3)">🔥 <span id="top-streak-count">0</span></div>
+        <div class="header-streak-badge">🔥 <span id="top-streak-count">0</span></div>
         <button class="menu-btn" onclick="toggleMenu()">☰</button>
       </div>
     </header>
@@ -432,7 +511,7 @@
     <div class="reset-banner">
       <div class="reset-info">
         <span class="reset-label">Global Daily Reset</span>
-        <span class="reset-sub">Resets at 03:00 AM UTC</span>
+        <span class="reset-sub">Resets at 03:00 AM SAST (01:00 UTC)</span>
       </div>
       <div class="timer-display" id="reset-timer">00:00:00</div>
     </div>
@@ -442,8 +521,8 @@
       <button class="tab active" onclick="showTab(0)">📈 Rank</button>
       <button class="tab" onclick="showTab(1)">⚡ Squad</button>
       <button class="tab" onclick="showTab(2)">💰 Market</button>
-      <button class="tab" onclick="showTab(3)">🧠 Quiz</button>
-      <button class="tab" onclick="showTab(4)">⚽ Penalty</button>
+      <button class="tab" onclick="showTab(3)">🏒 Air Hockey</button>
+      <button class="tab" onclick="showTab(4)">❌ Tic-Tac-Toe</button>
       <button class="tab" onclick="showTab(5)">📋 Tactics</button>
     </div>
 
@@ -547,39 +626,69 @@
       </div>
     </div>
 
-    <!-- TAB 3: TRIVIA QUIZ & STREAK -->
+    <!-- TAB 3: NEON AIR HOCKEY -->
     <div class="view">
-      <div id="repair-area"></div>
-      <div class="panel" id="quiz-panel" style="max-width: 700px; margin: 0 auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <span style="font-size:0.8rem; color:var(--gold); font-weight:900;" id="quiz-progress">Question 1 of 5</span>
-          <span style="font-size:0.8rem; color:var(--muted); font-weight:800;" id="quiz-score">Score: 0 | +0 Coins</span>
+      <div class="panel" style="max-width: 700px; margin: 0 auto; text-align: center;">
+        <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">🏒 Cyber Neon Air Hockey</h3>
+        <div class="arcade-controls">
+          <button class="arcade-btn active" id="hk-m-pvc" onclick="setHockeyMode('pvc')">Vs CPU</button>
+          <button class="arcade-btn" id="hk-m-pvp" onclick="setHockeyMode('pvp')">1v1 Local</button>
+          <select id="hk-diff" style="flex:1; min-width: 120px;" onchange="initHockeyGame()">
+            <option value="easy">CPU: Easy</option>
+            <option value="medium" selected>CPU: Medium</option>
+            <option value="pro">CPU: Pro</option>
+          </select>
         </div>
-        <h3 id="quiz-question" style="font-size:1.15rem; margin-bottom:20px; line-height:1.4;">Loading...</h3>
-        <div id="quiz-options"></div>
+
+        <div class="hockey-wrap" id="hockey-wrap">
+          <div class="hockey-score-overlay">
+            <span class="p1-score" id="p1-score-txt">P1: 0</span>
+            <span class="p2-score" id="p2-score-txt">CPU: 0</span>
+          </div>
+
+          <!-- TAP TO START OVERLAY -->
+          <div class="hockey-start-screen" id="hk-start-screen">
+            <h2 id="hk-start-title" style="color:#fff; font-size:1.5rem; font-weight:900;">AIR HOCKEY ARENA</h2>
+            <p id="hk-start-sub" style="color:var(--muted); font-size:0.82rem; margin-top:6px;">First to 5 goals wins!</p>
+            <button class="hockey-start-btn" onclick="startHockeyMatch()">TAP TO PLAY</button>
+          </div>
+
+          <canvas id="hockey-canvas"></canvas>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--muted); margin-top: 12px;">
+          Multi-Touch Enabled. Drag your paddle on your side of the table! Defeat CPU to earn +50 Coins. (1v1 is for fun)
+        </p>
       </div>
     </div>
 
-    <!-- TAB 4: PENALTY SHOOTOUT -->
+    <!-- TAB 4: NEON TIC-TAC-TOE -->
     <div class="view">
-      <div class="panel" style="max-width: 700px; margin: 0 auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:1.05rem; color:var(--gold); font-weight:800;">⚽ Daily Penalty Shootout</h3>
-          <span style="font-size:0.8rem; color:var(--muted); font-weight:800;" id="pen-shots-left">Shots Left: 5/5</span>
+      <div class="panel" style="max-width: 500px; margin: 0 auto; text-align: center;">
+        <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">❌ Neon Tic-Tac-Toe</h3>
+        <div class="arcade-controls">
+          <button class="arcade-btn active" id="ttt-m-pvc" onclick="setTTTMode('pvc')">Vs CPU</button>
+          <button class="arcade-btn" id="ttt-m-pvp" onclick="setTTTMode('pvp')">1v1 Local</button>
+          <select id="ttt-diff" style="flex:1; min-width: 120px;" onchange="resetTTT()">
+            <option value="easy">CPU: Easy</option>
+            <option value="medium">CPU: Medium</option>
+            <option value="pro" selected>CPU: Unbeatable</option>
+          </select>
         </div>
 
-        <div class="diff-selector">
-          <button class="diff-btn active" onclick="setDifficulty('easy')">Easy (+10)</button>
-          <button class="diff-btn" onclick="setDifficulty('medium')">Medium (+20)</button>
-          <button class="diff-btn" onclick="setDifficulty('hard')">Hard (+30)</button>
-        </div>
-
-        <div class="pen-canvas-wrap">
-          <canvas id="pen-canvas" onclick="handlePenaltyClick(event)"></canvas>
-        </div>
-
-        <div style="text-align:center; font-size:0.9rem; color:var(--muted);" id="pen-status-msg">
-          Tap anywhere in the net to shoot!
+        <div class="ttt-container">
+          <div class="ttt-grid" id="ttt-grid">
+            <div class="ttt-cell" onclick="handleTTTClick(0)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(1)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(2)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(3)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(4)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(5)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(6)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(7)"></div>
+            <div class="ttt-cell" onclick="handleTTTClick(8)"></div>
+          </div>
+          <div id="ttt-status" style="font-size: 0.9rem; font-weight: 800; color: var(--gold);">Player X's Turn</div>
+          <button class="arcade-btn" style="margin-top: 16px; width: 100%;" onclick="resetTTT()">Reset Board</button>
         </div>
       </div>
     </div>
@@ -688,19 +797,41 @@
 
         <h3 style="font-size:1.2rem; color:var(--gold); font-weight:800; margin:28px 0 14px;">⚔️ Recommended Formations for Head to Head (H2H)</h3>
         
-        <div class="desktop-grid-2">
-          <div class="h2h-card" style="margin-bottom:0;">
+        <div class="tactics-grid">
+          <div class="h2h-card">
             <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🥇 4-3-3 Holding</span><span style="color:var(--gold);">#1 Pick</span>
+              <span>🥇 4-3-3 Holding</span><span style="color:var(--gold);">#1 Balanced Pick</span>
             </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"><strong>Why it's elite:</strong> Having a dedicated CDM sitting directly in front of your Center-Backs stops central skill moves cold while providing an easy outlet pass to exit your box.</p>
+            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+              <strong>Why it dominates:</strong> Having a dedicated CDM sitting directly in front of your Center-Backs stops central skill moves cold while providing an easy outlet pass to exit your box. Dual CMs provide passing lanes, while fast LWs/RWs stretch wide defenders.
+            </p>
           </div>
 
-          <div class="h2h-card" style="margin-bottom:0;">
+          <div class="h2h-card">
             <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🥈 4-1-2-1-2 Narrow</span><span style="color:var(--cyan);">Control Pick</span>
+              <span>🥈 4-1-2-1-2 Narrow</span><span style="color:var(--cyan);">Central Overload</span>
             </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"><strong>Why it's elite:</strong> If you prefer short passing and quick 1-2 give-and-go runs over wing play, this formation completely smothers 3-midfielder setups.</p>
+            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+              <strong>Why it dominates:</strong> If you prefer short passing and quick 1-2 give-and-go runs over wing play, this formation creates a tight diamond in midfield. Your CAM feeds two STs directly, slicing through spread-out backlines.
+            </p>
+          </div>
+
+          <div class="h2h-card">
+            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>🚀 4-2-4 High Press</span><span style="color:var(--gold-light);">Comeback Setup</span>
+            </div>
+            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+              <strong>Why it dominates:</strong> Puts 4 attackers right up against the opponent's defensive line. Use this when chasing goals late in the game or high-pressing opponents who build up slowly from the back.
+            </p>
+          </div>
+
+          <div class="h2h-card">
+            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>🛡️ 5-2-1-2 Counter</span><span style="color:var(--green);">Lockdown Defense</span>
+            </div>
+            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
+              <strong>Why it dominates:</strong> Three CBs completely shut down cross-spammers in the box, while fast wing-backs provide wide outlets on rapid counter-attacks.
+            </p>
           </div>
         </div>
       </div>
@@ -735,7 +866,7 @@
       { name: "🇧🇷 VINÍCIUS JR.", text: "SAMBA FLAIR FINISH!" }
     ];
 
-    // NAVIGATION
+    // NAVIGATION & LIFECYCLE MANAGEMENT
     function toggleMenu() {
       document.getElementById('drawer').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('open');
@@ -745,11 +876,22 @@
       document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
       document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
       document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
-      if (idx === 3) initQuiz();
-      if (idx === 4) initPenaltyGame();
+      
+      // Cleanup game loops on tab switch
+      stopHockeyLoop();
+
+      if (idx === 3) initHockeyGame();
+      if (idx === 4) resetTTT();
     }
 
-    // USER DATA SYNC
+    // Auto-pause and cleanup when tab/window is hidden
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopHockeyLoop();
+      }
+    });
+
+    // USER DATA SYNC & AUTOMATIC STREAK LOGIC
     function getUserCoins() { return parseInt(safeStorage.getItem('fcm_coins') || 0); }
     function setUserCoins(val) {
       safeStorage.setItem('fcm_coins', val);
@@ -762,11 +904,42 @@
       document.getElementById('top-streak-count').innerText = getUserStreak();
     }
 
-    // RESET TIMER (03:00 UTC)
+    // AUTOMATIC DAILY STREAK CHECK (Triggers after 2 seconds on app per SAST/UTC day)
+    function autoTriggerStreak() {
+      const now = new Date();
+      let prevReset = new Date();
+      prevReset.setUTCHours(1, 0, 0, 0); // 01:00 UTC = 03:00 SAST
+      if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
+
+      const lastStreakDate = safeStorage.getItem('fcm_last_streak_time');
+      let shouldIncrement = false;
+
+      if (!lastStreakDate) {
+        shouldIncrement = true;
+      } else {
+        const lastDate = new Date(parseInt(lastStreakDate));
+        if (lastDate < prevReset) {
+          shouldIncrement = true;
+        }
+      }
+
+      if (shouldIncrement) {
+        let currentStreak = getUserStreak() + 1;
+        safeStorage.setItem('fcm_quiz_streak', currentStreak);
+        safeStorage.setItem('fcm_last_streak_time', Date.now());
+        syncBadges();
+        if (currentStreak === 1 || currentStreak % 5 === 0) {
+          triggerCelebration(currentStreak);
+        }
+      }
+    }
+    setTimeout(autoTriggerStreak, 2000);
+
+    // RESET TIMER (03:00 SAST / 01:00 UTC)
     function getNextResetTime() {
       const now = new Date();
       let nextReset = new Date();
-      nextReset.setUTCHours(3, 0, 0, 0);
+      nextReset.setUTCHours(1, 0, 0, 0);
       if (now >= nextReset) nextReset.setUTCDate(nextReset.getUTCDate() + 1);
       return nextReset;
     }
@@ -859,271 +1032,429 @@
       netEl.style.color = net >= 0 ? "var(--green)" : "var(--red)";
     }
 
-    // TRIVIA QUIZ & STREAK
-    const quizBank = [
-      { q: "What nationality is Paris Saint-Germain winger Bradley Barcola?", opts: ["France", "Belgium", "Brazil", "Ivory Coast"], a: 0 },
-      { q: "What jersey number does Erling Haaland wear for Manchester City?", opts: ["#7", "#9", "#10", "#11"], a: 1 },
-      { q: "Which rank item is used to rank up 80–99 OVR cards in FC Mobile?", opts: ["Mascherano", "Dudek", "Maradona", "Zidane"], a: 1 },
-      { q: "What percentage market tax is deducted from card sales in FC Mobile?", opts: ["5%", "8%", "10%", "15%"], a: 2 },
-      { q: "What player rank tier grants a +5 OVR boost in FC Mobile?", opts: ["Purple Rank", "Red Rank", "Gold / Orange Rank", "Blue Rank"], a: 2 },
-      { q: "Which skill point path is most crucial for wingers to maximize speed?", opts: ["Dribbling / Pace", "Defending", "Passing", "Physicality"], a: 0 },
-      { q: "How many player cards make up a standard main lineup in FC Mobile?", opts: ["10", "11", "12", "15"], a: 1 }
-    ];
+    // ==========================================
+    // GAME 1: NEON MULTI-TOUCH AIR HOCKEY ENGINE
+    // ==========================================
+    let hkCanvas, hkCtx, hkAnimId = null;
+    let hkMode = 'pvc'; // 'pvc' or 'pvp'
+    let hkScoreP1 = 0, hkScoreP2 = 0;
+    let hkGameRunning = false;
+    
+    let puck = { x: 0, y: 0, vx: 0, vy: 0, radius: 12 };
+    let p1 = { x: 0, y: 0, radius: 24 };
+    let p2 = { x: 0, y: 0, radius: 24 };
 
-    let currentQ = 0, quizScore = 0, coinsEarnedQuiz = 0, activeQuiz = [];
+    function setHockeyMode(m) {
+      hkMode = m;
+      document.getElementById('hk-m-pvc').classList.toggle('active', m === 'pvc');
+      document.getElementById('hk-m-pvp').classList.toggle('active', m === 'pvp');
+      document.getElementById('p2-score-txt').innerText = m === 'pvc' ? "CPU: 0" : "P2: 0";
+      
+      const sub = document.getElementById('hk-start-sub');
+      if (sub) {
+        sub.innerText = m === 'pvc' ? "Defeat the CPU to earn +50 Coins!" : "1v1 Local Practice (No Coins)";
+      }
+      initHockeyGame();
+    }
 
-    function checkStreakBreak() {
-      const lastPlayed = safeStorage.getItem('fcm_last_quiz_date');
-      const streak = getUserStreak();
-      if (!lastPlayed || streak === 0) return false;
+    function stopHockeyLoop() {
+      if (hkAnimId) {
+        cancelAnimationFrame(hkAnimId);
+        hkAnimId = null;
+      }
+      hkGameRunning = false;
+    }
 
-      const lastDate = new Date(parseInt(lastPlayed));
-      const now = new Date();
-      let prevReset = new Date();
-      prevReset.setUTCHours(3, 0, 0, 0);
-      if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
+    function initHockeyGame() {
+      stopHockeyLoop();
+      hkCanvas = document.getElementById('hockey-canvas');
+      if (!hkCanvas) return;
+      hkCtx = hkCanvas.getContext('2d');
 
-      let dayBeforeReset = new Date(prevReset);
-      dayBeforeReset.setUTCDate(dayBeforeReset.getUTCDate() - 1);
+      const wrap = document.getElementById('hockey-wrap');
+      hkCanvas.width = wrap.clientWidth;
+      hkCanvas.height = wrap.clientHeight;
 
-      if (lastDate < dayBeforeReset) {
-        safeStorage.setItem('fcm_broken_streak', streak);
-        safeStorage.setItem('fcm_quiz_streak', 0);
+      hkScoreP1 = 0; hkScoreP2 = 0;
+      updateHockeyScores();
+
+      p1.x = hkCanvas.width / 2;
+      p1.y = hkCanvas.height - 60;
+      p2.x = hkCanvas.width / 2;
+      p2.y = 60;
+
+      resetPuckStatic();
+
+      // Show Tap to Play Screen
+      document.getElementById('hk-start-title').innerText = "AIR HOCKEY ARENA";
+      document.getElementById('hk-start-screen').style.display = 'flex';
+
+      // Draw initial static board
+      drawHockeyStatic();
+
+      // Touch Listeners
+      hkCanvas.removeEventListener('touchstart', handleHockeyTouch);
+      hkCanvas.removeEventListener('touchmove', handleHockeyTouch);
+      hkCanvas.removeEventListener('touchend', handleHockeyTouchEnd);
+
+      hkCanvas.addEventListener('touchstart', handleHockeyTouch, { passive: false });
+      hkCanvas.addEventListener('touchmove', handleHockeyTouch, { passive: false });
+      hkCanvas.addEventListener('touchend', handleHockeyTouchEnd, { passive: false });
+    }
+
+    function startHockeyMatch() {
+      document.getElementById('hk-start-screen').style.display = 'none';
+      hkGameRunning = true;
+      resetPuck();
+      runHockeyLoop();
+    }
+
+    function updateHockeyScores() {
+      document.getElementById('p1-score-txt').innerText = `P1: ${hkScoreP1}`;
+      document.getElementById('p2-score-txt').innerText = `${hkMode === 'pvc' ? 'CPU' : 'P2'}: ${hkScoreP2}`;
+    }
+
+    function resetPuckStatic() {
+      puck.x = hkCanvas.width / 2;
+      puck.y = hkCanvas.height / 2;
+      puck.vx = 0;
+      puck.vy = 0;
+    }
+
+    function resetPuck() {
+      puck.x = hkCanvas.width / 2;
+      puck.y = hkCanvas.height / 2;
+      puck.vx = (Math.random() - 0.5) * 6;
+      puck.vy = (Math.random() > 0.5 ? 1 : -1) * 5;
+    }
+
+    function handleHockeyTouch(e) {
+      if (!hkGameRunning) return;
+      e.preventDefault();
+      const rect = hkCanvas.getBoundingClientRect();
+
+      for (let i = 0; i < e.touches.length; i++) {
+        const t = e.touches[i];
+        const tx = t.clientX - rect.left;
+        const ty = t.clientY - rect.top;
+
+        if (ty > hkCanvas.height / 2) {
+          p1.x = Math.max(p1.radius, Math.min(hkCanvas.width - p1.radius, tx));
+          p1.y = Math.max(hkCanvas.height / 2 + p1.radius, Math.min(hkCanvas.height - p1.radius, ty));
+        } else if (hkMode === 'pvp') {
+          p2.x = Math.max(p2.radius, Math.min(hkCanvas.width - p2.radius, tx));
+          p2.y = Math.max(p2.radius, Math.min(hkCanvas.height / 2 - p2.radius, ty));
+        }
+      }
+    }
+
+    function handleHockeyTouchEnd(e) {
+      if (hkGameRunning) e.preventDefault();
+    }
+
+    function drawHockeyStatic() {
+      hkCtx.clearRect(0, 0, hkCanvas.width, hkCanvas.height);
+
+      // Draw Rink
+      hkCtx.strokeStyle = "rgba(0, 240, 255, 0.3)";
+      hkCtx.lineWidth = 2;
+      hkCtx.beginPath();
+      hkCtx.moveTo(0, hkCanvas.height / 2);
+      hkCtx.lineTo(hkCanvas.width, hkCanvas.height / 2);
+      hkCtx.arc(hkCanvas.width / 2, hkCanvas.height / 2, 40, 0, Math.PI * 2);
+      hkCtx.stroke();
+
+      // Draw Goals
+      const goalW = hkCanvas.width * 0.4;
+      const goalX = (hkCanvas.width - goalW) / 2;
+
+      hkCtx.fillStyle = "rgba(255, 0, 85, 0.4)";
+      hkCtx.fillRect(goalX, 0, goalW, 6);
+      hkCtx.fillStyle = "rgba(0, 240, 255, 0.4)";
+      hkCtx.fillRect(goalX, hkCanvas.height - 6, goalW, 6);
+
+      // Render Paddles
+      hkCtx.shadowBlur = 12;
+      hkCtx.shadowColor = "#00f0ff";
+      hkCtx.fillStyle = "#00f0ff";
+      hkCtx.beginPath();
+      hkCtx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+      hkCtx.fill();
+
+      hkCtx.shadowColor = "#ff0055";
+      hkCtx.fillStyle = "#ff0055";
+      hkCtx.beginPath();
+      hkCtx.arc(p2.x, p2.y, p2.radius, 0, Math.PI * 2);
+      hkCtx.fill();
+
+      // Render Puck
+      hkCtx.shadowColor = "#ffffff";
+      hkCtx.fillStyle = "#ffffff";
+      hkCtx.beginPath();
+      hkCtx.arc(puck.x, puck.y, puck.radius, 0, Math.PI * 2);
+      hkCtx.fill();
+      hkCtx.shadowBlur = 0;
+    }
+
+    function runHockeyLoop() {
+      if (!hkGameRunning) return;
+
+      drawHockeyStatic();
+
+      // AI Logic for PVC Mode
+      if (hkMode === 'pvc') {
+        const diff = document.getElementById('hk-diff').value;
+        let speed = 0.05;
+        if (diff === 'medium') speed = 0.09;
+        if (diff === 'pro') speed = 0.16;
+
+        let targetX = puck.x;
+        let targetY = Math.min(hkCanvas.height / 2 - p2.radius, puck.y - 20);
+
+        if (puck.y > hkCanvas.height / 2) {
+          targetY = 60;
+          targetX = hkCanvas.width / 2;
+        }
+
+        p2.x += (targetX - p2.x) * speed;
+        p2.y += (targetY - p2.y) * speed;
+      }
+
+      // Physics Update
+      puck.x += puck.vx;
+      puck.y += puck.vy;
+      puck.vx *= 0.99;
+      puck.vy *= 0.99;
+
+      // Wall Bounces
+      if (puck.x - puck.radius <= 0 || puck.x + puck.radius >= hkCanvas.width) {
+        puck.vx = -puck.vx;
+        puck.x = puck.x - puck.radius <= 0 ? puck.radius : hkCanvas.width - puck.radius;
+      }
+
+      const goalW = hkCanvas.width * 0.4;
+      const goalX = (hkCanvas.width - goalW) / 2;
+
+      // Goal Collisions
+      if (puck.y - puck.radius <= 0) {
+        if (puck.x >= goalX && puck.x <= goalX + goalW) {
+          hkScoreP1++;
+          updateHockeyScores();
+          if (!checkHockeyWin()) resetPuck();
+        } else {
+          puck.vy = -puck.vy;
+          puck.y = puck.radius;
+        }
+      }
+
+      if (puck.y + puck.radius >= hkCanvas.height) {
+        if (puck.x >= goalX && puck.x <= goalX + goalW) {
+          hkScoreP2++;
+          updateHockeyScores();
+          if (!checkHockeyWin()) resetPuck();
+        } else {
+          puck.vy = -puck.vy;
+          puck.y = hkCanvas.height - puck.radius;
+        }
+      }
+
+      // Paddle Collisions
+      [p1, p2].forEach(p => {
+        let dx = puck.x - p.x;
+        let dy = puck.y - p.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist < puck.radius + p.radius) {
+          let angle = Math.atan2(dy, dx);
+          let targetSpeed = 8.5;
+          puck.vx = Math.cos(angle) * targetSpeed;
+          puck.vy = Math.sin(angle) * targetSpeed;
+        }
+      });
+
+      if (hkGameRunning) {
+        hkAnimId = requestAnimationFrame(runHockeyLoop);
+      }
+    }
+
+    function checkHockeyWin() {
+      if (hkScoreP1 >= 5 || hkScoreP2 >= 5) {
+        stopHockeyLoop();
+
+        const title = document.getElementById('hk-start-title');
+        const sub = document.getElementById('hk-start-sub');
+
+        if (hkScoreP1 >= 5) {
+          title.innerText = "🏆 PLAYER 1 VICTORY!";
+          if (hkMode === 'pvc') {
+            setUserCoins(getUserCoins() + 50);
+            sub.innerText = "+50 Coins Claimed!";
+          } else {
+            sub.innerText = "Great match! (1v1 Local Free Play)";
+          }
+        } else {
+          title.innerText = hkMode === 'pvc' ? "🤖 CPU VICTORY!" : "🏆 PLAYER 2 VICTORY!";
+          sub.innerText = "Better luck next time!";
+        }
+
+        document.getElementById('hk-start-screen').style.display = 'flex';
         return true;
       }
       return false;
     }
 
-    function initQuiz() {
-      syncBadges();
-      const repairArea = document.getElementById('repair-area');
-      repairArea.innerHTML = '';
+    // ==========================================
+    // GAME 2: NEON TIC-TAC-TOE ENGINE
+    // ==========================================
+    let tttBoard = ["", "", "", "", "", "", "", "", ""];
+    let tttCurrentTurn = "X";
+    let tttActive = true;
+    let tttMode = "pvc"; // 'pvc' or 'pvp'
 
-      if (checkStreakBreak() || safeStorage.getItem('fcm_broken_streak')) {
-        const brokenVal = safeStorage.getItem('fcm_broken_streak') || 0;
-        if (brokenVal > 0) {
-          repairArea.innerHTML = `
-            <div class="repair-box" style="max-width: 700px; margin: 0 auto 16px;">
-              <div style="font-weight:900; color:var(--red);">⚠️ STREAK BROKEN!</div>
-              <div style="font-size:0.85rem; color:var(--muted); margin:6px 0;">Your ${brokenVal}-day streak was lost. Repair it now?</div>
-              <button class="repair-btn" onclick="repairStreak(${brokenVal})">REPAIR STREAK (🪙 1,000 Coins)</button>
-            </div>`;
-        }
-      }
-
-      if (hasPlayedQuizToday()) {
-        renderQuizCompleted();
-        return;
-      }
-
-      currentQ = 0; quizScore = 0; coinsEarnedQuiz = 0;
-      activeQuiz = [...quizBank].sort(() => 0.5 - Math.random()).slice(0, 5);
-      renderQuizQuestion();
+    function setTTTMode(m) {
+      tttMode = m;
+      document.getElementById('ttt-m-pvc').classList.toggle('active', m === 'pvc');
+      document.getElementById('ttt-m-pvp').classList.toggle('active', m === 'pvp');
+      resetTTT();
     }
 
-    function repairStreak(brokenVal) {
-      const coins = getUserCoins();
-      if (coins < 1000) {
-        alert("Not enough coins! Play Penalty Shootout or Daily Quiz to earn coins.");
-        return;
-      }
-      setUserCoins(coins - 1000);
-      safeStorage.setItem('fcm_quiz_streak', brokenVal);
-      safeStorage.removeItem('fcm_broken_streak');
-      syncBadges();
-      alert(`Streak Repaired! Your ${brokenVal}-Day Streak is restored.`);
-      initQuiz();
-    }
-
-    function hasPlayedQuizToday() {
-      const lastPlayed = safeStorage.getItem('fcm_last_quiz_date');
-      if (!lastPlayed) return false;
-      const lastDate = new Date(parseInt(lastPlayed));
-      const now = new Date();
-      let prevReset = new Date();
-      prevReset.setUTCHours(3, 0, 0, 0);
-      if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
-      return lastDate >= prevReset;
-    }
-
-    function renderQuizCompleted() {
-      document.getElementById('quiz-panel').innerHTML = `
-        <div style="text-align:center; padding: 24px 0;">
-          <div style="font-size: 2.8rem; margin-bottom: 10px;">🔥</div>
-          <h3 style="color:var(--gold); font-size:1.3rem; margin-bottom:10px;">Daily Quiz Completed!</h3>
-          <p style="margin-bottom:16px; color:var(--text); font-weight:700;">Current Streak: <span style="color:var(--gold); font-size:1.2rem;">${getUserStreak()} Days</span></p>
-          <p style="margin-bottom:10px; color:var(--muted); font-size:0.9rem;">You earned your quiz coins for today.</p>
-          <p style="color:var(--gold-light); font-weight:800; font-size:0.9rem;">Come back tomorrow after 03:00 AM UTC!</p>
-        </div>`;
-    }
-
-    function renderQuizQuestion() {
-      if (currentQ >= activeQuiz.length) {
-        let streak = getUserStreak() + 1;
-        safeStorage.setItem('fcm_quiz_streak', streak);
-        safeStorage.setItem('fcm_last_quiz_date', Date.now());
-        setUserCoins(getUserCoins() + coinsEarnedQuiz);
-
-        if (streak === 1 || streak % 5 === 0) {
-          triggerCelebration(streak);
-        }
-
-        renderQuizCompleted();
-        syncBadges();
-        return;
-      }
-
-      const q = activeQuiz[currentQ];
-      document.getElementById('quiz-progress').innerText = `Question ${currentQ + 1} of 5`;
-      document.getElementById('quiz-score').innerText = `Score: ${quizScore} | +${coinsEarnedQuiz} Coins`;
-      document.getElementById('quiz-question').innerText = q.q;
-
-      let html = '';
-      q.opts.forEach((opt, idx) => {
-        html += `<button class="quiz-opt" onclick="answerQuiz(${idx})">${opt}</button>`;
+    function resetTTT() {
+      tttBoard = ["", "", "", "", "", "", "", "", ""];
+      tttCurrentTurn = "X";
+      tttActive = true;
+      document.getElementById('ttt-status').innerText = "Player X's Turn";
+      document.querySelectorAll('.ttt-cell').forEach(c => {
+        c.innerText = "";
+        c.className = "ttt-cell";
       });
-      document.getElementById('quiz-options').innerHTML = html;
     }
 
-    function answerQuiz(selected) {
-      const correct = activeQuiz[currentQ].a;
-      const opts = document.querySelectorAll('.quiz-opt');
-      opts.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === correct) btn.classList.add('correct');
-        if (idx === selected && idx !== correct) btn.classList.add('wrong');
-      });
+    function handleTTTClick(idx) {
+      if (!tttActive || tttBoard[idx] !== "") return;
 
-      if (selected === correct) {
-        quizScore++;
-        coinsEarnedQuiz += 20;
-      }
+      makeTTTMove(idx, tttCurrentTurn);
 
-      setTimeout(() => {
-        currentQ++;
-        renderQuizQuestion();
-      }, 1200);
-    }
-
-    // PENALTY SHOOTOUT GAME
-    let penDifficulty = 'easy';
-    let penShotsLeft = 5;
-    let penGoalCount = 0;
-    let keeperX = 150;
-    let keeperSpeed = 2;
-    let penAnimId = null;
-
-    function setDifficulty(diff) {
-      penDifficulty = diff;
-      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
-      initPenaltyGame();
-    }
-
-    function initPenaltyGame() {
-      const lastPenDate = safeStorage.getItem('fcm_last_pen_date');
-      const now = new Date();
-      let prevReset = new Date();
-      prevReset.setUTCHours(3, 0, 0, 0);
-      if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
-
-      if (lastPenDate && new Date(parseInt(lastPenDate)) >= prevReset) {
-        document.getElementById('pen-status-msg').innerText = "5/5 Penalty Kicks completed for today! Reset at 03:00 UTC.";
-        penShotsLeft = 0;
-      } else {
-        penShotsLeft = 5;
-        penGoalCount = 0;
-        document.getElementById('pen-status-msg').innerText = "Tap inside the goal net to shoot!";
-      }
-
-      document.getElementById('pen-shots-left').innerText = `Shots Left: ${penShotsLeft}/5`;
-      setupPenCanvas();
-    }
-
-    function setupPenCanvas() {
-      const canvas = document.getElementById('pen-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
-
-      if (penDifficulty === 'easy') keeperSpeed = 2;
-      if (penDifficulty === 'medium') keeperSpeed = 4.5;
-      if (penDifficulty === 'hard') keeperSpeed = 7.5;
-
-      if (penAnimId) cancelAnimationFrame(penAnimId);
-
-      function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = "#1e381e";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const gw = canvas.width * 0.75, gh = 140, gx = (canvas.width - gw) / 2, gy = 30;
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(gx, gy, gw, gh);
-
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(255,255,255,0.15)";
-        for (let x = gx; x <= gx + gw; x += 15) {
-          ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke();
-        }
-
-        keeperX += keeperSpeed;
-        if (keeperX > (gx + gw - 25) || keeperX < (gx + 25)) keeperSpeed = -keeperSpeed;
-
-        ctx.fillStyle = "#06b6d4";
-        ctx.beginPath();
-        ctx.arc(keeperX, gy + gh - 20, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText("GK", keeperX - 7, gy + gh - 16);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(canvas.width / 2, canvas.height - 25, 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        penAnimId = requestAnimationFrame(loop);
-      }
-      loop();
-    }
-
-    function handlePenaltyClick(e) {
-      if (penShotsLeft <= 0) return;
-
-      const canvas = document.getElementById('pen-canvas');
-      const rect = canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
-      const gw = canvas.width * 0.75, gh = 140, gx = (canvas.width - gw) / 2, gy = 30;
-
-      if (clickX < gx || clickX > gx + gw || clickY < gy || clickY > gy + gh) {
-        document.getElementById('pen-status-msg').innerText = "❌ MISSED THE TARGET! Shoot inside the net.";
-      } else {
-        if (Math.abs(clickX - keeperX) < 28) {
-          document.getElementById('pen-status-msg').innerText = "🧤 SAVED BY THE GOALKEEPER!";
+      if (checkTTTWin(tttBoard, tttCurrentTurn)) {
+        if (tttMode === 'pvc' && tttCurrentTurn === 'X') {
+          document.getElementById('ttt-status').innerText = `🎉 You Beat CPU! (+20 Coins)`;
+          setUserCoins(getUserCoins() + 20);
         } else {
-          let reward = 10;
-          if (penDifficulty === 'medium') reward = 20;
-          if (penDifficulty === 'hard') reward = 30;
+          document.getElementById('ttt-status').innerText = `🎉 Player ${tttCurrentTurn} Wins!`;
+        }
+        tttActive = false;
+        return;
+      }
 
-          penGoalCount++;
-          setUserCoins(getUserCoins() + reward);
-          document.getElementById('pen-status-msg').innerText = `⚽ GOAL! +${reward} Coins Earned!`;
+      if (tttBoard.every(cell => cell !== "")) {
+        document.getElementById('ttt-status').innerText = "🤝 Draw Game!";
+        tttActive = false;
+        return;
+      }
+
+      tttCurrentTurn = tttCurrentTurn === "X" ? "O" : "X";
+      document.getElementById('ttt-status').innerText = `Player ${tttCurrentTurn}'s Turn`;
+
+      if (tttMode === "pvc" && tttCurrentTurn === "O" && tttActive) {
+        setTimeout(makeCPUMoveTTT, 300);
+      }
+    }
+
+    function makeTTTMove(idx, player) {
+      tttBoard[idx] = player;
+      const cell = document.querySelectorAll('.ttt-cell')[idx];
+      cell.innerText = player;
+      cell.classList.add(player.toLowerCase());
+    }
+
+    function makeCPUMoveTTT() {
+      const diff = document.getElementById('ttt-diff').value;
+      let moveIdx;
+
+      if (diff === 'easy') {
+        let empty = tttBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+        moveIdx = empty[Math.floor(Math.random() * empty.length)];
+      } else if (diff === 'medium') {
+        moveIdx = findWinningTTTMove("O") || findWinningTTTMove("X") || getRandomTTTMove();
+      } else {
+        moveIdx = minimaxTTT(tttBoard, "O").index;
+      }
+
+      if (moveIdx !== undefined) {
+        handleTTTClick(moveIdx);
+      }
+    }
+
+    function getRandomTTTMove() {
+      let empty = tttBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+      return empty[Math.floor(Math.random() * empty.length)];
+    }
+
+    function findWinningTTTMove(player) {
+      for (let i = 0; i < 9; i++) {
+        if (tttBoard[i] === "") {
+          tttBoard[i] = player;
+          if (checkTTTWin(tttBoard, player)) {
+            tttBoard[i] = "";
+            return i;
+          }
+          tttBoard[i] = "";
         }
       }
+      return null;
+    }
 
-      penShotsLeft--;
-      document.getElementById('pen-shots-left').innerText = `Shots Left: ${penShotsLeft}/5`;
+    function checkTTTWin(b, p) {
+      const wins = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
+      return wins.some(w => w.every(i => b[i] === p));
+    }
 
-      if (penShotsLeft === 0) {
-        safeStorage.setItem('fcm_last_pen_date', Date.now());
-        setTimeout(() => {
-          alert(`Penalty Shootout Finished! You scored ${penGoalCount}/5 goals.`);
-        }, 500);
+    function minimaxTTT(board, player) {
+      let avail = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+
+      if (checkTTTWin(board, "X")) return { score: -10 };
+      if (checkTTTWin(board, "O")) return { score: 10 };
+      if (avail.length === 0) return { score: 0 };
+
+      let moves = [];
+      for (let i = 0; i < avail.length; i++) {
+        let move = {};
+        move.index = avail[i];
+        board[avail[i]] = player;
+
+        if (player === "O") {
+          let result = minimaxTTT(board, "X");
+          move.score = result.score;
+        } else {
+          let result = minimaxTTT(board, "O");
+          move.score = result.score;
+        }
+
+        board[avail[i]] = "";
+        moves.push(move);
       }
+
+      let bestMove;
+      if (player === "O") {
+        let bestScore = -10000;
+        for (let i = 0; i < moves.length; i++) {
+          if (moves[i].score > bestScore) {
+            bestScore = moves[i].score;
+            bestMove = i;
+          }
+        }
+      } else {
+        let bestScore = 10000;
+        for (let i = 0; i < moves.length; i++) {
+          if (moves[i].score < bestScore) {
+            bestScore = moves[i].score;
+            bestMove = i;
+          }
+        }
+      }
+      return moves[bestMove];
     }
 
     // CELEBRATION & ANIMATION
@@ -1137,7 +1468,7 @@
       document.getElementById('m-tier').innerText = `DAY ${streak} MILESTONE`;
       document.getElementById('m-title').innerText = `${streak}-DAY STREAK UNLOCKED!`;
       document.getElementById('m-player').innerText = `${striker.name} - ${striker.text}`;
-      document.getElementById('m-body').innerText = `Unstoppable momentum! Return tomorrow after 03:00 AM UTC to keep your streak alive.`;
+      document.getElementById('m-body').innerText = `Unstoppable momentum! Return tomorrow after 03:00 AM SAST to keep your streak alive.`;
 
       overlay.classList.add('active');
       runBallKickCanvas();
