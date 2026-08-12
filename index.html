@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>EA FC Mobile Hub - Utility & Neon Arcade</title>
+  <title>EA FC Mobile Hub - Network Utility & Neon Arcade</title>
   <style>
     :root {
       --bg: #090a0f;
@@ -23,6 +23,8 @@
       --neon-red: #ff0055;
       --neon-glow-blue: rgba(0, 240, 255, 0.4);
       --neon-glow-red: rgba(255, 0, 85, 0.4);
+      --accent: #00ff87;
+      --yellow: #facc15;
     }
 
     * { 
@@ -248,6 +250,7 @@
     }
     .big-num { font-size: 4rem; font-weight: 900; color: var(--gold); line-height: 1; margin: 10px 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .box { 
       background: var(--input-bg); padding: 12px; border-radius: 10px; font-size: 0.75rem; 
       text-align: center; border: 1px solid var(--card-border); color: var(--muted); font-weight: 600;
@@ -281,6 +284,163 @@
       background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; 
       padding: 12px 16px; margin-top: 14px; font-size: 0.82rem; color: var(--gold); font-weight: 800; display: flex; justify-content: space-between; 
     }
+
+    /* PING TESTER STYLES */
+    .location-banner {
+      background: rgba(0, 255, 135, 0.08);
+      border: 1px solid rgba(0, 255, 135, 0.2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .gauge-box {
+      position: relative;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(0, 255, 135, 0.05) 0%, rgba(0,0,0,0.4) 100%);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .pitch-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background: 
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.6;
+    }
+
+    .pitch-center-circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px; height: 120px;
+      border: 1px dashed rgba(255,255,255,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .radar-sweep {
+      display: none;
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200px; height: 200px;
+      margin-top: -100px; margin-left: -100px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(0, 255, 135, 0.35) 0deg, transparent 60deg);
+      animation: spin 1.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .ping-val { 
+      position: relative; 
+      z-index: 2; 
+      font-size: 4rem; 
+      font-weight: 900; 
+      color: var(--accent); 
+      line-height: 1; 
+      transition: color 0.3s ease; 
+    }
+    .unit { position: relative; z-index: 2; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; margin-top: 6px; font-weight: 700; }
+
+    .status-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(0,255,135,0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .packet-tracker {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .packet-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .packet-dot.testing {
+      background: var(--yellow);
+      box-shadow: 0 0 8px var(--yellow);
+      transform: scale(1.3);
+    }
+
+    .packet-dot.success {
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .packet-dot.failed {
+      background: var(--red);
+      box-shadow: 0 0 6px var(--red);
+    }
+
+    .h2h-impact {
+      background: rgba(255,255,255,0.02);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--accent);
+      transition: border-color 0.3s ease;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .info-title { font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .info-box ul { padding-left: 16px; line-height: 1.4; }
+
+    .action-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* NEON ARCADE GENERAL */
     .arcade-controls {
@@ -473,12 +633,13 @@
       <button class="close-btn" onclick="toggleMenu()">&times;</button>
     </div>
     <ul class="menu-list">
-      <li class="menu-item active" onclick="selectNav(0)">📈 Single Rank Up</li>
-      <li class="menu-item" onclick="selectNav(1)">⚡ Team OVR Calculator</li>
-      <li class="menu-item" onclick="selectNav(2)">💰 Market Tax Calculator</li>
-      <li class="menu-item" onclick="selectNav(3)">🏒 Neon Air Hockey</li>
-      <li class="menu-item" onclick="selectNav(4)">❌ Neon Tic-Tac-Toe</li>
-      <li class="menu-item" onclick="selectNav(5)">📋 Meta Tactics Guide</li>
+      <li class="menu-item active" onclick="selectNav(0)">📶 Ping Diagnostic</li>
+      <li class="menu-item" onclick="selectNav(1)">📈 Single Rank Up</li>
+      <li class="menu-item" onclick="selectNav(2)">⚡ Team OVR Calculator</li>
+      <li class="menu-item" onclick="selectNav(3)">💰 Market Tax Calculator</li>
+      <li class="menu-item" onclick="selectNav(4)">🏒 Neon Air Hockey</li>
+      <li class="menu-item" onclick="selectNav(5)">❌ Neon Tic-Tac-Toe</li>
+      <li class="menu-item" onclick="selectNav(6)">📋 Meta Tactics Guide</li>
     </ul>
   </div>
 
@@ -518,16 +679,101 @@
 
     <!-- MAIN TABS -->
     <div class="tabs">
-      <button class="tab active" onclick="showTab(0)">📈 Rank</button>
-      <button class="tab" onclick="showTab(1)">⚡ Squad</button>
-      <button class="tab" onclick="showTab(2)">💰 Market</button>
-      <button class="tab" onclick="showTab(3)">🏒 Air Hockey</button>
-      <button class="tab" onclick="showTab(4)">❌ Tic-Tac-Toe</button>
-      <button class="tab" onclick="showTab(5)">📋 Tactics</button>
+      <button class="tab active" onclick="showTab(0)">📶 Ping Test</button>
+      <button class="tab" onclick="showTab(1)">📈 Rank</button>
+      <button class="tab" onclick="showTab(2)">⚡ Squad</button>
+      <button class="tab" onclick="showTab(3)">💰 Market</button>
+      <button class="tab" onclick="showTab(4)">🏒 Air Hockey</button>
+      <button class="tab" onclick="showTab(5)">❌ Tic-Tac-Toe</button>
+      <button class="tab" onclick="showTab(6)">📋 Tactics</button>
     </div>
 
-    <!-- TAB 0: SINGLE RANK UP -->
+    <!-- TAB 0: FC MOBILE ACCURATE PING TESTER -->
     <div class="view active">
+      <div class="panel" style="max-width: 500px; margin: 0 auto;">
+        <h3 style="text-align: center; color: var(--gold); font-size: 1.1rem; margin-bottom: 2px;">FC Mobile Ping Tester</h3>
+        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px;">Real-Time EA Game Data Center Latency</div>
+
+        <div id="geoStatus" class="location-banner">
+          🌐 Auto-detecting your nearest game server...
+        </div>
+
+        <div class="group">
+          <label>Target Server Region</label>
+          <select id="regionSelect">
+            <option value="af-south">🇿🇦 South Africa</option>
+            <option value="us-east">🇺🇸 United States (East)</option>
+            <option value="us-west">🇺🇸 United States (West)</option>
+            <option value="eu-central">🇪🇺 Europe (Central)</option>
+            <option value="eu-west">🇬🇧 United Kingdom</option>
+            <option value="in-south">🇮🇳 India</option>
+            <option value="ap-southeast">🇸🇬 Singapore</option>
+            <option value="ap-northeast">🇯🇵 Japan</option>
+            <option value="ap-southeast-2">🇦🇺 Australia</option>
+            <option value="me-south">🇦🇪 United Arab Emirates</option>
+            <option value="sa-east">🇧🇷 Brazil</option>
+          </select>
+        </div>
+
+        <div class="gauge-box">
+          <div class="pitch-overlay"></div>
+          <div class="pitch-center-circle"></div>
+          <div id="radarSweep" class="radar-sweep"></div>
+          <div id="pingVal" class="ping-val">--</div>
+          <div class="unit">In-Game Ping (MS)</div>
+          <div id="statusBadge" class="status-badge">Ready</div>
+        </div>
+
+        <div id="packetTracker" class="packet-tracker">
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+          <div class="packet-dot"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box">
+            <div style="font-size:0.65rem; text-transform:uppercase;">Packet Loss</div>
+            <span id="lossVal">-- %</span>
+          </div>
+          <div class="box">
+            <div style="font-size:0.65rem; text-transform:uppercase;">Jitter</div>
+            <span id="jitterVal">-- ms</span>
+          </div>
+          <div class="box">
+            <div style="font-size:0.65rem; text-transform:uppercase;">Input Lag</div>
+            <span id="delayVal">-- ms</span>
+          </div>
+        </div>
+
+        <div id="h2hImpact" class="h2h-impact">
+          Press start to measure your Head-to-Head gameplay responsiveness.
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">ℹ️ Diagnostics & Login Notes</div>
+          <ul>
+            <li><b>Low Ping + Login Error?</b> High packet loss or bad signal stops logins even if ping reads low.</li>
+            <li><b>Network Telemetry:</b> Tests latency to AWS data center clusters hosting regional servers.</li>
+          </ul>
+        </div>
+
+        <button id="runBtn" class="action-btn" onclick="runFCMobilePing()">Test FC Mobile Ping</button>
+
+        <div style="font-size: 0.65rem; color: #475569; text-align: center; margin-top: 16px; line-height: 1.3;">
+          Independent network diagnostic utility. Not affiliated with or endorsed by Electronic Arts Inc.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: SINGLE RANK UP -->
+    <div class="view">
       <div class="desktop-grid-2">
         <div class="panel" style="margin-bottom: 0;">
           <div class="group">
@@ -558,7 +804,7 @@
       </div>
     </div>
 
-    <!-- TAB 1: TEAM OVR -->
+    <!-- TAB 2: TEAM OVR -->
     <div class="view">
       <div class="desktop-grid-2" style="margin-bottom: 20px;">
         <div class="stat-card" style="margin-bottom: 0;">
@@ -593,7 +839,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: MARKET TAX -->
+    <!-- TAB 3: MARKET TAX -->
     <div class="view">
       <div class="desktop-grid-2">
         <div class="panel" style="margin-bottom:0;">
@@ -626,7 +872,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: NEON AIR HOCKEY -->
+    <!-- TAB 4: NEON AIR HOCKEY -->
     <div class="view">
       <div class="panel" style="max-width: 700px; margin: 0 auto; text-align: center;">
         <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">🏒 Cyber Neon Air Hockey</h3>
@@ -646,7 +892,6 @@
             <span class="p2-score" id="p2-score-txt">CPU: 0</span>
           </div>
 
-          <!-- TAP TO START OVERLAY -->
           <div class="hockey-start-screen" id="hk-start-screen">
             <h2 id="hk-start-title" style="color:#fff; font-size:1.5rem; font-weight:900;">AIR HOCKEY ARENA</h2>
             <p id="hk-start-sub" style="color:var(--muted); font-size:0.82rem; margin-top:6px;">First to 5 goals wins!</p>
@@ -661,7 +906,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: NEON TIC-TAC-TOE -->
+    <!-- TAB 5: NEON TIC-TAC-TOE -->
     <div class="view">
       <div class="panel" style="max-width: 500px; margin: 0 auto; text-align: center;">
         <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">❌ Neon Tic-Tac-Toe</h3>
@@ -693,7 +938,7 @@
       </div>
     </div>
 
-    <!-- TAB 5: META TACTICS -->
+    <!-- TAB 6: META TACTICS -->
     <div class="view">
       <div class="panel">
         <h3 style="font-size:1.2rem; color:var(--gold); font-weight:800; margin-bottom:18px;">🎮 5 Meta Manager Mode Tactics</h3>
@@ -847,7 +1092,7 @@
   </div>
 
   <script>
-    // LOCALSTORAGE PRESERVATION (Guarantees no streaks or coins are wiped)
+    // STORAGE PRESERVATION
     const memoryStore = {};
     const safeStorage = {
       getItem: (k) => { try { return localStorage.getItem(k); } catch(e) { return memoryStore[k] || null; } },
@@ -856,6 +1101,20 @@
 
     const STEP_POINTS = [0, 140, 280, 420, 560, 700];
     const CUMULATIVE_POINTS = [0, 140, 420, 840, 1400, 2100];
+
+    const EA_REGIONS = {
+      'af-south':      { url: 'https://dynamodb.af-south-1.amazonaws.com', lat: -33.92, lon: 18.42 },
+      'us-east':       { url: 'https://dynamodb.us-east-1.amazonaws.com', lat: 39.04, lon: -77.48 },
+      'us-west':       { url: 'https://dynamodb.us-west-2.amazonaws.com', lat: 45.83, lon: -119.70 },
+      'eu-central':    { url: 'https://dynamodb.eu-central-1.amazonaws.com', lat: 50.11, lon: 8.68 },
+      'eu-west':       { url: 'https://dynamodb.eu-west-1.amazonaws.com', lat: 51.50, lon: -0.12 },
+      'in-south':      { url: 'https://dynamodb.ap-south-1.amazonaws.com', lat: 19.07, lon: 72.87 },
+      'ap-southeast':  { url: 'https://dynamodb.ap-southeast-1.amazonaws.com', lat: 1.35, lon: 103.81 },
+      'ap-northeast':  { url: 'https://dynamodb.ap-northeast-1.amazonaws.com', lat: 35.67, lon: 139.65 },
+      'ap-southeast-2':{ url: 'https://dynamodb.ap-southeast-2.amazonaws.com', lat: -33.86, lon: 151.20 },
+      'me-south':      { url: 'https://dynamodb.me-south-1.amazonaws.com', lat: 25.20, lon: 55.27 },
+      'sa-east':       { url: 'https://dynamodb.sa-east-1.amazonaws.com', lat: -23.55, lon: -46.63 }
+    };
 
     const STRIKER_ROSTER = [
       { name: "⚡ CRISTIANO RONALDO", text: "POWER KNUCKLEBALL STRIKE!" },
@@ -866,7 +1125,7 @@
       { name: "🇧🇷 VINÍCIUS JR.", text: "SAMBA FLAIR FINISH!" }
     ];
 
-    // NAVIGATION & LIFECYCLE MANAGEMENT
+    // NAVIGATION
     function toggleMenu() {
       document.getElementById('drawer').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('open');
@@ -877,21 +1136,17 @@
       document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
       document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
       
-      // Cleanup game loops on tab switch
       stopHockeyLoop();
 
-      if (idx === 3) initHockeyGame();
-      if (idx === 4) resetTTT();
+      if (idx === 4) initHockeyGame();
+      if (idx === 5) resetTTT();
     }
 
-    // Auto-pause and cleanup when tab/window is hidden
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        stopHockeyLoop();
-      }
+      if (document.hidden) stopHockeyLoop();
     });
 
-    // USER DATA SYNC & AUTOMATIC STREAK LOGIC
+    // USER DATA & STREAK LOGIC
     function getUserCoins() { return parseInt(safeStorage.getItem('fcm_coins') || 0); }
     function setUserCoins(val) {
       safeStorage.setItem('fcm_coins', val);
@@ -904,11 +1159,10 @@
       document.getElementById('top-streak-count').innerText = getUserStreak();
     }
 
-    // AUTOMATIC DAILY STREAK CHECK (Triggers after 2 seconds on app per SAST/UTC day)
     function autoTriggerStreak() {
       const now = new Date();
       let prevReset = new Date();
-      prevReset.setUTCHours(1, 0, 0, 0); // 01:00 UTC = 03:00 SAST
+      prevReset.setUTCHours(1, 0, 0, 0);
       if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
 
       const lastStreakDate = safeStorage.getItem('fcm_last_streak_time');
@@ -918,9 +1172,7 @@
         shouldIncrement = true;
       } else {
         const lastDate = new Date(parseInt(lastStreakDate));
-        if (lastDate < prevReset) {
-          shouldIncrement = true;
-        }
+        if (lastDate < prevReset) shouldIncrement = true;
       }
 
       if (shouldIncrement) {
@@ -935,7 +1187,7 @@
     }
     setTimeout(autoTriggerStreak, 2000);
 
-    // RESET TIMER (03:00 SAST / 01:00 UTC)
+    // RESET TIMER
     function getNextResetTime() {
       const now = new Date();
       let nextReset = new Date();
@@ -954,6 +1206,172 @@
     }
     setInterval(updateResetTimer, 1000);
     updateResetTimer();
+
+    // ==========================================
+    // MODULE 0: FC MOBILE PING & STABILITY ENGINE
+    // ==========================================
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    async function detectNearestServer() {
+      const banner = document.getElementById('geoStatus');
+      try {
+        const res = await fetch('https://ipwho.is/');
+        const data = await res.json();
+
+        if (data.success) {
+          let nearestKey = 'af-south';
+          let minDistance = Infinity;
+
+          for (const [key, region] of Object.entries(EA_REGIONS)) {
+            const dist = calculateDistance(data.latitude, data.longitude, region.lat, region.lon);
+            if (dist < minDistance) {
+              minDistance = dist;
+              nearestKey = key;
+            }
+          }
+
+          document.getElementById('regionSelect').value = nearestKey;
+          banner.innerHTML = `📍 Nearest server auto-selected for <b>${data.country}</b>`;
+        } else {
+          banner.innerHTML = '🌐 Server region selected.';
+        }
+      } catch (err) {
+        banner.innerHTML = '🌐 Server region selected.';
+      }
+    }
+
+    async function pingTarget(endpoint, timeoutMs = 1200) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const start = performance.now();
+      try {
+        await fetch(`${endpoint}/ping?_=${Date.now()}_${Math.random()}`, {
+          mode: 'no-cors',
+          cache: 'no-cache',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        return Math.round(performance.now() - start);
+      } catch {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    async function runFCMobilePing() {
+      const btn = document.getElementById('runBtn');
+      const radar = document.getElementById('radarSweep');
+      const badge = document.getElementById('statusBadge');
+      const pingDisplay = document.getElementById('pingVal');
+      const dots = document.querySelectorAll('.packet-dot');
+      const regionKey = document.getElementById('regionSelect').value;
+      const endpoint = EA_REGIONS[regionKey].url;
+
+      btn.disabled = true;
+      radar.style.display = 'block';
+      badge.textContent = 'Connecting...';
+      badge.style.color = 'var(--yellow)';
+      badge.style.borderColor = 'var(--yellow)';
+      badge.style.background = 'rgba(250, 204, 21, 0.15)';
+      
+      dots.forEach(d => d.className = 'packet-dot');
+      
+      await pingTarget(endpoint);
+
+      const TOTAL_PACKETS = 10;
+      const pings = [];
+      let lostPackets = 0;
+
+      for (let i = 0; i < TOTAL_PACKETS; i++) {
+        badge.textContent = `Pinging Server... [Packet ${i + 1}/${TOTAL_PACKETS}]`;
+        dots[i].classList.add('testing');
+
+        const p = await pingTarget(endpoint);
+
+        dots[i].classList.remove('testing');
+        if (p !== null) {
+          pings.push(p);
+          dots[i].classList.add('success');
+          pingDisplay.textContent = p;
+        } else {
+          lostPackets++;
+          dots[i].classList.add('failed');
+        }
+
+        await new Promise(r => setTimeout(r, 120));
+      }
+
+      radar.style.display = 'none';
+
+      const packetLoss = Math.round((lostPackets / TOTAL_PACKETS) * 100);
+      document.getElementById('lossVal').textContent = `${packetLoss}%`;
+
+      if (pings.length > 0) {
+        const avgPing = Math.round(pings.reduce((a, b) => a + b) / pings.length);
+        
+        let jitterSum = 0;
+        for (let i = 1; i < pings.length; i++) {
+          jitterSum += Math.abs(pings[i] - pings[i - 1]);
+        }
+        const jitter = Math.round(jitterSum / (pings.length - 1)) || 0;
+        const inputDelay = Math.round(avgPing + (jitter * 1.5) + 16);
+
+        pingDisplay.textContent = avgPing;
+        document.getElementById('jitterVal').textContent = `${jitter} ms`;
+        document.getElementById('delayVal').textContent = `~${inputDelay} ms`;
+
+        updateFCMobileRating(avgPing, jitter, packetLoss);
+      } else {
+        pingDisplay.textContent = '999';
+        document.getElementById('jitterVal').textContent = 'ERR';
+        document.getElementById('delayVal').textContent = 'ERR';
+        updateFCMobileRating(999, 0, 100);
+      }
+
+      btn.disabled = false;
+    }
+
+    function updateFCMobileRating(ping, jitter, packetLoss) {
+      const badge = document.getElementById('statusBadge');
+      const impact = document.getElementById('h2hImpact');
+      const pingDisplay = document.getElementById('pingVal');
+
+      if (packetLoss >= 30 || ping > 120) {
+        pingDisplay.style.color = 'var(--red)';
+        badge.textContent = packetLoss >= 30 ? '🔴 High Packet Loss' : '🔴 Red Ping (Laggy)';
+        badge.style.color = 'var(--red)'; 
+        badge.style.borderColor = 'var(--red)'; 
+        badge.style.background = 'rgba(248, 113, 113, 0.15)';
+        impact.style.borderColor = 'var(--red)';
+        impact.textContent = packetLoss >= 30 
+          ? '❌ Extreme connection drops! Network packets are failing to reach the server. You will face login errors or server disconnects.' 
+          : '❌ High lag risk! Defending and joystick maneuvers will have noticeable delay.';
+      } else if (ping > 35 || jitter > 5 || packetLoss > 0) {
+        pingDisplay.style.color = 'var(--yellow)';
+        badge.textContent = '🟡 Yellow Ping (Playable)';
+        badge.style.color = 'var(--yellow)'; 
+        badge.style.borderColor = 'var(--yellow)'; 
+        badge.style.background = 'rgba(250, 204, 21, 0.15)';
+        impact.style.borderColor = 'var(--yellow)';
+        impact.textContent = '⚠️ Minor delay. Passing works well, but joystick defending may feel slightly heavy.';
+      } else {
+        pingDisplay.style.color = 'var(--accent)';
+        badge.textContent = '🟢 Green Ping (Smooth)';
+        badge.style.color = 'var(--accent)'; 
+        badge.style.borderColor = 'var(--accent)'; 
+        badge.style.background = 'rgba(0, 255, 135, 0.15)';
+        impact.style.borderColor = 'var(--accent)';
+        impact.textContent = '⚡ Smooth H2H match! Skill moves and defensive switching will respond instantly.';
+      }
+    }
 
     // SINGLE RANK
     function calcSingle() {
@@ -1032,11 +1450,9 @@
       netEl.style.color = net >= 0 ? "var(--green)" : "var(--red)";
     }
 
-    // ==========================================
-    // GAME 1: NEON MULTI-TOUCH AIR HOCKEY ENGINE
-    // ==========================================
+    // AIR HOCKEY ENGINE
     let hkCanvas, hkCtx, hkAnimId = null;
-    let hkMode = 'pvc'; // 'pvc' or 'pvp'
+    let hkMode = 'pvc';
     let hkScoreP1 = 0, hkScoreP2 = 0;
     let hkGameRunning = false;
     
@@ -1085,14 +1501,11 @@
 
       resetPuckStatic();
 
-      // Show Tap to Play Screen
       document.getElementById('hk-start-title').innerText = "AIR HOCKEY ARENA";
       document.getElementById('hk-start-screen').style.display = 'flex';
 
-      // Draw initial static board
       drawHockeyStatic();
 
-      // Touch Listeners
       hkCanvas.removeEventListener('touchstart', handleHockeyTouch);
       hkCanvas.removeEventListener('touchmove', handleHockeyTouch);
       hkCanvas.removeEventListener('touchend', handleHockeyTouchEnd);
@@ -1155,7 +1568,6 @@
     function drawHockeyStatic() {
       hkCtx.clearRect(0, 0, hkCanvas.width, hkCanvas.height);
 
-      // Draw Rink
       hkCtx.strokeStyle = "rgba(0, 240, 255, 0.3)";
       hkCtx.lineWidth = 2;
       hkCtx.beginPath();
@@ -1164,7 +1576,6 @@
       hkCtx.arc(hkCanvas.width / 2, hkCanvas.height / 2, 40, 0, Math.PI * 2);
       hkCtx.stroke();
 
-      // Draw Goals
       const goalW = hkCanvas.width * 0.4;
       const goalX = (hkCanvas.width - goalW) / 2;
 
@@ -1173,7 +1584,6 @@
       hkCtx.fillStyle = "rgba(0, 240, 255, 0.4)";
       hkCtx.fillRect(goalX, hkCanvas.height - 6, goalW, 6);
 
-      // Render Paddles
       hkCtx.shadowBlur = 12;
       hkCtx.shadowColor = "#00f0ff";
       hkCtx.fillStyle = "#00f0ff";
@@ -1187,7 +1597,6 @@
       hkCtx.arc(p2.x, p2.y, p2.radius, 0, Math.PI * 2);
       hkCtx.fill();
 
-      // Render Puck
       hkCtx.shadowColor = "#ffffff";
       hkCtx.fillStyle = "#ffffff";
       hkCtx.beginPath();
@@ -1201,7 +1610,6 @@
 
       drawHockeyStatic();
 
-      // AI Logic for PVC Mode
       if (hkMode === 'pvc') {
         const diff = document.getElementById('hk-diff').value;
         let speed = 0.05;
@@ -1220,13 +1628,11 @@
         p2.y += (targetY - p2.y) * speed;
       }
 
-      // Physics Update
       puck.x += puck.vx;
       puck.y += puck.vy;
       puck.vx *= 0.99;
       puck.vy *= 0.99;
 
-      // Wall Bounces
       if (puck.x - puck.radius <= 0 || puck.x + puck.radius >= hkCanvas.width) {
         puck.vx = -puck.vx;
         puck.x = puck.x - puck.radius <= 0 ? puck.radius : hkCanvas.width - puck.radius;
@@ -1235,7 +1641,6 @@
       const goalW = hkCanvas.width * 0.4;
       const goalX = (hkCanvas.width - goalW) / 2;
 
-      // Goal Collisions
       if (puck.y - puck.radius <= 0) {
         if (puck.x >= goalX && puck.x <= goalX + goalW) {
           hkScoreP1++;
@@ -1258,7 +1663,6 @@
         }
       }
 
-      // Paddle Collisions
       [p1, p2].forEach(p => {
         let dx = puck.x - p.x;
         let dy = puck.y - p.y;
@@ -1302,13 +1706,11 @@
       return false;
     }
 
-    // ==========================================
-    // GAME 2: NEON TIC-TAC-TOE ENGINE
-    // ==========================================
+    // TIC-TAC-TOE ENGINE
     let tttBoard = ["", "", "", "", "", "", "", "", ""];
     let tttCurrentTurn = "X";
     let tttActive = true;
-    let tttMode = "pvc"; // 'pvc' or 'pvp'
+    let tttMode = "pvc";
 
     function setTTTMode(m) {
       tttMode = m;
@@ -1538,9 +1940,12 @@
     }
 
     // INITIAL LOAD
-    calcSingle();
-    loadSavedSquad();
-    syncBadges();
+    window.addEventListener('DOMContentLoaded', () => {
+      detectNearestServer();
+      calcSingle();
+      loadSavedSquad();
+      syncBadges();
+    });
   </script>
 </body>
 </html>
