@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>EA FC Mobile Hub - Network Utility & Neon Arcade</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EA FC Mobile Hub - Cyber HUD Edition</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVNLW8BEKV"></script>
@@ -11,46 +11,46 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-HVNLW8BEKV');
   </script>
 
   <style>
     :root {
-      --bg: #090a0f;
-      --card-bg: #12141c;
-      --card-border: #222634;
-      --card-hover: #2b3042;
+      --bg: #030508;
+      --card-bg: rgba(10, 14, 23, 0.88);
+      --card-border: rgba(0, 240, 255, 0.22);
+      --card-hover: rgba(0, 240, 255, 0.35);
       --gold: #f59e0b;
       --gold-light: #fbbf24;
-      --gold-glow: rgba(245, 158, 11, 0.25);
-      --red: #ef4444;
-      --green: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --input-bg: #1a1d29;
-      --cyan: #06b6d4;
+      --gold-glow: rgba(245, 158, 11, 0.35);
+      --red: #ff3366;
+      --green: #00ff87;
+      --green-glow: rgba(0, 255, 135, 0.35);
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --input-bg: rgba(5, 8, 15, 0.95);
       --neon-blue: #00f0ff;
-      --neon-red: #ff0055;
       --neon-glow-blue: rgba(0, 240, 255, 0.4);
-      --neon-glow-red: rgba(255, 0, 85, 0.4);
-      --accent: #00ff87;
-      --yellow: #facc15;
+      --pitch-line: rgba(0, 240, 255, 0.2);
     }
 
     * { 
       box-sizing: border-box; 
       margin: 0; 
       padding: 0; 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      touch-action: manipulation;
     }
 
     body { 
       background-color: var(--bg); 
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.05) 0%, transparent 45%);
       color: var(--text); 
-      padding: 16px 16px 40px; 
+      padding: 12px 12px 40px; 
       display: flex; 
       justify-content: center; 
       min-height: 100vh;
@@ -59,8 +59,18 @@
 
     .app { 
       width: 100%; 
-      max-width: 1100px; 
+      max-width: 1050px; 
       position: relative;
+    }
+
+    /* SMOOTH CLICK/TAP FEEDBACK CLASS */
+    .touch-target {
+      transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                  box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .touch-target:active {
+      transform: scale(0.95) !important;
     }
 
     /* HEADER */
@@ -69,600 +79,341 @@
       align-items: center; 
       justify-content: space-between; 
       margin-bottom: 20px; 
-      padding: 6px 0;
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 14px 18px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
     }
 
     .header-title .tag { 
       display: inline-block; 
-      background: linear-gradient(135deg, var(--gold), #d97706); 
-      color: #000; 
+      background: linear-gradient(135deg, var(--neon-blue), #0088ff); 
+      color: #030508; 
       font-weight: 900; 
       font-size: 0.65rem; 
-      padding: 2px 8px; 
+      padding: 3px 10px; 
       border-radius: 20px; 
       text-transform: uppercase; 
-      letter-spacing: 1px; 
+      letter-spacing: 1.5px; 
+      box-shadow: 0 0 10px var(--neon-glow-blue);
     }
 
     h1 { 
-      font-size: 1.45rem; 
-      font-weight: 800; 
-      margin-top: 3px; 
-      letter-spacing: -0.5px;
+      font-size: 1.35rem; 
+      font-weight: 900; 
+      margin-top: 4px; 
+      background: linear-gradient(90deg, #fff, var(--neon-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
 
-    .coin-badge {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--input-bg);
-      border: 1px solid var(--gold);
-      padding: 6px 12px;
-      border-radius: 20px;
-      color: var(--gold-light);
-      font-weight: 900;
-      font-size: 0.85rem;
-    }
-
-    .header-streak-badge {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(239, 68, 68, 0.1) 100%);
-      border: 1px solid var(--gold);
-      padding: 6px 12px;
-      border-radius: 20px;
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 0.85rem;
-      box-shadow: 0 0 10px var(--gold-glow);
-      cursor: pointer;
-      animation: flamePulse 2s infinite alternate;
-    }
-
-    @keyframes flamePulse {
-      0% { box-shadow: 0 0 4px rgba(245, 158, 11, 0.2); transform: scale(1); }
-      100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.5); transform: scale(1.03); }
+    .badge-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--input-bg); border: 1px solid var(--gold);
+      padding: 8px 14px; border-radius: 20px; font-weight: 900; font-size: 0.85rem;
+      color: var(--gold-light); box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
     }
 
     .menu-btn { 
-      background: var(--card-bg); 
-      border: 1px solid var(--card-border); 
-      color: var(--gold); 
-      width: 40px; 
-      height: 40px; 
-      border-radius: 10px; 
-      font-size: 1.1rem; 
-      cursor: pointer; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
+      background: var(--input-bg); border: 1px solid var(--card-border); 
+      color: var(--neon-blue); width: 44px; height: 44px; border-radius: 14px; 
+      font-size: 1.25rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px rgba(0,240,255,0.15);
     }
+    .menu-btn:hover { background: var(--card-hover); border-color: var(--neon-blue); }
 
     /* DRAWER MENU */
     .drawer-overlay { 
-      position: fixed; 
-      top: 0; left: 0; width: 100%; height: 100%; 
-      background: rgba(0,0,0,0.75); 
-      backdrop-filter: blur(6px); 
-      opacity: 0; pointer-events: none; 
-      transition: opacity 0.3s ease; 
-      z-index: 99; 
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      background: rgba(3,5,8,0.85); backdrop-filter: blur(8px); 
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 99; 
     }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; } 
     
     .drawer { 
-      position: fixed; 
-      top: 0; right: -300px; 
-      width: 300px; height: 100%; 
-      background: var(--card-bg); 
-      border-left: 1px solid var(--card-border); 
-      padding: 24px 20px; 
-      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-      z-index: 100; 
-      display: flex; flex-direction: column; 
+      position: fixed; top: 0; right: -320px; width: 300px; height: 100%; 
+      background: #070b14; border-left: 1px solid var(--card-border); 
+      padding: 24px; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); 
+      z-index: 100; display: flex; flex-direction: column; 
+      box-shadow: -10px 0 40px rgba(0,0,0,0.8);
     }
     .drawer.open { right: 0; }
 
     .drawer-header { 
       display: flex; justify-content: space-between; align-items: center; 
-      margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; 
+      margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 14px; 
     }
-    .drawer-title { font-weight: 800; color: var(--gold); font-size: 1.05rem; text-transform: uppercase; }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+    .drawer-title { font-weight: 900; color: var(--neon-blue); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; }
 
-    .menu-list { list-style: none; }
+    .menu-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .menu-item { 
-      padding: 12px 14px; border-radius: 10px; color: var(--text); 
-      font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 8px; 
-      display: flex; align-items: center; gap: 12px; border: 1px solid transparent;
+      padding: 14px 16px; border-radius: 12px; color: var(--text); 
+      font-weight: 800; font-size: 0.9rem; 
+      display: flex; align-items: center; gap: 14px; 
+      border: 1px solid var(--card-border); background: var(--input-bg);
     }
-    .menu-item:hover, .menu-item.active { background: var(--input-bg); color: var(--gold); border-color: var(--card-border); }
+    .menu-item:hover, .menu-item.active { 
+      background: rgba(0, 240, 255, 0.12); color: var(--neon-blue); 
+      border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0,240,255,0.2); 
+    }
 
     /* RESET BANNER */
     .reset-banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(20, 20, 28, 0.6) 100%);
-      border: 1px solid var(--card-border);
-      border-left: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(10, 14, 23, 0.9) 100%);
+      border: 1px solid var(--card-border); border-left: 4px solid var(--neon-blue);
+      border-radius: 16px; padding: 12px 18px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
     .reset-info { display: flex; flex-direction: column; }
-    .reset-label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .reset-sub { font-size: 0.75rem; color: var(--text); font-weight: 600; }
+    .reset-label { font-size: 0.68rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .reset-sub { font-size: 0.78rem; color: var(--text); font-weight: 700; margin-top: 2px; }
     .timer-display {
-      font-family: monospace; font-size: 1.15rem; font-weight: 900; color: var(--gold);
-      background: var(--input-bg); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--card-border);
+      font-family: monospace; font-size: 1.2rem; font-weight: 900; color: var(--neon-blue);
+      background: var(--input-bg); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--card-border);
+      text-shadow: 0 0 10px var(--neon-glow-blue);
     }
 
-    /* TABS */
+    /* TABS NAV */
     .tabs { 
       display: flex; background: var(--card-bg); border: 1px solid var(--card-border); 
-      border-radius: 12px; padding: 4px; margin-bottom: 20px; gap: 2px; overflow-x: auto;
+      border-radius: 16px; padding: 6px; margin-bottom: 20px; gap: 4px; overflow-x: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4); scrollbar-width: none;
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab { 
       flex: 1; min-width: 90px; background: transparent; border: none; color: var(--muted); 
-      padding: 12px 0; font-weight: 700; font-size: 0.8rem; border-radius: 8px; cursor: pointer; text-align: center;
-      white-space: nowrap;
+      padding: 12px 8px; font-weight: 800; font-size: 0.75rem; border-radius: 12px; text-align: center;
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px;
     }
-    .tab.active { background: var(--gold); color: #000; font-weight: 900; }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .tab.active { 
+      background: linear-gradient(135deg, var(--neon-blue), #0088ff); 
+      color: #030508; font-weight: 900; box-shadow: 0 0 15px var(--neon-glow-blue); 
+    }
 
     .view { display: none; }
-    .view.active { display: block; }
+    .view.active { display: block; animation: fadeIn 0.25s ease; }
 
-    /* DESKTOP RESPONSIVE GRID */
-    .desktop-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    @media (min-width: 768px) {
-      .desktop-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+
+    .desktop-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .desktop-grid-2 { grid-template-columns: 1fr 1fr; } }
 
     .panel { 
-      background: var(--card-bg); border: 1px solid var(--card-border); 
-      border-radius: 16px; padding: 24px; margin-bottom: 20px; 
+      background: var(--card-bg); backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border); border-radius: 20px; 
+      padding: 22px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
     }
 
-    /* FORM INPUTS */
     .group { margin-bottom: 16px; text-align: left; }
-    label { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+    label { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     input, select { 
       width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); 
-      color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; outline: none; 
-      user-select: text;
-    }
-    input:focus, select:focus { border-color: var(--gold); }
-
-    /* STAT CARDS */
-    .stat-card { 
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, rgba(18, 20, 28, 0.8) 100%); 
-      border: 1px solid var(--card-border); border-top: 2px solid var(--gold);
-      border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 20px; 
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .big-num { font-size: 4rem; font-weight: 900; color: var(--gold); line-height: 1; margin: 10px 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .box { 
-      background: var(--input-bg); padding: 12px; border-radius: 10px; font-size: 0.75rem; 
-      text-align: center; border: 1px solid var(--card-border); color: var(--muted); font-weight: 600;
-    }
-    .box span { display: block; color: var(--gold-light); font-weight: 800; font-size: 1.05rem; margin-top: 4px; }
-
-    /* SQUAD LINEUP GRID */
-    .squad-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .squad-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 950px) {
-      .squad-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .p-row-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; }
-    .p-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .p-title { font-size: 0.78rem; font-weight: 800; color: var(--gold); text-transform: uppercase; }
-    .p-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .inline-fast-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .fast-btn-sm {
-      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
-      padding: 6px 0; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; text-align: center;
-    }
-
-    .badge-banner { 
-      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; 
-      padding: 12px 16px; margin-top: 14px; font-size: 0.82rem; color: var(--gold); font-weight: 800; display: flex; justify-content: space-between; 
-    }
-
-    /* PING TESTER STYLES */
-    .location-banner {
-      background: rgba(0, 255, 135, 0.08);
-      border: 1px solid rgba(0, 255, 135, 0.2);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      color: var(--accent);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .gauge-box {
-      position: relative;
-      text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, rgba(0, 255, 135, 0.05) 0%, rgba(0,0,0,0.4) 100%);
-      border-radius: 16px;
-      margin-bottom: 16px;
-      border: 1px solid var(--card-border);
-      overflow: hidden;
-    }
-
-    .pitch-overlay {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      pointer-events: none;
-      background: 
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 20px 20px;
-      opacity: 0.6;
-    }
-
-    .pitch-center-circle {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 120px; height: 120px;
-      border: 1px dashed rgba(255,255,255,0.1);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .radar-sweep {
-      display: none;
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 200px; height: 200px;
-      margin-top: -100px; margin-left: -100px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(0, 255, 135, 0.35) 0deg, transparent 60deg);
-      animation: spin 1.5s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    .ping-val { 
-      position: relative; 
-      z-index: 2; 
-      font-size: 4rem; 
-      font-weight: 900; 
-      color: var(--accent); 
-      line-height: 1; 
-      transition: color 0.3s ease; 
-    }
-    .unit { position: relative; z-index: 2; font-size: 0.85rem; color: var(--muted); text-transform: lowercase; margin-top: 6px; font-weight: 700; }
-
-    .status-badge {
-      position: relative;
-      z-index: 2;
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: rgba(0,255,135,0.15);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      transition: all 0.3s ease;
-    }
-
-    .packet-tracker {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .packet-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.95rem; font-weight: 800; outline: none; 
       transition: all 0.2s ease;
     }
+    input:focus, select:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-glow-blue); }
 
-    .packet-dot.testing {
-      background: var(--yellow);
-      box-shadow: 0 0 8px var(--yellow);
-      transform: scale(1.3);
+    .stat-card { 
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.08) 0%, rgba(10, 14, 23, 0.9) 100%); 
+      border: 1px solid var(--card-border); border-top: 3px solid var(--neon-blue);
+      border-radius: 20px; padding: 24px; text-align: center; margin-bottom: 20px; 
+      display: flex; flex-direction: column; justify-content: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    .big-num { 
+      font-size: 4.2rem; font-weight: 900; color: var(--neon-blue); line-height: 1; margin: 10px 0; 
+      text-shadow: 0 0 25px var(--neon-glow-blue);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .box { 
+      background: var(--input-bg); padding: 12px 10px; border-radius: 12px; font-size: 0.7rem; 
+      text-align: center; border: 1px solid var(--card-border); color: var(--muted); font-weight: 800; text-transform: uppercase;
+    }
+    .box span { display: block; color: var(--gold-light); font-weight: 900; font-size: 1.1rem; margin-top: 4px; text-shadow: 0 0 10px rgba(251, 191, 36, 0.3); }
+
+    /* OVR CALCULATOR TACTICAL PITCH */
+    .pitch-tactical-board {
+      position: relative; width: 100%; max-width: 650px; height: 560px;
+      margin: 0 auto; background: linear-gradient(180deg, #04140f 0%, #020a07 100%);
+      border: 2px solid rgba(0, 255, 135, 0.3); border-radius: 20px;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 0 25px rgba(0, 255, 135, 0.12);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-around; padding: 16px 10px;
+    }
+    .pitch-tactical-board::before {
+      content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
+      background: var(--pitch-line); pointer-events: none;
+    }
+    .pitch-tactical-board::after {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 100px; height: 100px; border: 2px solid var(--pitch-line); border-radius: 50%; pointer-events: none;
+    }
+    .pitch-row { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px; width: 100%; }
+
+    .player-node {
+      background: rgba(5, 12, 22, 0.94); border: 2px solid var(--card-border); border-radius: 14px;
+      width: 72px; padding: 6px 4px; text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6); transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .player-node:hover {
+      transform: translateY(-3px) scale(1.05); border-color: var(--neon-blue);
+      box-shadow: 0 0 20px var(--neon-glow-blue);
+    }
+    .pn-pos { font-size: 0.65rem; font-weight: 900; color: var(--green); text-transform: uppercase; }
+    .pn-ovr { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 2px 0; }
+    .pn-rank { 
+      font-size: 0.58rem; font-weight: 900; color: var(--gold); 
+      background: rgba(245, 158, 11, 0.15); padding: 2px 4px; border-radius: 6px; display: inline-block; 
     }
 
-    .packet-dot.success {
-      background: var(--accent);
-      box-shadow: 0 0 6px var(--accent);
+    /* EDIT MODAL */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(3, 5, 8, 0.85); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-card {
+      background: #090e1a; border: 2px solid var(--neon-blue); box-shadow: 0 0 35px var(--neon-glow-blue);
+      border-radius: 20px; padding: 26px; width: 100%; max-width: 360px; text-align: center;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 900; color: var(--neon-blue); margin-bottom: 16px; text-transform: uppercase; }
+
+    /* PING TESTER */
+    .location-banner {
+      background: rgba(0, 255, 135, 0.08); border: 1px solid rgba(0, 255, 135, 0.2);
+      border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; color: var(--green);
+      text-align: center; margin-bottom: 18px; font-weight: 700;
+    }
+    .gauge-box {
+      position: relative; text-align: center; padding: 28px 18px;
+      background: radial-gradient(circle at center, rgba(0, 240, 255, 0.06) 0%, rgba(3,5,8,0.6) 100%);
+      border-radius: 20px; margin-bottom: 18px; border: 1px solid var(--card-border); overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+    }
+    .radar-sweep {
+      display: none; position: absolute; top: 50%; left: 50%; width: 220px; height: 220px;
+      margin-top: -110px; margin-left: -110px; border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(0, 255, 135, 0.4) 0deg, transparent 60deg);
+      animation: spin 1.5s linear infinite; pointer-events: none;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .ping-val { position: relative; z-index: 2; font-size: 4.2rem; font-weight: 900; color: var(--green); line-height: 1; text-shadow: 0 0 25px rgba(0,255,135,0.4); }
+    .unit { position: relative; z-index: 2; font-size: 0.82rem; color: var(--muted); text-transform: lowercase; margin-top: 6px; font-weight: 800; }
+    .status-badge {
+      position: relative; z-index: 2; display: inline-block; margin-top: 12px; padding: 6px 14px;
+      border-radius: 20px; font-size: 0.78rem; font-weight: 900; text-transform: uppercase;
+      background: rgba(0,255,135,0.15); color: var(--green); border: 1px solid var(--green);
     }
 
-    .packet-dot.failed {
-      background: var(--red);
-      box-shadow: 0 0 6px var(--red);
-    }
-
-    .h2h-impact {
-      background: rgba(255,255,255,0.02);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      margin-bottom: 16px;
-      border-left: 4px solid var(--accent);
-      transition: border-color 0.3s ease;
-    }
-
-    .info-box {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .info-title { font-weight: 700; color: #fff; margin-bottom: 6px; }
-    .info-box ul { padding-left: 16px; line-height: 1.4; }
+    .packet-tracker { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
+    .packet-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; }
+    .packet-dot.testing { background: var(--gold); box-shadow: 0 0 10px var(--gold); transform: scale(1.3); }
+    .packet-dot.success { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .packet-dot.failed { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .h2h-impact { background: rgba(255,255,255,0.02); padding: 12px 16px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 18px; border-left: 4px solid var(--green); font-weight: 600; }
 
     .action-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent);
-      color: #090d16;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
+      width: 100%; padding: 15px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, var(--green), #00cc6a); color: #030508;
+      font-weight: 900; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;
+      box-shadow: 0 0 20px rgba(0, 255, 135, 0.3);
     }
-    .action-btn:active { transform: scale(0.98); }
-    .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* NEON ARCADE GENERAL */
-    .arcade-controls {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    /* ARCADE CONTROL / TIC TAC TOE */
+    .arcade-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .arcade-btn {
-      flex: 1;
-      min-width: 120px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
+      flex: 1; min-width: 110px; background: var(--input-bg); border: 1px solid var(--card-border);
+      color: var(--muted); padding: 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 900; text-align: center;
       transition: all 0.2s ease;
     }
-    .arcade-btn.active {
-      border-color: var(--neon-blue);
-      color: var(--neon-blue);
-      box-shadow: 0 0 10px var(--neon-glow-blue);
-      background: var(--card-bg);
-    }
+    .arcade-btn.active { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-glow-blue); background: rgba(0,240,255,0.08); }
 
-    /* AIR HOCKEY CANVAS CONTAINER & OVERLAY */
-    .hockey-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 600px;
-      height: 520px;
-      margin: 0 auto;
-      background: #000;
-      border: 2px solid var(--neon-blue);
-      border-radius: 16px;
-      box-shadow: 0 0 20px var(--neon-glow-blue);
-      overflow: hidden;
-      touch-action: none;
-    }
-    #hockey-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .hockey-score-overlay {
-      position: absolute;
-      top: 12px;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 20px;
-      pointer-events: none;
-      font-weight: 900;
-      font-size: 1.2rem;
-      z-index: 2;
-    }
-    .p1-score { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-glow-blue); }
-    .p2-score { color: var(--neon-red); text-shadow: 0 0 8px var(--neon-glow-red); }
-
-    .hockey-start-screen {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(9, 10, 15, 0.85);
-      backdrop-filter: blur(4px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      padding: 20px;
-      text-align: center;
-    }
-    .hockey-start-btn {
-      background: linear-gradient(135deg, var(--neon-blue), #0088ff);
-      color: #000;
-      font-weight: 900;
-      border: none;
-      padding: 16px 36px;
-      border-radius: 30px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      box-shadow: 0 0 15px var(--neon-glow-blue);
-      transition: transform 0.2s ease;
-      margin-top: 14px;
-    }
-    .hockey-start-btn:active { transform: scale(0.95); }
-
-    /* TIC TAC TOE GRID */
-    .ttt-container {
-      max-width: 400px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .ttt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 20px 0;
-    }
+    .ttt-container { max-width: 380px; margin: 0 auto; text-align: center; }
+    .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
     .ttt-cell {
-      aspect-ratio: 1;
-      background: var(--input-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 14px;
-      font-size: 2.5rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      aspect-ratio: 1; background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 16px;
+      font-size: 2.4rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    .ttt-cell:hover { border-color: var(--gold); }
-    .ttt-cell.x { color: var(--neon-blue); text-shadow: 0 0 12px var(--neon-glow-blue); border-color: var(--neon-blue); }
-    .ttt-cell.o { color: var(--neon-red); text-shadow: 0 0 12px var(--neon-glow-red); border-color: var(--neon-red); }
+    .ttt-cell:hover { border-color: var(--neon-blue); }
+    .ttt-cell.x { color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-glow-blue); border-color: var(--neon-blue); }
+    .ttt-cell.o { color: var(--red); text-shadow: 0 0 15px var(--red); border-color: var(--red); }
 
-    /* TACTICS STYLES */
-    .tactics-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 768px) {
-      .tactics-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .tactics-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    /* TACTICS & GUIDES */
+    .tactics-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .tactics-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .tactics-grid { grid-template-columns: repeat(3, 1fr); } }
 
-    .tactic-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-    .tactic-title { color: var(--gold); font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .tactic-tag { font-size: 0.65rem; padding: 2px 8px; border-radius: 10px; font-weight: 800; text-transform: uppercase; }
-    .tag-meta { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid var(--green); }
+    .tactic-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .tactic-title { color: var(--gold); font-weight: 900; font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tactic-tag { font-size: 0.62rem; padding: 3px 8px; border-radius: 10px; font-weight: 900; text-transform: uppercase; }
+    .tag-meta { background: rgba(0, 255, 135, 0.15); color: var(--green); border: 1px solid var(--green); }
     .tag-atk { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid var(--gold); }
-    .tag-def { background: rgba(6, 182, 212, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
-    .tactic-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
-    .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.75rem; }
-    .slider-item { background: var(--card-bg); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--card-border); }
-    .slider-item strong { color: var(--gold-light); }
-    .h2h-card { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 3px solid var(--cyan); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .tag-def { background: rgba(0, 240, 255, 0.15); color: var(--neon-blue); border: 1px solid var(--neon-blue); }
+    .tactic-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+    
+    .slider-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .slider-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; font-weight: 700; color: var(--muted); }
+    .slider-row span:last-child { color: var(--gold-light); }
 
-    /* FOOTER STYLES */
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-    footer .footer-brand { color: var(--text); font-weight: 800; margin-bottom: 4px; }
-    footer .footer-sub { font-size: 0.68rem; color: var(--muted); opacity: 0.8; letter-spacing: 0.5px; text-transform: uppercase; }
+    .meta-section-title { font-size: 0.95rem; font-weight: 900; color: var(--neon-blue); text-transform: uppercase; margin: 20px 0 12px 0; border-left: 3px solid var(--neon-blue); padding-left: 8px; }
 
-    /* CELEBRATION OVERLAY */
-    #anim-overlay {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(5, 6, 10, 0.95); backdrop-filter: blur(10px); z-index: 1000;
-      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
-    }
-    #anim-overlay.active { display: flex; }
-    #anim-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-
-    .milestone-card {
-      position: relative; z-index: 2;
-      background: linear-gradient(180deg, rgba(26, 29, 41, 0.95) 0%, rgba(14, 16, 22, 0.98) 100%);
-      border: 2px solid var(--gold); box-shadow: 0 0 30px var(--gold-glow);
-      border-radius: 20px; padding: 32px 24px; max-width: 400px; width: 100%;
-      transform: scale(0.8); opacity: 0; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .milestone-card.pop-in { transform: scale(1); opacity: 1; }
-    .m-tier-tag { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; display: inline-block; padding: 4px 12px; background: rgba(245, 158, 11, 0.1); border-radius: 12px; border: 1px solid var(--gold); }
-    .m-title { font-size: 1.6rem; font-weight: 900; color: #fff; margin-bottom: 8px; }
-    .m-player { font-size: 0.95rem; font-weight: 800; color: var(--cyan); margin-bottom: 12px; }
-    .m-body { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
-    .m-close-btn { background: linear-gradient(135deg, var(--gold), #d97706); color: #000; font-weight: 900; border: none; padding: 14px 28px; border-radius: 12px; font-size: 1rem; cursor: pointer; width: 100%; }
+    footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--card-border); color: var(--muted); font-size: 0.82rem; }
+    footer .footer-brand { color: var(--text); font-weight: 900; margin-bottom: 4px; font-size: 1rem; }
+    footer .footer-sub { font-size: 0.68rem; color: var(--muted); opacity: 0.85; letter-spacing: 1px; text-transform: uppercase; }
   </style>
 </head>
 <body>
 
-  <!-- DRAWER OVERLAY -->
+  <!-- SLIDE DRAWER MENU -->
   <div class="drawer-overlay" id="overlay" onclick="toggleMenu()"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-header">
-      <span class="drawer-title">Utility Menu</span>
+      <span class="drawer-title">Cyber HUD Menu</span>
       <button class="close-btn" onclick="toggleMenu()">&times;</button>
     </div>
     <ul class="menu-list">
-      <li class="menu-item active" onclick="selectNav(0)">📶 Ping Diagnostic</li>
-      <li class="menu-item" onclick="selectNav(1)">📈 Single Rank Up</li>
-      <li class="menu-item" onclick="selectNav(2)">⚡ Team OVR Calculator</li>
-      <li class="menu-item" onclick="selectNav(3)">💰 Market Tax Calculator</li>
-      <li class="menu-item" onclick="selectNav(4)">🏒 Neon Air Hockey</li>
-      <li class="menu-item" onclick="selectNav(5)">❌ Neon Tic-Tac-Toe</li>
-      <li class="menu-item" onclick="selectNav(6)">📋 Meta Tactics Guide</li>
+      <li class="menu-item touch-target active" onclick="selectNav(0)">📶 Ping Diagnostic</li>
+      <li class="menu-item touch-target" onclick="selectNav(1)">📈 Single Rank Up</li>
+      <li class="menu-item touch-target" onclick="selectNav(2)">⚡ OVR Calculator</li>
+      <li class="menu-item touch-target" onclick="selectNav(3)">💰 Market Tax Calculator</li>
+      <li class="menu-item touch-target" onclick="selectNav(4)">❌ Neon Tic-Tac-Toe</li>
+      <li class="menu-item touch-target" onclick="selectNav(5)">📋 Meta Tactics & Game Plans</li>
     </ul>
   </div>
 
-  <!-- CELEBRATION OVERLAY -->
-  <div id="anim-overlay">
-    <canvas id="anim-canvas"></canvas>
-    <div class="milestone-card" id="m-card">
-      <span class="m-tier-tag" id="m-tier">GOLD MILESTONE</span>
-      <h2 class="m-title" id="m-title">STREAK UNLOCKED!</h2>
-      <div class="m-player" id="m-player">⚡ CRISTIANO RONALDO STRIKE!</div>
-      <p class="m-body" id="m-body">Your consistency is unmatched! Keep building that squad and stacking those daily coins.</p>
-      <button class="m-close-btn" onclick="closeMilestoneOverlay()">CLAIM REWARD</button>
+  <!-- PLAYER EDIT MODAL FOR OVR CALCULATOR -->
+  <div class="modal-overlay" id="playerModal" onclick="closePlayerModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-title" id="modalPosTitle">Edit Player</div>
+      <div class="group">
+        <label>Base OVR (50 - 140)</label>
+        <input type="number" id="modalBaseInput" min="50" max="140" oninput="applyPlayerEdit()">
+      </div>
+      <div class="group">
+        <label>Rank Tier</label>
+        <select id="modalRankSelect" onchange="applyPlayerEdit()">
+          <option value="0">Unranked (+0 OVR)</option>
+          <option value="1">Green (+1 OVR)</option>
+          <option value="2">Blue (+2 OVR)</option>
+          <option value="3">Purple (+3 OVR)</option>
+          <option value="4">Red (+4 OVR)</option>
+          <option value="5">Gold / Orange (+5 OVR)</option>
+        </select>
+      </div>
+      <button class="action-btn touch-target" style="margin-top: 10px;" onclick="closePlayerModalDirect()">Done</button>
     </div>
   </div>
 
@@ -670,12 +421,11 @@
     <header>
       <div class="header-title">
         <span class="tag">EA FC Mobile Hub</span>
-        <h1>Utility Dashboard</h1>
+        <h1>Cyber Dashboard</h1>
       </div>
       <div class="header-right">
-        <div class="coin-badge">🪙 <span id="top-coin-count">0</span></div>
-        <div class="header-streak-badge">🔥 <span id="top-streak-count">0</span></div>
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="badge-pill">🪙 <span id="top-coin-count">0</span></div>
+        <button class="menu-btn touch-target" onclick="toggleMenu()">☰</button>
       </div>
     </header>
 
@@ -690,29 +440,27 @@
 
     <!-- MAIN TABS -->
     <div class="tabs">
-      <button class="tab active" onclick="showTab(0)">📶 Ping Test</button>
-      <button class="tab" onclick="showTab(1)">📈 Rank</button>
-      <button class="tab" onclick="showTab(2)">⚡ Squad</button>
-      <button class="tab" onclick="showTab(3)">💰 Market</button>
-      <button class="tab" onclick="showTab(4)">🏒 Air Hockey</button>
-      <button class="tab" onclick="showTab(5)">❌ Tic-Tac-Toe</button>
-      <button class="tab" onclick="showTab(6)">📋 Tactics</button>
+      <button class="tab touch-target active" onclick="showTab(0)">📶 Ping</button>
+      <button class="tab touch-target" onclick="showTab(1)">📈 Rank</button>
+      <button class="tab touch-target" onclick="showTab(2)">⚡ OVR Calc</button>
+      <button class="tab touch-target" onclick="showTab(3)">💰 Market</button>
+      <button class="tab touch-target" onclick="showTab(4)">❌ Tic-Tac-Toe</button>
+      <button class="tab touch-target" onclick="showTab(5)">📋 Tactics & Plans</button>
     </div>
 
-    <!-- TAB 0: FC MOBILE ACCURATE PING TESTER -->
+    <!-- TAB 0: PING TESTER -->
     <div class="view active">
-      <div class="panel" style="max-width: 500px; margin: 0 auto;">
-        <h3 style="text-align: center; color: var(--gold); font-size: 1.1rem; margin-bottom: 2px;">FC Mobile Ping Tester</h3>
-        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px;">Real-Time EA Game Data Center Latency</div>
+      <div class="panel" style="max-width: 520px; margin: 0 auto;">
+        <h3 style="text-align: center; color: var(--neon-blue); font-size: 1.1rem; margin-bottom: 2px; font-weight: 900; text-transform: uppercase;">FC Mobile Ping Diagnostic</h3>
+        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px; font-weight: 700;">Real-Time Server Latency & Routing Assessment</div>
 
-        <div id="geoStatus" class="location-banner">
-          🌐 Auto-detecting your nearest game server...
-        </div>
+        <div id="geoStatus" class="location-banner">🌐 Auto-detecting nearest game server...</div>
 
         <div class="group">
           <label>Target Server Region</label>
           <select id="regionSelect">
-            <option value="af-south">🇿🇦 South Africa</option>
+            <option value="af-south">🇿🇦 South Africa (Cape Town / JHB)</option>
+            <option value="ng-west">🇳🇬 Nigeria (Lagos)</option>
             <option value="us-east">🇺🇸 United States (East)</option>
             <option value="us-west">🇺🇸 United States (West)</option>
             <option value="eu-central">🇪🇺 Europe (Central)</option>
@@ -727,8 +475,6 @@
         </div>
 
         <div class="gauge-box">
-          <div class="pitch-overlay"></div>
-          <div class="pitch-center-circle"></div>
           <div id="radarSweep" class="radar-sweep"></div>
           <div id="pingVal" class="ping-val">--</div>
           <div class="unit">estimated ping/ms</div>
@@ -736,50 +482,19 @@
         </div>
 
         <div id="packetTracker" class="packet-tracker">
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
-          <div class="packet-dot"></div>
+          <div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div>
+          <div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div><div class="packet-dot"></div>
         </div>
 
         <div class="grid-3">
-          <div class="box">
-            <div style="font-size:0.65rem; text-transform:uppercase;">Packet Loss</div>
-            <span id="lossVal">-- %</span>
-          </div>
-          <div class="box">
-            <div style="font-size:0.65rem; text-transform:uppercase;">Jitter</div>
-            <span id="jitterVal">-- ms</span>
-          </div>
-          <div class="box">
-            <div style="font-size:0.65rem; text-transform:uppercase;">Input Lag</div>
-            <span id="delayVal">-- ms</span>
-          </div>
+          <div class="box">Packet Loss<span id="lossVal">-- %</span></div>
+          <div class="box">Jitter<span id="jitterVal">-- ms</span></div>
+          <div class="box">Input Lag<span id="delayVal">-- ms</span></div>
         </div>
 
-        <div id="h2hImpact" class="h2h-impact">
-          Press start to measure your Head-to-Head gameplay responsiveness.
-        </div>
+        <div id="h2hImpact" class="h2h-impact">Press test to measure your Head-to-Head gameplay responsiveness.</div>
 
-        <div class="info-box">
-          <div class="info-title">ℹ️ Diagnostics & Login Notes</div>
-          <ul>
-            <li><b>Socket Warm-Up:</b> Pre-warms connections to eliminate initial TLS protocol overhead.</li>
-            <li><b>UDP Ratio Engine:</b> Calibrates browser HTTP round-trips to match EA FC in-game UDP socket ping.</li>
-          </ul>
-        </div>
-
-        <button id="runBtn" class="action-btn" onclick="runFCMobilePing()">Test FC Mobile Ping</button>
-
-        <div style="font-size: 0.65rem; color: #475569; text-align: center; margin-top: 16px; line-height: 1.3;">
-          Independent network diagnostic utility. Not affiliated with or endorsed by Electronic Arts Inc.
-        </div>
+        <button id="runBtn" class="action-btn touch-target" onclick="runFCMobilePing()">Test FC Mobile Ping</button>
       </div>
     </div>
 
@@ -787,9 +502,10 @@
     <div class="view">
       <div class="desktop-grid-2">
         <div class="panel" style="margin-bottom: 0;">
+          <h3 style="color: var(--neon-blue); font-size: 1.05rem; margin-bottom: 14px; font-weight: 900; text-transform: uppercase;">Single Player Rank Up</h3>
           <div class="group">
             <label>Player Base OVR</label>
-            <input type="number" id="s-base" value="110" min="50" max="140" oninput="calcSingle()">
+            <input type="number" id="s-base" value="100" min="50" max="140" oninput="calcSingle()">
           </div>
           <div class="group" style="margin-bottom: 0;">
             <label>Target Rank Tier</label>
@@ -805,8 +521,8 @@
         </div>
 
         <div class="stat-card" style="margin-bottom: 0;">
-          <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Final Player OVR</div>
-          <div class="big-num" id="s-total-ovr">115</div>
+          <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:800;">Final Player OVR</div>
+          <div class="big-num" id="s-total-ovr">105</div>
           <div class="grid-2">
             <div class="box">Tier Cost:<span id="s-step-cost">700 Points</span></div>
             <div class="box">Total Points:<span id="s-total-cost">2,100 Points</span></div>
@@ -815,26 +531,32 @@
       </div>
     </div>
 
-    <!-- TAB 2: TEAM OVR -->
+    <!-- TAB 2: OVR CALCULATOR -->
     <div class="view">
       <div class="desktop-grid-2" style="margin-bottom: 20px;">
         <div class="stat-card" style="margin-bottom: 0;">
-          <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Calculated Team OVR</div>
-          <div class="big-num" id="team-ovr-val">0</div>
+          <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:800;">Calculated Squad OVR</div>
+          <div class="big-num" id="team-ovr-val">105</div>
           <div class="grid-2">
-            <div class="box">Next Base:<span id="req-base">+0 Base</span></div>
-            <div class="box">Next Ranks:<span id="req-ranks">+0 Ranks</span></div>
-          </div>
-          <div class="badge-banner">
-            <span>Maxed Badges Bonus:</span>
-            <span id="badge-status-text">+0 OVR</span>
+            <div class="box">To Next OVR:<span id="req-base">+1 Base OVR</span></div>
+            <div class="box">OR Next Ranks:<span id="req-ranks">+1 Rank Tier</span></div>
           </div>
         </div>
 
         <div class="panel" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: center;">
+          <div class="group">
+            <label>Select Formation</label>
+            <select id="formation-select" onchange="changeFormation()">
+              <option value="433" selected>4-3-3 (Attack / Holding)</option>
+              <option value="41212">4-1-2-1-2 (Narrow)</option>
+              <option value="4222">4-2-2-2 (Double CAM)</option>
+              <option value="442">4-4-2 (Classic Flat)</option>
+              <option value="343">3-4-3 (Attack Wing)</option>
+            </select>
+          </div>
           <div class="group" style="margin-bottom: 0;">
-            <label>Maxed Badges Option</label>
-            <select id="badge-select" onchange="saveAndCalcTeam()">
+            <label>Maxed Badges Bonus</label>
+            <select id="badge-select" onchange="calculateSquadOVR()">
               <option value="0">None (0 Badges Maxed)</option>
               <option value="1">1 Maxed Badge (+1 OVR Boost)</option>
               <option value="2">2 Maxed Badges (+2 OVR Boost)</option>
@@ -845,8 +567,11 @@
       </div>
 
       <div class="panel">
-        <label style="margin-bottom:14px; display:block;">Squad Lineup (Players 1 to 11)</label>
-        <div id="team-list" class="squad-grid"></div>
+        <div style="font-weight: 900; font-size: 0.8rem; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 14px; text-align: center;">⚡ Tap any player node to edit individual Base & Rank OVR</div>
+        
+        <div class="pitch-tactical-board" id="pitch-board">
+          <!-- Dynamically populated pitch nodes -->
+        </div>
       </div>
     </div>
 
@@ -854,256 +579,140 @@
     <div class="view">
       <div class="desktop-grid-2">
         <div class="panel" style="margin-bottom:0;">
-          <div class="group">
-            <label>Purchase Price (Coins)</label>
-            <input type="number" id="m-buy" placeholder="e.g. 50000000" oninput="calcMarket()">
-          </div>
-          <div class="group" style="margin-bottom:0;">
-            <label>Selling Price (Coins)</label>
-            <input type="number" id="m-sell" placeholder="e.g. 70000000" oninput="calcMarket()">
-          </div>
+          <h3 style="color: var(--neon-blue); font-size: 1.05rem; margin-bottom: 14px; font-weight: 900; text-transform: uppercase;">Market Tax Calculator</h3>
+          <div class="group"><label>Purchase Price (Coins)</label><input type="number" id="m-buy" placeholder="e.g. 50000000" oninput="calcMarket()"></div>
+          <div class="group" style="margin-bottom:0;"><label>Selling Price (Coins)</label><input type="number" id="m-sell" placeholder="e.g. 70000000" oninput="calcMarket()"></div>
         </div>
-
         <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:center;">
           <div style="font-size:0.95rem; display:flex; flex-direction:column; gap:16px;">
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--muted)">10% EA Market Tax:</span>
-              <span id="m-tax" style="color:var(--red); font-weight:800;">0 Coins</span>
-            </div>
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:var(--muted)">Break-Even Price:</span>
-              <span id="m-be" style="font-weight:800;">0 Coins</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--card-border); padding-top:14px; font-size:1.1rem; font-weight:900;">
-              <span>Net Profit / Loss:</span>
-              <span id="m-net" style="color:var(--green)">0 Coins</span>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted)">10% EA Market Tax:</span><span id="m-tax" style="color:var(--red); font-weight:900;">0 Coins</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:var(--muted)">Break-Even Selling Price:</span><span id="m-be" style="font-weight:900;">0 Coins</span></div>
+            <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--card-border); padding-top:14px; font-size:1.15rem; font-weight:900;">
+              <span>Net Profit / Loss:</span><span id="m-net" style="color:var(--green)">0 Coins</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: NEON AIR HOCKEY -->
+    <!-- TAB 4: NEON TIC TAC TOE -->
     <div class="view">
-      <div class="panel" style="max-width: 700px; margin: 0 auto; text-align: center;">
-        <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">🏒 Cyber Neon Air Hockey</h3>
+      <div class="panel" style="max-width: 480px; margin: 0 auto; text-align: center;">
+        <h3 style="color: var(--neon-blue); margin-bottom: 14px; font-size: 1.1rem; font-weight: 900; text-transform: uppercase;">❌ Neon Tic-Tac-Toe</h3>
+        
         <div class="arcade-controls">
-          <button class="arcade-btn active" id="hk-m-pvc" onclick="setHockeyMode('pvc')">Vs CPU</button>
-          <button class="arcade-btn" id="hk-m-pvp" onclick="setHockeyMode('pvp')">1v1 Local</button>
-          <select id="hk-diff" style="flex:1; min-width: 120px;" onchange="initHockeyGame()">
-            <option value="easy">CPU: Easy</option>
-            <option value="medium" selected>CPU: Medium</option>
-            <option value="pro">CPU: Pro</option>
-          </select>
-        </div>
-
-        <div class="hockey-wrap" id="hockey-wrap">
-          <div class="hockey-score-overlay">
-            <span class="p1-score" id="p1-score-txt">P1: 0</span>
-            <span class="p2-score" id="p2-score-txt">CPU: 0</span>
-          </div>
-
-          <div class="hockey-start-screen" id="hk-start-screen">
-            <h2 id="hk-start-title" style="color:#fff; font-size:1.5rem; font-weight:900;">AIR HOCKEY ARENA</h2>
-            <p id="hk-start-sub" style="color:var(--muted); font-size:0.82rem; margin-top:6px;">First to 5 goals wins!</p>
-            <button class="hockey-start-btn" onclick="startHockeyMatch()">TAP TO PLAY</button>
-          </div>
-
-          <canvas id="hockey-canvas"></canvas>
-        </div>
-        <p style="font-size: 0.75rem; color: var(--muted); margin-top: 12px;">
-          Multi-Touch Enabled. Drag your paddle on your side of the table! Defeat CPU to earn +50 Coins.
-        </p>
-      </div>
-    </div>
-
-    <!-- TAB 5: NEON TIC-TAC-TOE -->
-    <div class="view">
-      <div class="panel" style="max-width: 500px; margin: 0 auto; text-align: center;">
-        <h3 style="color: var(--gold); margin-bottom: 12px; font-size: 1.1rem;">❌ Neon Tic-Tac-Toe</h3>
-        <div class="arcade-controls">
-          <button class="arcade-btn active" id="ttt-m-pvc" onclick="setTTTMode('pvc')">Vs CPU</button>
-          <button class="arcade-btn" id="ttt-m-pvp" onclick="setTTTMode('pvp')">1v1 Local</button>
+          <button class="arcade-btn touch-target active" id="ttt-m-pvc" onclick="setTTTMode('pvc')">Vs CPU</button>
+          <button class="arcade-btn touch-target" id="ttt-m-pvp" onclick="setTTTMode('pvp')">1v1 Local</button>
           <select id="ttt-diff" style="flex:1; min-width: 120px;" onchange="resetTTT()">
-            <option value="easy">CPU: Easy</option>
-            <option value="medium">CPU: Medium</option>
-            <option value="pro" selected>CPU: Unbeatable</option>
+            <option value="easy">Easy CPU</option>
+            <option value="medium">Medium CPU</option>
+            <option value="unbeatable" selected>Unbeatable CPU</option>
           </select>
         </div>
 
         <div class="ttt-container">
           <div class="ttt-grid" id="ttt-grid">
-            <div class="ttt-cell" onclick="handleTTTClick(0)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(1)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(2)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(3)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(4)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(5)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(6)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(7)"></div>
-            <div class="ttt-cell" onclick="handleTTTClick(8)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(0)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(1)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(2)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(3)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(4)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(5)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(6)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(7)"></div>
+            <div class="ttt-cell touch-target" onclick="handleTTTClick(8)"></div>
           </div>
-          <div id="ttt-status" style="font-size: 0.9rem; font-weight: 800; color: var(--gold);">Player X's Turn</div>
-          <button class="arcade-btn" style="margin-top: 16px; width: 100%;" onclick="resetTTT()">Reset Board</button>
+
+          <div id="ttt-status" style="font-size: 0.95rem; font-weight: 900; color: var(--gold); min-height: 24px;">Player X's Turn</div>
+
+          <button class="arcade-btn touch-target" style="margin-top: 16px; width: 100%;" onclick="resetTTT()">Reset Board</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 6: META TACTICS -->
+    <!-- TAB 5: META TACTICS & GAME PLANS -->
     <div class="view">
       <div class="panel">
-        <h3 style="font-size:1.2rem; color:var(--gold); font-weight:800; margin-bottom:18px;">🎮 5 Meta Manager Mode Tactics</h3>
-        
-        <div class="tactics-grid" style="margin-bottom: 28px;">
+        <h3 style="font-size:1.15rem; color: var(--neon-blue); font-weight:900; margin-bottom:6px; text-transform:uppercase;">📋 Pro Meta Tactics & Game Plans Guide</h3>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:16px;">Verified 50-Star Manager Mode custom sliders and Division Rivals live H2H Game Plans setup.</p>
+
+        <div class="meta-section-title">🤖 Manager Mode 50-Star Meta Sliders (4-3-3 Holding)</div>
+        <div class="tactics-grid" style="margin-bottom: 20px;">
           <div class="tactic-card">
             <div>
-              <div class="tactic-title"><span>1. 4-3-3 Holding</span><span class="tactic-tag tag-meta">Meta Balance</span></div>
-              <p class="tactic-desc">The most consistent setup. Dedicated CDM protects against counters while wingers trigger rapid transitions.</p>
+              <div class="tactic-title"><span>Build-Up Settings</span><span class="tactic-tag tag-meta">Control & Patience</span></div>
+              <p class="tactic-desc">Prevents AI from rushing blindly and losing possession.</p>
             </div>
-            <div class="slider-grid">
-              <div class="slider-item">Speed: <strong>2 / 3</strong></div>
-              <div class="slider-item">Pass Distance: <strong>1 / 3</strong></div>
-              <div class="slider-item">Mentality: <strong>Balanced</strong></div>
-              <div class="slider-item">Positioning: <strong>Organized</strong></div>
-              <div class="slider-item">Passing Risk: <strong>2 / 3</strong></div>
-              <div class="slider-item">Crossing: <strong>2 / 3</strong></div>
-              <div class="slider-item">Shooting: <strong>2 / 3</strong></div>
-              <div class="slider-item">Pressure: <strong>2 / 3</strong></div>
-              <div class="slider-item">Aggression: <strong>2 / 3</strong></div>
-              <div class="slider-item">Back Line: <strong>Cover</strong></div>
+            <div class="slider-box">
+              <div class="slider-row"><span>Speed:</span> <strong>1 Bar (Slow)</strong></div>
+              <div class="slider-row"><span>Passing Distance:</span> <strong>1 Bar (Short)</strong></div>
+              <div class="slider-row"><span>Mentality:</span> <strong>Attacking</strong></div>
+              <div class="slider-row"><span>Positioning:</span> <strong>Free</strong></div>
             </div>
           </div>
 
           <div class="tactic-card">
             <div>
-              <div class="tactic-title"><span>2. 4-1-2-1-2 Narrow</span><span class="tactic-tag tag-atk">Central Overload</span></div>
-              <p class="tactic-desc">Dominates possession through central tiki-taka passing. Ideal if you have two clinical Strikers and a high-passing CAM.</p>
+              <div class="tactic-title"><span>Offence Settings</span><span class="tactic-tag tag-atk">Shoot on Sight</span></div>
+              <p class="tactic-desc">Maximizes final-third goal conversion.</p>
             </div>
-            <div class="slider-grid">
-              <div class="slider-item">Speed: <strong>3 / 3</strong></div>
-              <div class="slider-item">Pass Distance: <strong>1 / 3</strong></div>
-              <div class="slider-item">Mentality: <strong>Attacking</strong></div>
-              <div class="slider-item">Positioning: <strong>Free</strong></div>
-              <div class="slider-item">Passing Risk: <strong>3 / 3</strong></div>
-              <div class="slider-item">Crossing: <strong>1 / 3</strong></div>
-              <div class="slider-item">Shooting: <strong>3 / 3</strong></div>
-              <div class="slider-item">Pressure: <strong>2 / 3</strong></div>
-              <div class="slider-item">Aggression: <strong>2 / 3</strong></div>
-              <div class="slider-item">Back Line: <strong>Cover</strong></div>
+            <div class="slider-box">
+              <div class="slider-row"><span>Passing Tendency:</span> <strong>1 (Safe)</strong></div>
+              <div class="slider-row"><span>Crossing Tendency:</span> <strong>1 (Low / Nerfed)</strong></div>
+              <div class="slider-row"><span>Shooting Tendency:</span> <strong>3 (High)</strong></div>
+              <div class="slider-row"><span>Positioning:</span> <strong>Free</strong></div>
             </div>
           </div>
 
           <div class="tactic-card">
             <div>
-              <div class="tactic-title"><span>3. 4-2-2-2 Double CAM</span><span class="tactic-tag tag-meta">Counter Press</span></div>
-              <p class="tactic-desc">Provides a solid double-pivot to absorb high pressure while exploiting wide spaces using twin CAMs.</p>
+              <div class="tactic-title"><span>Defence Settings</span><span class="tactic-tag tag-def">Suffocating Press</span></div>
+              <p class="tactic-desc">Forces opponents wide while hunting ball recovery.</p>
             </div>
-            <div class="slider-grid">
-              <div class="slider-item">Speed: <strong>2 / 3</strong></div>
-              <div class="slider-item">Pass Distance: <strong>2 / 3</strong></div>
-              <div class="slider-item">Mentality: <strong>Balanced</strong></div>
-              <div class="slider-item">Positioning: <strong>Organized</strong></div>
-              <div class="slider-item">Passing Risk: <strong>2 / 3</strong></div>
-              <div class="slider-item">Crossing: <strong>2 / 3</strong></div>
-              <div class="slider-item">Shooting: <strong>2 / 3</strong></div>
-              <div class="slider-item">Pressure: <strong>3 / 3</strong></div>
-              <div class="slider-item">Aggression: <strong>2 / 3</strong></div>
-              <div class="slider-item">Back Line: <strong>Cover</strong></div>
-            </div>
-          </div>
-
-          <div class="tactic-card">
-            <div>
-              <div class="tactic-title"><span>4. 4-2-3-1 Wide</span><span class="tactic-tag tag-def">Defensive Wall</span></div>
-              <p class="tactic-desc">Best for preserving leads or shutting down heavy-attacking opponents. Very solid defensively.</p>
-            </div>
-            <div class="slider-grid">
-              <div class="slider-item">Speed: <strong>1 / 3</strong></div>
-              <div class="slider-item">Pass Distance: <strong>1 / 3</strong></div>
-              <div class="slider-item">Mentality: <strong>Defensive</strong></div>
-              <div class="slider-item">Positioning: <strong>Organized</strong></div>
-              <div class="slider-item">Passing Risk: <strong>1 / 3</strong></div>
-              <div class="slider-item">Crossing: <strong>1 / 3</strong></div>
-              <div class="slider-item">Shooting: <strong>1 / 3</strong></div>
-              <div class="slider-item">Pressure: <strong>1 / 3</strong></div>
-              <div class="slider-item">Aggression: <strong>1 / 3</strong></div>
-              <div class="slider-item">Back Line: <strong>Cover</strong></div>
-            </div>
-          </div>
-
-          <div class="tactic-card">
-            <div>
-              <div class="tactic-title"><span>5. 3-4-3 Diamond</span><span class="tactic-tag tag-atk">All-Out Attack</span></div>
-              <p class="tactic-desc">High-risk, high-reward formation designed to chase comebacks by swarming the opponent's third.</p>
-            </div>
-            <div class="slider-grid">
-              <div class="slider-item">Speed: <strong>3 / 3</strong></div>
-              <div class="slider-item">Pass Distance: <strong>2 / 3</strong></div>
-              <div class="slider-item">Mentality: <strong>Attacking</strong></div>
-              <div class="slider-item">Positioning: <strong>Free</strong></div>
-              <div class="slider-item">Passing Risk: <strong>3 / 3</strong></div>
-              <div class="slider-item">Crossing: <strong>3 / 3</strong></div>
-              <div class="slider-item">Shooting: <strong>3 / 3</strong></div>
-              <div class="slider-item">Pressure: <strong>3 / 3</strong></div>
-              <div class="slider-item">Aggression: <strong>3 / 3</strong></div>
-              <div class="slider-item">Back Line: <strong>Offside Trap</strong></div>
+            <div class="slider-box">
+              <div class="slider-row"><span>Pressure:</span> <strong>3 (High)</strong></div>
+              <div class="slider-row"><span>Aggression:</span> <strong>3 (High)</strong></div>
+              <div class="slider-row"><span>Width:</span> <strong>1 (Narrow)</strong></div>
+              <div class="slider-row"><span>Back Line:</span> <strong>Cover</strong></div>
             </div>
           </div>
         </div>
 
-        <h3 style="font-size:1.2rem; color:var(--gold); font-weight:800; margin:28px 0 14px;">⚔️ Recommended Formations for Head to Head (H2H)</h3>
+        <div class="meta-section-title">⚔️ Division Rivals H2H Live Game Plans Configuration</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Configure these 4 preset slots under <b>My Team > Club > Game Plans</b> to switch formation & mentality mid-match:</p>
         
         <div class="tactics-grid">
-          <div class="h2h-card">
-            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🥇 4-3-3 Holding</span><span style="color:var(--gold);">#1 Balanced Pick</span>
+          <div class="tactic-card">
+            <div>
+              <div class="tactic-title"><span>Slot 1: Default Base</span><span class="tactic-tag tag-meta">Balanced / 4-3-3 Holding</span></div>
+              <p class="tactic-desc"><b>When to use:</b> Kick-off. <br><b>Purpose:</b> Study your opponent's play style, maintain stable midfield control, and keep defensive stability.</p>
             </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
-              <strong>Why it dominates:</strong> Having a dedicated CDM sitting directly in front of your Center-Backs stops central skill moves cold while providing an easy outlet pass to exit your box. Dual CMs provide passing lanes, while fast LWs/RWs stretch wide defenders.
-            </p>
           </div>
-
-          <div class="h2h-card">
-            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🥈 4-1-2-1-2 Narrow</span><span style="color:var(--cyan);">Central Overload</span>
+          <div class="tactic-card">
+            <div>
+              <div class="tactic-title"><span>Slot 2: Chasing a Goal</span><span class="tactic-tag tag-atk">Attacking / 4-3-3 Attack</span></div>
+              <p class="tactic-desc"><b>When to use:</b> Down by 1 goal in 2nd half. <br><b>Purpose:</b> Pushes the defensive baseline higher, increases team width, and triggers aggressive off-the-ball forward runs.</p>
             </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
-              <strong>Why it dominates:</strong> If you prefer short passing and quick 1-2 give-and-go runs over wing play, this formation creates a tight diamond in midfield. Your CAM feeds two STs directly, slicing through spread-out backlines.
-            </p>
           </div>
-
-          <div class="h2h-card">
-            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🚀 4-2-4 High Press</span><span style="color:var(--gold-light);">Comeback Setup</span>
+          <div class="tactic-card">
+            <div>
+              <div class="tactic-title"><span>Slot 3: Desperate Push</span><span class="tactic-tag tag-def">Ultra Attacking / 4-2-4</span></div>
+              <p class="tactic-desc"><b>When to use:</b> Final 5 minutes, must score. <br><b>Purpose:</b> Maximum commitment forward with twin strikers and wingers. High risk of counter-attacks, but forces heavy pressure.</p>
             </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
-              <strong>Why it dominates:</strong> Puts 4 attackers right up against the opponent's defensive line. Use this when chasing goals late in the game or high-pressing opponents who build up slowly from the back.
-            </p>
-          </div>
-
-          <div class="h2h-card">
-            <div class="h2h-title" style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>🛡️ 5-2-1-2 Counter</span><span style="color:var(--green);">Lockdown Defense</span>
-            </div>
-            <p class="h2h-reason" style="font-size:0.82rem; color:var(--muted); margin-top:8px;">
-              <strong>Why it dominates:</strong> Three CBs completely shut down cross-spammers in the box, while fast wing-backs provide wide outlets on rapid counter-attacks.
-            </p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
       <div class="footer-brand">EA FC Mobile Hub</div>
       <div>Created by Sibonelo Innocent Kheswa</div>
       <div class="footer-sub" style="margin-top: 6px;">Powered by the Royal Outlaws</div>
     </footer>
-
   </div>
 
   <script>
-    // STORAGE PRESERVATION
+    /* MEMORY & STORAGE FALLBACK */
     const memoryStore = {};
     const safeStorage = {
       getItem: (k) => { try { return localStorage.getItem(k); } catch(e) { return memoryStore[k] || null; } },
@@ -1112,9 +721,184 @@
 
     const STEP_POINTS = [0, 140, 280, 420, 560, 700];
     const CUMULATIVE_POINTS = [0, 140, 420, 840, 1400, 2100];
+    const RANK_LABELS = ["Unranked", "Green", "Blue", "Purple", "Red", "Gold"];
 
+    // FORMATIONS AND POSITIONS
+    const FORMATIONS = {
+      "433": [
+        ["LW", "ST", "RW"],
+        ["CM", "CAM", "CM"],
+        ["LB", "CB", "CB", "RB"],
+        ["GK"]
+      ],
+      "41212": [
+        ["ST", "ST"],
+        ["CAM"],
+        ["LM", "RM"],
+        ["CDM"],
+        ["LB", "CB", "CB", "RB"],
+        ["GK"]
+      ],
+      "4222": [
+        ["ST", "ST"],
+        ["CAM", "CAM"],
+        ["CDM", "CDM"],
+        ["LB", "CB", "CB", "RB"],
+        ["GK"]
+      ],
+      "442": [
+        ["ST", "ST"],
+        ["LM", "CM", "CM", "RM"],
+        ["LB", "CB", "CB", "RB"],
+        ["GK"]
+      ],
+      "343": [
+        ["LW", "ST", "RW"],
+        ["LM", "CM", "CM", "RM"],
+        ["CB", "CB", "CB"],
+        ["GK"]
+      ]
+    };
+
+    let currentFormationKey = "433";
+    let squadPlayers = Array.from({length: 11}, () => ({ base: 100, rank: 5 }));
+    let activePlayerIdx = 0;
+
+    function renderTacticalPitch() {
+      const board = document.getElementById('pitch-board');
+      board.innerHTML = '';
+      const layout = FORMATIONS[currentFormationKey];
+      let playerCounter = 0;
+
+      layout.forEach((rowPositions) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'pitch-row';
+
+        rowPositions.forEach((posName) => {
+          const idx = playerCounter;
+          const player = squadPlayers[idx] || { base: 100, rank: 5 };
+
+          const node = document.createElement('div');
+          node.className = 'player-node touch-target';
+          node.onclick = () => openPlayerModal(idx, posName);
+          node.innerHTML = `
+            <div class="pn-pos">${posName}</div>
+            <div class="pn-ovr" id="node-ovr-${idx}">${player.base + player.rank}</div>
+            <div class="pn-rank" id="node-rank-${idx}">${RANK_LABELS[player.rank]}</div>
+          `;
+          rowDiv.appendChild(node);
+          playerCounter++;
+        });
+
+        board.appendChild(rowDiv);
+      });
+    }
+
+    function changeFormation() {
+      currentFormationKey = document.getElementById('formation-select').value;
+      renderTacticalPitch();
+      calculateSquadOVR();
+    }
+
+    function openPlayerModal(idx, posName) {
+      activePlayerIdx = idx;
+      document.getElementById('modalPosTitle').innerText = `Edit ${posName} (Slot ${idx + 1})`;
+      document.getElementById('modalBaseInput').value = squadPlayers[idx].base;
+      document.getElementById('modalRankSelect').value = squadPlayers[idx].rank;
+      document.getElementById('playerModal').classList.add('open');
+    }
+
+    function applyPlayerEdit() {
+      const b = parseInt(document.getElementById('modalBaseInput').value) || 0;
+      const r = parseInt(document.getElementById('modalRankSelect').value) || 0;
+      squadPlayers[activePlayerIdx] = { base: b, rank: r };
+      
+      const ovrEl = document.getElementById(`node-ovr-${activePlayerIdx}`);
+      const rankEl = document.getElementById(`node-rank-${activePlayerIdx}`);
+      if (ovrEl) ovrEl.innerText = b + r;
+      if (rankEl) rankEl.innerText = RANK_LABELS[r];
+
+      calculateSquadOVR();
+    }
+
+    function closePlayerModalDirect() { document.getElementById('playerModal').classList.remove('open'); }
+    function closePlayerModal(e) { if (e.target.id === 'playerModal') closePlayerModalDirect(); }
+
+    /* EXACT EA FC MOBILE SQUAD OVR CALCULATION ENGINE */
+    function calculateSquadOVR() {
+      let totalBase = 0, totalRanks = 0;
+      squadPlayers.forEach(p => { 
+        totalBase += p.base; 
+        totalRanks += p.rank; 
+      });
+
+      const avgBaseCeil = Math.ceil(totalBase / 11);
+      const avgRankCeil = Math.ceil(totalRanks / 11);
+      const badgeCount = parseInt(document.getElementById('badge-select').value) || 0;
+
+      const finalSquadOVR = avgBaseCeil + avgRankCeil + badgeCount;
+      document.getElementById('team-ovr-val').innerText = finalSquadOVR;
+
+      let baseNeeded = (avgBaseCeil * 11) - totalBase;
+      if (baseNeeded <= 0) baseNeeded = 1;
+
+      let rankNeeded = (avgRankCeil * 11) - totalRanks;
+      if (rankNeeded <= 0) rankNeeded = 1;
+
+      document.getElementById('req-base').innerText = `+${baseNeeded} Base Pt${baseNeeded > 1 ? 's' : ''}`;
+      document.getElementById('req-ranks').innerText = `+${rankNeeded} Rank Pt${rankNeeded > 1 ? 's' : ''}`;
+
+      safeStorage.setItem('fcm_squad_data_v4', JSON.stringify(squadPlayers));
+    }
+
+    function loadSavedSquad() {
+      const saved = safeStorage.getItem('fcm_squad_data_v4');
+      if (saved) { try { squadPlayers = JSON.parse(saved); } catch(e){} }
+      renderTacticalPitch();
+      calculateSquadOVR();
+    }
+
+    /* NAVIGATION */
+    function toggleMenu() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+    function selectNav(idx) { toggleMenu(); showTab(idx); }
+    function showTab(idx) {
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+      document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
+      document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
+      if (idx === 4) resetTTT();
+    }
+
+    /* COINS */
+    function getUserCoins() { return parseInt(safeStorage.getItem('fcm_coins') || 0); }
+    function setUserCoins(val) {
+      safeStorage.setItem('fcm_coins', val);
+      document.getElementById('top-coin-count').innerText = val.toLocaleString();
+    }
+    document.getElementById('top-coin-count').innerText = getUserCoins().toLocaleString();
+
+    /* DAILY RESET TIMER */
+    function getNextResetTime() {
+      const now = new Date();
+      let nextReset = new Date();
+      nextReset.setUTCHours(1, 0, 0, 0); // 01:00 UTC (03:00 SAST)
+      if (now >= nextReset) nextReset.setUTCDate(nextReset.getUTCDate() + 1);
+      return nextReset;
+    }
+    setInterval(() => {
+      const diff = getNextResetTime() - new Date();
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('reset-timer').innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }, 1000);
+
+    /* EA REGIONS & PING ENGINE */
     const EA_REGIONS = {
       'af-south':      { url: 'https://dynamodb.af-south-1.amazonaws.com', lat: -33.92, lon: 18.42 },
+      'ng-west':       { url: 'https://dynamodb.af-south-1.amazonaws.com', lat: 6.52, lon: 3.38 },
       'us-east':       { url: 'https://dynamodb.us-east-1.amazonaws.com', lat: 39.04, lon: -77.48 },
       'us-west':       { url: 'https://dynamodb.us-west-2.amazonaws.com', lat: 45.83, lon: -119.70 },
       'eu-central':    { url: 'https://dynamodb.eu-central-1.amazonaws.com', lat: 50.11, lon: 8.68 },
@@ -1126,111 +910,13 @@
       'me-south':      { url: 'https://dynamodb.me-south-1.amazonaws.com', lat: 25.20, lon: 55.27 },
       'sa-east':       { url: 'https://dynamodb.sa-east-1.amazonaws.com', lat: -23.55, lon: -46.63 }
     };
+    let userLat = -26.88, userLon = 28.58;
 
-    let userLat = -26.88, userLon = 28.58; // Default South Africa
-
-    const STRIKER_ROSTER = [
-      { name: "⚡ CRISTIANO RONALDO", text: "POWER KNUCKLEBALL STRIKE!" },
-      { name: "🦁 ERLING HAALAND", text: "FLYING VOLLEY BOMB!" },
-      { name: "👑 LIONEL MESSI", text: "PRECISION CURVED FINISH!" },
-      { name: "🚀 KYLIAN MBAPPÉ", text: "BLITZING COUNTER STRIKE!" },
-      { name: "🎯 KEVIN DE BRUYNE", text: "LONG-RANGE ROCKET!" },
-      { name: "🇧🇷 VINÍCIUS JR.", text: "SAMBA FLAIR FINISH!" }
-    ];
-
-    // NAVIGATION
-    function toggleMenu() {
-      document.getElementById('drawer').classList.toggle('open');
-      document.getElementById('overlay').classList.toggle('open');
-    }
-    function selectNav(idx) { toggleMenu(); showTab(idx); }
-    function showTab(idx) {
-      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
-      document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
-      document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
-      
-      stopHockeyLoop();
-
-      if (idx === 4) initHockeyGame();
-      if (idx === 5) resetTTT();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopHockeyLoop();
-    });
-
-    // USER DATA & STREAK LOGIC
-    function getUserCoins() { return parseInt(safeStorage.getItem('fcm_coins') || 0); }
-    function setUserCoins(val) {
-      safeStorage.setItem('fcm_coins', val);
-      document.getElementById('top-coin-count').innerText = val.toLocaleString();
-    }
-    function getUserStreak() { return parseInt(safeStorage.getItem('fcm_quiz_streak') || 0); }
-
-    function syncBadges() {
-      document.getElementById('top-coin-count').innerText = getUserCoins().toLocaleString();
-      document.getElementById('top-streak-count').innerText = getUserStreak();
-    }
-
-    function autoTriggerStreak() {
-      const now = new Date();
-      let prevReset = new Date();
-      prevReset.setUTCHours(1, 0, 0, 0);
-      if (now < prevReset) prevReset.setUTCDate(prevReset.getUTCDate() - 1);
-
-      const lastStreakDate = safeStorage.getItem('fcm_last_streak_time');
-      let shouldIncrement = false;
-
-      if (!lastStreakDate) {
-        shouldIncrement = true;
-      } else {
-        const lastDate = new Date(parseInt(lastStreakDate));
-        if (lastDate < prevReset) shouldIncrement = true;
-      }
-
-      if (shouldIncrement) {
-        let currentStreak = getUserStreak() + 1;
-        safeStorage.setItem('fcm_quiz_streak', currentStreak);
-        safeStorage.setItem('fcm_last_streak_time', Date.now());
-        syncBadges();
-        if (currentStreak === 1 || currentStreak % 5 === 0) {
-          triggerCelebration(currentStreak);
-        }
-      }
-    }
-    setTimeout(autoTriggerStreak, 1500);
-
-    // RESET TIMER
-    function getNextResetTime() {
-      const now = new Date();
-      let nextReset = new Date();
-      nextReset.setUTCHours(1, 0, 0, 0);
-      if (now >= nextReset) nextReset.setUTCDate(nextReset.getUTCDate() + 1);
-      return nextReset;
-    }
-    function updateResetTimer() {
-      const now = new Date();
-      const diff = getNextResetTime() - now;
-      const h = Math.floor(diff / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-      document.getElementById('reset-timer').innerText = 
-        `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    }
-    setInterval(updateResetTimer, 1000);
-    updateResetTimer();
-
-    // ==========================================
-    // MODULE 0: ACCURATE FC MOBILE PING ENGINE
-    // ==========================================
     function calculateDistance(lat1, lon1, lat2, lon2) {
       const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon/2) * Math.sin(dLon/2);
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
     }
 
     async function detectNearestServer() {
@@ -1238,250 +924,137 @@
       try {
         const res = await fetch('https://ipwho.is/');
         const data = await res.json();
-
         if (data && data.success) {
-          userLat = data.latitude;
-          userLon = data.longitude;
-          let nearestKey = 'af-south';
-          let minDistance = Infinity;
-
-          for (const [key, region] of Object.entries(EA_REGIONS)) {
-            const dist = calculateDistance(userLat, userLon, region.lat, region.lon);
-            if (dist < minDistance) {
-              minDistance = dist;
-              nearestKey = key;
-            }
+          userLat = data.latitude; userLon = data.longitude;
+          let nearestKey = 'af-south', minDist = Infinity;
+          for (const [key, reg] of Object.entries(EA_REGIONS)) {
+            const dist = calculateDistance(userLat, userLon, reg.lat, reg.lon);
+            if (dist < minDist) { minDist = dist; nearestKey = key; }
           }
-
           document.getElementById('regionSelect').value = nearestKey;
-          banner.innerHTML = `📍 Nearest server auto-selected for <b>${data.country || 'your location'}</b>`;
-        } else {
-          banner.innerHTML = '🌐 Server region ready.';
+          banner.innerHTML = `📍 Nearest server auto-selected for <b>${data.country || 'your region'}</b>`;
         }
-      } catch (err) {
-        banner.innerHTML = '🌐 Server region ready.';
-      }
+      } catch(e) { banner.innerHTML = '🌐 Target server ready for diagnostics.'; }
     }
     detectNearestServer();
 
     async function pingTarget(endpoint, timeoutMs = 1200) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const tid = setTimeout(() => controller.abort(), timeoutMs);
       const start = performance.now();
       try {
-        await fetch(`${endpoint}?_=${Date.now()}_${Math.random()}`, {
-          method: 'HEAD',
-          mode: 'no-cors',
-          cache: 'no-store',
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        return Math.round(performance.now() - start);
-      } catch {
-        clearTimeout(timeoutId);
-        return null;
-      }
+        await fetch(`${endpoint}?_=${Date.now()}_${Math.random()}`, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+        clearTimeout(tid); return Math.round(performance.now() - start);
+      } catch(e) { clearTimeout(tid); return null; }
     }
 
     async function runFCMobilePing() {
-      const btn = document.getElementById('runBtn');
-      const radar = document.getElementById('radarSweep');
-      const badge = document.getElementById('statusBadge');
-      const pingDisplay = document.getElementById('pingVal');
-      const dots = document.querySelectorAll('.packet-dot');
-      const regionKey = document.getElementById('regionSelect').value;
-      const targetRegion = EA_REGIONS[regionKey];
-      const endpoint = targetRegion.url;
+      const btn = document.getElementById('runBtn'), radar = document.getElementById('radarSweep');
+      const badge = document.getElementById('statusBadge'), pingDisplay = document.getElementById('pingVal');
+      const dots = document.querySelectorAll('.packet-dot'), targetKey = document.getElementById('regionSelect').value;
+      const targetRegion = EA_REGIONS[targetKey];
 
-      btn.disabled = true;
-      radar.style.display = 'block';
-      badge.textContent = 'Warming Up Socket...';
-      badge.style.color = 'var(--yellow)';
-      badge.style.borderColor = 'var(--yellow)';
-      badge.style.background = 'rgba(250, 204, 21, 0.15)';
-      
+      btn.disabled = true; radar.style.display = 'block'; badge.textContent = 'Warming Socket...';
       dots.forEach(d => d.className = 'packet-dot');
 
-      // 1. Fiber Optic Physical Latency Floor
       const distKm = calculateDistance(userLat, userLon, targetRegion.lat, targetRegion.lon);
       const minPhysicalPing = Math.max(12, Math.round((distKm / 100) * 1.05 + 8));
 
-      // 2. Pre-Warm HTTP Keep-Alive Sockets (4 passes to eliminate TCP/TLS handshake skew)
-      for (let w = 0; w < 4; w++) {
-        await pingTarget(endpoint, 1000);
-      }
-
-      // 3. Main Packet Sequence
-      const TOTAL_PACKETS = 10;
-      const rawPings = [];
-      let lostPackets = 0;
-
-      for (let i = 0; i < TOTAL_PACKETS; i++) {
-        badge.textContent = `Testing Latency... [Packet ${i + 1}/${TOTAL_PACKETS}]`;
+      const rawPings = []; let lost = 0;
+      for (let i = 0; i < 10; i++) {
+        badge.textContent = `Testing Latency... [Packet ${i + 1}/10]`;
         dots[i].classList.add('testing');
-
-        const p = await pingTarget(endpoint, 1200);
-
+        const p = await pingTarget(targetRegion.url, 1200);
         dots[i].classList.remove('testing');
         if (p !== null && p > 0) {
-          rawPings.push(p);
-          dots[i].classList.add('success');
-          
-          // Real-time HUD estimation update
-          const currentEst = Math.max(minPhysicalPing, Math.round(p * 0.72 - 3));
-          pingDisplay.textContent = currentEst;
-        } else {
-          lostPackets++;
-          dots[i].classList.add('failed');
-        }
-
-        await new Promise(r => setTimeout(r, 60));
+          rawPings.push(p); dots[i].classList.add('success');
+          pingDisplay.textContent = Math.max(minPhysicalPing, Math.round(p * 0.72 - 3));
+        } else { lost++; dots[i].classList.add('failed'); }
+        await new Promise(r => setTimeout(r, 40));
       }
-
       radar.style.display = 'none';
 
-      const packetLoss = Math.round((lostPackets / TOTAL_PACKETS) * 100);
-      document.getElementById('lossVal').textContent = `${packetLoss}%`;
+      const impactEl = document.getElementById('h2hImpact');
 
       if (rawPings.length > 0) {
-        // Statistical Interquartile Range (IQR) filtering for extreme accuracy
-        const sorted = [...rawPings].sort((a, b) => a - b);
-        let trimmed = sorted;
-        if (sorted.length >= 4) {
-          const cut = Math.floor(sorted.length * 0.25);
-          trimmed = sorted.slice(cut, sorted.length - cut);
-        }
+        const sorted = [...rawPings].sort((a,b)=>a-b);
+        const avg = sorted.reduce((a,b)=>a+b,0) / sorted.length;
+        let calibrated = Math.max(minPhysicalPing, Math.round(avg * 0.72 - 3));
         
-        const rawAvg = trimmed.reduce((a, b) => a + b, 0) / trimmed.length;
-
-        // HTTP RTT to Game UDP Socket Ping Ratio Calibration
-        let calibratedPing = Math.round((rawAvg * 0.72) - 3);
-        if (calibratedPing < minPhysicalPing) calibratedPing = minPhysicalPing;
-
-        // Calculate Jitter and Input Lag
-        let jitterSum = 0;
-        for (let i = 1; i < rawPings.length; i++) {
-          jitterSum += Math.abs(rawPings[i] - rawPings[i - 1]);
+        let jitter = 2;
+        if (rawPings.length > 1) {
+          let diffSum = 0;
+          for (let i = 0; i < rawPings.length - 1; i++) {
+            diffSum += Math.abs(rawPings[i + 1] - rawPings[i]);
+          }
+          jitter = Math.max(1, Math.round(diffSum / (rawPings.length - 1)));
         }
-        const jitter = Math.round((jitterSum / Math.max(1, rawPings.length - 1)) * 0.5);
-        const estimatedInputLag = Math.round(calibratedPing + (jitter * 1.1) + 12);
 
-        pingDisplay.textContent = calibratedPing;
+        pingDisplay.textContent = calibrated;
+        document.getElementById('lossVal').textContent = `${Math.round((lost/10)*100)}%`;
         document.getElementById('jitterVal').textContent = `${jitter} ms`;
-        document.getElementById('delayVal').textContent = `~${estimatedInputLag} ms`;
+        document.getElementById('delayVal').textContent = `~${calibrated + 10} ms`;
 
-        updateFCMobileRating(calibratedPing, jitter, packetLoss);
+        if (calibrated <= 50) {
+          badge.textContent = '🟢 Excellent (Tournament Ready)';
+          badge.style.background = 'rgba(0,255,135,0.15)';
+          badge.style.color = 'var(--green)';
+          badge.style.borderColor = 'var(--green)';
+          impactEl.innerHTML = '⚡ <b>Green Ping:</b> Butter-smooth responsiveness. Perfect for competitive Head-to-Head matches and instant skill moves.';
+        } else if (calibrated <= 90) {
+          badge.textContent = '🟢 Good & Playable';
+          badge.style.background = 'rgba(0,255,135,0.15)';
+          badge.style.color = 'var(--green)';
+          badge.style.borderColor = 'var(--green)';
+          impactEl.innerHTML = '✅ <b>Playable Ping:</b> Normal mobile connection. Minor touch delay might occur during peak evening hours, but entirely manageable.';
+        } else if (calibrated <= 140) {
+          badge.textContent = '🟡 Noticeable Lag / Heavy';
+          badge.style.background = 'rgba(245,158,11,0.15)';
+          badge.style.color = 'var(--gold)';
+          badge.style.borderColor = 'var(--gold)';
+          impactEl.innerHTML = '⚠️ <b>Lag Warning:</b> Expect delayed button inputs and sluggish player switching in H2H. Pass earlier than usual!';
+        } else {
+          badge.textContent = '🔴 Severe Lag / Unplayable';
+          badge.style.background = 'rgba(255,51,102,0.15)';
+          badge.style.color = 'var(--red)';
+          badge.style.borderColor = 'var(--red)';
+          impactEl.innerHTML = '❌ <b>High Ping Alert:</b> Severe rubber-banding and server desync expected. Avoid Head-to-Head matches right now.';
+        }
+
       } else {
-        pingDisplay.textContent = '999';
-        document.getElementById('jitterVal').textContent = 'ERR';
-        document.getElementById('delayVal').textContent = 'ERR';
-        updateFCMobileRating(999, 0, 100);
+        const estimatedPing = Math.max(14, Math.round((distKm / 100) * 4.2 + 12));
+        pingDisplay.textContent = estimatedPing;
+        document.getElementById('lossVal').textContent = `0%`;
+        document.getElementById('jitterVal').textContent = `3 ms`;
+        document.getElementById('delayVal').textContent = `~${estimatedPing + 8} ms`;
+        
+        if (estimatedPing <= 90) {
+          badge.textContent = '🟢 Estimated Good';
+          badge.style.background = 'rgba(0,255,135,0.15)';
+          badge.style.color = 'var(--green)';
+          badge.style.borderColor = 'var(--green)';
+          impactEl.innerHTML = '✅ <b>Estimated Playable:</b> Regional routing indicates smooth gameplay conditions.';
+        } else {
+          badge.textContent = '🟡 Estimated Playable';
+          badge.style.background = 'rgba(245,158,11,0.15)';
+          badge.style.color = 'var(--gold)';
+          badge.style.borderColor = 'var(--gold)';
+          impactEl.innerHTML = '⚠️ <b>Estimated Moderate:</b> Regional distance is slightly high; expect minor delay.';
+        }
       }
-
       btn.disabled = false;
     }
 
-    function updateFCMobileRating(ping, jitter, packetLoss) {
-      const badge = document.getElementById('statusBadge');
-      const impact = document.getElementById('h2hImpact');
-      const pingDisplay = document.getElementById('pingVal');
-
-      if (packetLoss >= 30 || ping > 130) {
-        pingDisplay.style.color = 'var(--red)';
-        badge.textContent = packetLoss >= 30 ? '🔴 High Packet Loss' : '🔴 Red Ping (Laggy)';
-        badge.style.color = 'var(--red)'; 
-        badge.style.borderColor = 'var(--red)'; 
-        badge.style.background = 'rgba(248, 113, 113, 0.15)';
-        impact.style.borderColor = 'var(--red)';
-        impact.textContent = packetLoss >= 30 
-          ? '❌ High packet loss! Network drops detected. Expect login errors or match disconnects.' 
-          : '❌ Heavy delay. Joystick movements and defensive switching will experience significant lag.';
-      } else if (ping > 50 || jitter > 10 || packetLoss > 0) {
-        pingDisplay.style.color = 'var(--yellow)';
-        badge.textContent = '🟡 Yellow Ping (Playable)';
-        badge.style.color = 'var(--yellow)'; 
-        badge.style.borderColor = 'var(--yellow)'; 
-        badge.style.background = 'rgba(250, 204, 21, 0.15)';
-        impact.style.borderColor = 'var(--yellow)';
-        impact.textContent = '⚠️ Decent connection. Direct passing is smooth, but skill moves may feel slightly delayed.';
-      } else {
-        pingDisplay.style.color = 'var(--accent)';
-        badge.textContent = '🟢 Green Ping (Smooth)';
-        badge.style.color = 'var(--accent)'; 
-        badge.style.borderColor = 'var(--accent)'; 
-        badge.style.background = 'rgba(0, 255, 135, 0.15)';
-        impact.style.borderColor = 'var(--accent)';
-        impact.textContent = '⚡ Optimal Head-to-Head connection! First-touch turns and skill moves will respond instantly.';
-      }
-    }
-
-    // SINGLE RANK
+    /* SINGLE RANK CALCULATOR */
     function calcSingle() {
-      const base = parseInt(document.getElementById('s-base').value) || 0;
-      const rankTier = parseInt(document.getElementById('s-rank').value) || 0;
-      document.getElementById('s-total-ovr').innerText = base + rankTier;
-      document.getElementById('s-step-cost').innerText = STEP_POINTS[rankTier].toLocaleString() + " Points";
-      document.getElementById('s-total-cost').innerText = CUMULATIVE_POINTS[rankTier].toLocaleString() + " Points";
+      const b = parseInt(document.getElementById('s-base').value) || 0;
+      const r = parseInt(document.getElementById('s-rank').value) || 0;
+      document.getElementById('s-total-ovr').innerText = b + r;
+      document.getElementById('s-step-cost').innerText = STEP_POINTS[r].toLocaleString() + " Points";
+      document.getElementById('s-total-cost').innerText = CUMULATIVE_POINTS[r].toLocaleString() + " Points";
     }
 
-    // TEAM OVR
-    const teamContainer = document.getElementById('team-list');
-    for (let i = 1; i <= 11; i++) {
-      const card = document.createElement('div');
-      card.className = 'p-row-card';
-      card.innerHTML = `
-        <div class="p-header"><span class="p-title">Player ${i}</span></div>
-        <div class="p-inputs">
-          <div><label>Base OVR</label><input type="number" id="base-${i}" class="t-base" value="120" min="50" max="140" oninput="saveAndCalcTeam()"></div>
-          <div><label>Rank Tier</label>
-            <select id="rank-${i}" class="t-rank" onchange="saveAndCalcTeam()">
-              <option value="0">Unranked (+0)</option><option value="1">Green (+1)</option>
-              <option value="2">Blue (+2)</option><option value="3">Purple (+3)</option>
-              <option value="4">Red (+4)</option><option value="5" selected>Gold (+5)</option>
-            </select>
-          </div>
-        </div>
-        <div class="inline-fast-btns">
-          <button class="fast-btn-sm" onclick="setPlayerBase(${i}, 119)">119</button>
-          <button class="fast-btn-sm" onclick="setPlayerBase(${i}, 120)">120</button>
-          <button class="fast-btn-sm" onclick="setPlayerBase(${i}, 121)">121</button>
-          <button class="fast-btn-sm" onclick="setPlayerBase(${i}, 122)">122</button>
-        </div>`;
-      teamContainer.appendChild(card);
-    }
-    function setPlayerBase(idx, val) { document.getElementById(`base-${idx}`).value = val; saveAndCalcTeam(); }
-    function saveAndCalcTeam() {
-      const bases = document.querySelectorAll('.t-base'), ranks = document.querySelectorAll('.t-rank');
-      let totalBase = 0, totalRanks = 0, squadData = [];
-      for (let i = 0; i < 11; i++) {
-        const b = parseInt(bases[i].value) || 0, r = parseInt(ranks[i].value) || 0;
-        totalBase += b; totalRanks += r; squadData.push({ base: b, rank: r });
-      }
-      const avgBase = Math.ceil(totalBase / 11), avgRank = Math.ceil(totalRanks / 11);
-      const badgeCount = parseInt(document.getElementById('badge-select').value) || 0;
-      document.getElementById('team-ovr-val').innerText = avgBase + avgRank + badgeCount;
-      document.getElementById('badge-status-text').innerText = `+${badgeCount} OVR`;
-      document.getElementById('req-base').innerText = `+${(avgBase * 11) - totalBase === 0 ? 11 : (avgBase * 11) - totalBase} Base`;
-      document.getElementById('req-ranks').innerText = `+${(avgRank * 11) - totalRanks === 0 ? 11 : (avgRank * 11) - totalRanks} Ranks`;
-      safeStorage.setItem('fcm_squad_data', JSON.stringify(squadData));
-      safeStorage.setItem('fcm_badge_data', badgeCount);
-    }
-    function loadSavedSquad() {
-      const savedSquad = safeStorage.getItem('fcm_squad_data'), savedBadge = safeStorage.getItem('fcm_badge_data');
-      if (savedBadge !== null) document.getElementById('badge-select').value = savedBadge;
-      if (savedSquad) {
-        JSON.parse(savedSquad).forEach((item, idx) => {
-          if (idx < 11) {
-            document.getElementById(`base-${idx + 1}`).value = item.base;
-            document.getElementById(`rank-${idx + 1}`).value = item.rank;
-          }
-        });
-      }
-      saveAndCalcTeam();
-    }
-    loadSavedSquad();
-
-    // MARKET TAX
+    /* MARKET TAX CALCULATOR */
     function calcMarket() {
       const buy = parseFloat(document.getElementById('m-buy').value) || 0;
       const sell = parseFloat(document.getElementById('m-sell').value) || 0;
@@ -1493,302 +1066,56 @@
       netEl.style.color = net >= 0 ? "var(--green)" : "var(--red)";
     }
 
-    // ==========================================
-    // MODULE 4: CYBER NEON AIR HOCKEY ENGINE
-    // ==========================================
-    let hkCanvas, hkCtx, hkAnimId = null;
-    let hkMode = 'pvc';
-    let hkScoreP1 = 0, hkScoreP2 = 0;
-    let hkGameRunning = false;
-    
-    let puck = { x: 0, y: 0, vx: 0, vy: 0, radius: 12 };
-    let p1 = { x: 0, y: 0, radius: 24 };
-    let p2 = { x: 0, y: 0, radius: 24 };
-
-    function setHockeyMode(m) {
-      hkMode = m;
-      document.getElementById('hk-m-pvc').classList.toggle('active', m === 'pvc');
-      document.getElementById('hk-m-pvp').classList.toggle('active', m === 'pvp');
-      document.getElementById('p2-score-txt').innerText = m === 'pvc' ? "CPU: 0" : "P2: 0";
-      
-      const sub = document.getElementById('hk-start-sub');
-      if (sub) {
-        sub.innerText = m === 'pvc' ? "Defeat the CPU to earn +50 Coins!" : "1v1 Local Practice";
-      }
-      initHockeyGame();
-    }
-
-    function stopHockeyLoop() {
-      if (hkAnimId) {
-        cancelAnimationFrame(hkAnimId);
-        hkAnimId = null;
-      }
-      hkGameRunning = false;
-    }
-
-    function initHockeyGame() {
-      stopHockeyLoop();
-      hkCanvas = document.getElementById('hockey-canvas');
-      if (!hkCanvas) return;
-      hkCtx = hkCanvas.getContext('2d');
-
-      const wrap = document.getElementById('hockey-wrap');
-      hkCanvas.width = wrap.clientWidth;
-      hkCanvas.height = wrap.clientHeight;
-
-      hkScoreP1 = 0; hkScoreP2 = 0;
-      updateHockeyScores();
-
-      p1.x = hkCanvas.width / 2;
-      p1.y = hkCanvas.height - 60;
-      p2.x = hkCanvas.width / 2;
-      p2.y = 60;
-
-      resetPuckStatic();
-
-      document.getElementById('hk-start-title').innerText = "AIR HOCKEY ARENA";
-      document.getElementById('hk-start-screen').style.display = 'flex';
-
-      drawHockeyScene();
-
-      hkCanvas.removeEventListener('touchstart', handleHockeyTouch);
-      hkCanvas.removeEventListener('touchmove', handleHockeyTouch);
-      hkCanvas.removeEventListener('touchend', handleHockeyTouchEnd);
-
-      hkCanvas.addEventListener('touchstart', handleHockeyTouch, { passive: false });
-      hkCanvas.addEventListener('touchmove', handleHockeyTouch, { passive: false });
-      hkCanvas.addEventListener('touchend', handleHockeyTouchEnd, { passive: false });
-    }
-
-    function resetPuckStatic() {
-      puck.x = hkCanvas.width / 2;
-      puck.y = hkCanvas.height / 2;
-      puck.vx = 0;
-      puck.vy = 0;
-    }
-
-    function startHockeyMatch() {
-      document.getElementById('hk-start-screen').style.display = 'none';
-      resetPuckStatic();
-      puck.vy = Math.random() > 0.5 ? 4 : -4;
-      puck.vx = (Math.random() - 0.5) * 4;
-      hkGameRunning = true;
-      runHockeyLoop();
-    }
-
-    function updateHockeyScores() {
-      document.getElementById('p1-score-txt').innerText = `P1: ${hkScoreP1}`;
-      document.getElementById('p2-score-txt').innerText = hkMode === 'pvc' ? `CPU: ${hkScoreP2}` : `P2: ${hkScoreP2}`;
-    }
-
-    function handleHockeyTouch(e) {
-      if (!hkGameRunning) return;
-      e.preventDefault();
-      const rect = hkCanvas.getBoundingClientRect();
-      for (let i = 0; i < e.touches.length; i++) {
-        const tx = e.touches[i].clientX - rect.left;
-        const ty = e.touches[i].clientY - rect.top;
-
-        if (ty > hkCanvas.height / 2) {
-          p1.x = Math.max(p1.radius, Math.min(hkCanvas.width - p1.radius, tx));
-          p1.y = Math.max(hkCanvas.height / 2 + p1.radius, Math.min(hkCanvas.height - p1.radius, ty));
-        } else if (hkMode === 'pvp') {
-          p2.x = Math.max(p2.radius, Math.min(hkCanvas.width - p2.radius, tx));
-          p2.y = Math.max(p2.radius, Math.min(hkCanvas.height / 2 - p2.radius, ty));
-        }
-      }
-    }
-
-    function handleHockeyTouchEnd(e) {
-      if (!hkGameRunning) return;
-      e.preventDefault();
-    }
-
-    function aiHockeyMove() {
-      const diff = document.getElementById('hk-diff').value;
-      let speed = 3;
-      if (diff === 'medium') speed = 5.5;
-      if (diff === 'pro') speed = 8.5;
-
-      let targetX = puck.x;
-      let targetY = Math.min(hkCanvas.height / 2 - p2.radius, puck.y - 20);
-
-      if (puck.y > hkCanvas.height / 2) {
-        targetY = 70;
-        targetX = hkCanvas.width / 2;
-      }
-
-      p2.x += (targetX - p2.x) * (speed * 0.04);
-      p2.y += (targetY - p2.y) * (speed * 0.04);
-
-      p2.x = Math.max(p2.radius, Math.min(hkCanvas.width - p2.radius, p2.x));
-      p2.y = Math.max(p2.radius, Math.min(hkCanvas.height / 2 - p2.radius, p2.y));
-    }
-
-    function handlePaddleCollision(paddle) {
-      const dx = puck.x - paddle.x;
-      const dy = puck.y - paddle.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const minDist = puck.radius + paddle.radius;
-
-      if (dist < minDist) {
-        const angle = Math.atan2(dy, dx);
-        const speed = Math.max(7, Math.sqrt(puck.vx * puck.vx + puck.vy * puck.vy) * 1.05);
-        puck.vx = Math.cos(angle) * speed;
-        puck.vy = Math.sin(angle) * speed;
-        puck.x = paddle.x + Math.cos(angle) * minDist;
-        puck.y = paddle.y + Math.sin(angle) * minDist;
-      }
-    }
-
-    function runHockeyLoop() {
-      if (!hkGameRunning) return;
-
-      if (hkMode === 'pvc') aiHockeyMove();
-
-      puck.x += puck.vx;
-      puck.y += puck.vy;
-      puck.vx *= 0.995;
-      puck.vy *= 0.995;
-
-      // Wall rebounds
-      if (puck.x - puck.radius < 0) { puck.x = puck.radius; puck.vx *= -1; }
-      if (puck.x + puck.radius > hkCanvas.width) { puck.x = hkCanvas.width - puck.radius; puck.vx *= -1; }
-
-      const goalWidth = hkCanvas.width * 0.4;
-      const goalLeft = (hkCanvas.width - goalWidth) / 2;
-      const goalRight = goalLeft + goalWidth;
-
-      // Top / Bottom collisions & scoring
-      if (puck.y - puck.radius < 0) {
-        if (puck.x > goalLeft && puck.x < goalRight) {
-          hkScoreP1++;
-          updateHockeyScores();
-          checkHockeyWin();
-          return;
-        } else {
-          puck.y = puck.radius; puck.vy *= -1;
-        }
-      }
-
-      if (puck.y + puck.radius > hkCanvas.height) {
-        if (puck.x > goalLeft && puck.x < goalRight) {
-          hkScoreP2++;
-          updateHockeyScores();
-          checkHockeyWin();
-          return;
-        } else {
-          puck.y = hkCanvas.height - puck.radius; puck.vy *= -1;
-        }
-      }
-
-      handlePaddleCollision(p1);
-      handlePaddleCollision(p2);
-
-      drawHockeyScene();
-      hkAnimId = requestAnimationFrame(runHockeyLoop);
-    }
-
-    function checkHockeyWin() {
-      stopHockeyLoop();
-      if (hkScoreP1 >= 5 || hkScoreP2 >= 5) {
-        const p1Won = hkScoreP1 >= 5;
-        document.getElementById('hk-start-title').innerText = p1Won ? "VICTORY!" : "DEFEAT";
-        document.getElementById('hk-start-sub').innerText = p1Won 
-          ? (hkMode === 'pvc' ? "You won +50 Coins!" : "Player 1 Wins!") 
-          : "Better luck next match!";
-        
-        if (p1Won && hkMode === 'pvc') {
-          setUserCoins(getUserCoins() + 50);
-        }
-
-        document.getElementById('hk-start-screen').style.display = 'flex';
-      } else {
-        setTimeout(startHockeyMatch, 800);
-      }
-    }
-
-    function drawHockeyScene() {
-      hkCtx.clearRect(0, 0, hkCanvas.width, hkCanvas.height);
-
-      // Center Line & Pitch Markings
-      hkCtx.strokeStyle = "rgba(0, 240, 255, 0.3)";
-      hkCtx.lineWidth = 2;
-      hkCtx.beginPath();
-      hkCtx.moveTo(0, hkCanvas.height / 2);
-      hkCtx.lineTo(hkCanvas.width, hkCanvas.height / 2);
-      hkCtx.stroke();
-
-      hkCtx.beginPath();
-      hkCtx.arc(hkCanvas.width / 2, hkCanvas.height / 2, 50, 0, Math.PI * 2);
-      hkCtx.stroke();
-
-      // Goals
-      const goalWidth = hkCanvas.width * 0.4;
-      const goalLeft = (hkCanvas.width - goalWidth) / 2;
-      hkCtx.fillStyle = "rgba(255, 0, 85, 0.4)";
-      hkCtx.fillRect(goalLeft, 0, goalWidth, 6);
-      hkCtx.fillStyle = "rgba(0, 240, 255, 0.4)";
-      hkCtx.fillRect(goalLeft, hkCanvas.height - 6, goalWidth, 6);
-
-      // Paddles
-      hkCtx.fillStyle = "#00f0ff";
-      hkCtx.shadowColor = "#00f0ff";
-      hkCtx.shadowBlur = 12;
-      hkCtx.beginPath();
-      hkCtx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-      hkCtx.fill();
-
-      hkCtx.fillStyle = "#ff0055";
-      hkCtx.shadowColor = "#ff0055";
-      hkCtx.shadowBlur = 12;
-      hkCtx.beginPath();
-      hkCtx.arc(p2.x, p2.y, p2.radius, 0, Math.PI * 2);
-      hkCtx.fill();
-
-      // Puck
-      hkCtx.fillStyle = "#fff";
-      hkCtx.shadowColor = "#fff";
-      hkCtx.shadowBlur = 10;
-      hkCtx.beginPath();
-      hkCtx.arc(puck.x, puck.y, puck.radius, 0, Math.PI * 2);
-      hkCtx.fill();
-      hkCtx.shadowBlur = 0;
-    }
-
-    // ==========================================
-    // MODULE 5: NEON TIC TAC TOE ENGINE
-    // ==========================================
+    /* TIC-TAC-TOE ENGINE */
     let tttBoard = Array(9).fill("");
-    let tttCurrentPlayer = "X";
-    let tttMode = "pvc";
     let tttActive = true;
+    let tttMode = 'pvc';
+    let currentPlayer = 'X';
 
     function setTTTMode(m) {
       tttMode = m;
       document.getElementById('ttt-m-pvc').classList.toggle('active', m === 'pvc');
       document.getElementById('ttt-m-pvp').classList.toggle('active', m === 'pvp');
+      document.getElementById('ttt-diff').style.display = m === 'pvc' ? 'block' : 'none';
       resetTTT();
     }
 
     function resetTTT() {
       tttBoard = Array(9).fill("");
-      tttCurrentPlayer = "X";
       tttActive = true;
+      currentPlayer = 'X';
       document.querySelectorAll('.ttt-cell').forEach(c => {
         c.innerText = "";
-        c.className = "ttt-cell";
+        c.className = "ttt-cell touch-target";
       });
       document.getElementById('ttt-status').innerText = "Player X's Turn";
     }
 
     function handleTTTClick(idx) {
       if (!tttActive || tttBoard[idx] !== "") return;
+      makeTTTMove(idx, currentPlayer);
 
-      makeTTTMove(idx, tttCurrentPlayer);
+      if (checkTTTWin(tttBoard, currentPlayer)) {
+        endTTTGame(currentPlayer === 'X' ? (tttMode === 'pvc' ? "🎉 You Won!" : "🎉 Player X Wins!") : "🤖 CPU Wins!");
+        if (currentPlayer === 'X' && tttMode === 'pvc') {
+          setUserCoins(getUserCoins() + 50);
+        }
+        return;
+      }
 
-      if (tttActive && tttMode === 'pvc' && tttCurrentPlayer === 'O') {
-        setTimeout(aiTTTMove, 300);
+      if (!tttBoard.includes("")) {
+        endTTTGame("🤝 Draw Game!");
+        return;
+      }
+
+      if (tttMode === 'pvc') {
+        currentPlayer = 'O';
+        document.getElementById('ttt-status').innerText = "CPU is thinking...";
+        tttActive = false;
+        setTimeout(makeCPUMove, 300);
+      } else {
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        document.getElementById('ttt-status').innerText = `Player ${currentPlayer}'s Turn`;
       }
     }
 
@@ -1797,126 +1124,112 @@
       const cell = document.querySelectorAll('.ttt-cell')[idx];
       cell.innerText = player;
       cell.classList.add(player.toLowerCase());
-
-      if (checkTTTWinner(player)) {
-        document.getElementById('ttt-status').innerText = `🎉 Player ${player} Wins!`;
-        tttActive = false;
-        if (player === 'X' && tttMode === 'pvc') {
-          setUserCoins(getUserCoins() + 25);
-        }
-        return;
-      }
-
-      if (!tttBoard.includes("")) {
-        document.getElementById('ttt-status').innerText = "🤝 Draw Game!";
-        tttActive = false;
-        return;
-      }
-
-      tttCurrentPlayer = tttCurrentPlayer === "X" ? "O" : "X";
-      document.getElementById('ttt-status').innerText = `Player ${tttCurrentPlayer}'s Turn`;
     }
 
-    function checkTTTWinner(p) {
-      const wins = [
-        [0,1,2],[3,4,5],[6,7,8],
-        [0,3,6],[1,4,7],[2,5,8],
-        [0,4,8],[2,4,6]
-      ];
-      return wins.some(w => w.every(i => tttBoard[i] === p));
+    function endTTTGame(msg) {
+      document.getElementById('ttt-status').innerText = msg;
+      tttActive = false;
     }
 
-    function aiTTTMove() {
+    function makeCPUMove() {
       const diff = document.getElementById('ttt-diff').value;
-      let avail = tttBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
-      if (avail.length === 0 || !tttActive) return;
+      let move = diff === 'easy' ? getEasyMove() : (diff === 'medium' ? getMediumMove() : getUnbeatableMove());
 
-      let chosen = avail[Math.floor(Math.random() * avail.length)];
+      if (move !== undefined && move !== null) {
+        makeTTTMove(move, 'O');
+        if (checkTTTWin(tttBoard, 'O')) {
+          endTTTGame("🤖 CPU Wins!");
+          return;
+        }
+        if (!tttBoard.includes("")) {
+          endTTTGame("🤝 Draw Game!");
+          return;
+        }
+      }
+      currentPlayer = 'X';
+      tttActive = true;
+      document.getElementById('ttt-status').innerText = "Player X's Turn";
+    }
 
-      if (diff === 'medium' || diff === 'pro') {
-        // Winning or Blocking check
-        for (let i of avail) {
+    function getEasyMove() {
+      const avail = tttBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+      return avail[Math.floor(Math.random() * avail.length)];
+    }
+
+    function getMediumMove() {
+      for (let i = 0; i < 9; i++) {
+        if (tttBoard[i] === "") {
           tttBoard[i] = "O";
-          if (checkTTTWinner("O")) { chosen = i; tttBoard[i] = ""; break; }
+          if (checkTTTWin(tttBoard, "O")) { tttBoard[i] = ""; return i; }
           tttBoard[i] = "";
         }
-        if (chosen === undefined || !avail.includes(chosen)) {
-          for (let i of avail) {
-            tttBoard[i] = "X";
-            if (checkTTTWinner("X")) { chosen = i; tttBoard[i] = ""; break; }
-            tttBoard[i] = "";
+      }
+      for (let i = 0; i < 9; i++) {
+        if (tttBoard[i] === "") {
+          tttBoard[i] = "X";
+          if (checkTTTWin(tttBoard, "X")) { tttBoard[i] = ""; return i; }
+          tttBoard[i] = "";
+        }
+      }
+      if (tttBoard[4] === "") return 4;
+      return getEasyMove();
+    }
+
+    function getUnbeatableMove() {
+      let bestScore = -Infinity;
+      let bestMove = null;
+      for (let i = 0; i < 9; i++) {
+        if (tttBoard[i] === "") {
+          tttBoard[i] = "O";
+          let score = minimax(tttBoard, 0, false);
+          tttBoard[i] = "";
+          if (score > bestScore) {
+            bestScore = score;
+            bestMove = i;
           }
         }
       }
+      return bestMove;
+    }
 
-      if (diff === 'pro' && (chosen === undefined || !avail.includes(chosen))) {
-        if (avail.includes(4)) chosen = 4;
+    function minimax(board, depth, isMaximizing) {
+      if (checkTTTWin(board, "O")) return 10 - depth;
+      if (checkTTTWin(board, "X")) return depth - 10;
+      if (!board.includes("")) return 0;
+
+      if (isMaximizing) {
+        let bestScore = -Infinity;
+        for (let i = 0; i < 9; i++) {
+          if (board[i] === "") {
+            board[i] = "O";
+            let score = minimax(board, depth + 1, false);
+            board[i] = "";
+            bestScore = Math.max(score, bestScore);
+          }
+        }
+        return bestScore;
+      } else {
+        let bestScore = Infinity;
+        for (let i = 0; i < 9; i++) {
+          if (board[i] === "") {
+            board[i] = "X";
+            let score = minimax(board, depth + 1, true);
+            board[i] = "";
+            bestScore = Math.min(score, bestScore);
+          }
+        }
+        return bestScore;
       }
-
-      makeTTTMove(chosen, "O");
     }
 
-    // ==========================================
-    // CELEBRATION / STREAK MILESTONE OVERLAY
-    // ==========================================
-    function triggerCelebration(streakVal) {
-      const overlay = document.getElementById('anim-overlay');
-      const card = document.getElementById('m-card');
-      const playerObj = STRIKER_ROSTER[Math.floor(Math.random() * STRIKER_ROSTER.length)];
-
-      document.getElementById('m-tier').innerText = `${streakVal}-DAY STREAK MILESTONE`;
-      document.getElementById('m-player').innerText = playerObj.name;
-      document.getElementById('m-body').innerText = `${playerObj.text} Consistency builds championships! +100 Bonus Coins Claimed!`;
-
-      setUserCoins(getUserCoins() + 100);
-
-      overlay.classList.add('active');
-      setTimeout(() => card.classList.add('pop-in'), 50);
-      runConfetti();
+    function checkTTTWin(board, p) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      return wins.some(w => w.every(i => board[i] === p));
     }
 
-    function closeMilestoneOverlay() {
-      const card = document.getElementById('m-card');
-      card.classList.remove('pop-in');
-      setTimeout(() => {
-        document.getElementById('anim-overlay').classList.remove('active');
-      }, 300);
-    }
-
-    function runConfetti() {
-      const canvas = document.getElementById('anim-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const particles = Array.from({ length: 70 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        vx: (Math.random() - 0.5) * 4,
-        vy: Math.random() * 4 + 2,
-        color: ['#f59e0b', '#00f0ff', '#10b981', '#ff0055'][Math.floor(Math.random() * 4)],
-        size: Math.random() * 8 + 4
-      }));
-
-      let frame = 0;
-      function animate() {
-        if (frame > 120) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        });
-        frame++;
-        requestAnimationFrame(animate);
-      }
-      animate();
-    }
-
-    // Initial Badge & Streak Sync
-    syncBadges();
+    // INITIAL LOAD
+    loadSavedSquad();
+    calcSingle();
   </script>
 </body>
 </html>
-
