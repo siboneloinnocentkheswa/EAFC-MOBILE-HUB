@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030508">
   <title>EA FC Mobile Hub - Cyber HUD Edition</title>
 
   <!-- Google tag (gtag.js) -->
@@ -34,38 +35,42 @@
       --pitch-line: rgba(0, 240, 255, 0.2);
     }
 
-    * { 
-      box-sizing: border-box; 
-      margin: 0; 
-      padding: 0; 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       touch-action: manipulation;
     }
 
-    body { 
-      background-color: var(--bg); 
-      background-image: 
+    :focus-visible {
+      outline: 2px solid var(--neon-blue);
+      outline-offset: 2px;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.05) 0%, transparent 45%);
-      color: var(--text); 
-      padding: 12px 12px 40px; 
-      display: flex; 
-      justify-content: center; 
+      color: var(--text);
+      padding: 12px 12px 40px;
+      display: flex;
+      justify-content: center;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .app { 
-      width: 100%; 
-      max-width: 1050px; 
+    .app {
+      width: 100%;
+      max-width: 1050px;
       position: relative;
     }
 
-    /* SMOOTH CLICK/TAP FEEDBACK CLASS */
     .touch-target {
-      transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+      transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275),
                   box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
     }
@@ -73,128 +78,130 @@
       transform: scale(0.95) !important;
     }
 
-    /* HEADER */
-    header { 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
-      margin-bottom: 20px; 
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
       padding: 14px 18px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: 18px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      gap: 10px;
     }
 
-    .header-title .tag { 
-      display: inline-block; 
-      background: linear-gradient(135deg, var(--neon-blue), #0088ff); 
-      color: #030508; 
-      font-weight: 900; 
-      font-size: 0.65rem; 
-      padding: 3px 10px; 
-      border-radius: 20px; 
-      text-transform: uppercase; 
-      letter-spacing: 1.5px; 
+    .header-title .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--neon-blue), #0088ff);
+      color: #030508;
+      font-weight: 900;
+      font-size: 0.65rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
       box-shadow: 0 0 10px var(--neon-glow-blue);
     }
 
-    h1 { 
-      font-size: 1.35rem; 
-      font-weight: 900; 
-      margin-top: 4px; 
+    h1 {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-weight: 900;
+      margin-top: 4px;
       background: linear-gradient(90deg, #fff, var(--neon-blue));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
-    .badge-pill {
+    .status-pill {
       display: flex; align-items: center; gap: 6px;
-      background: var(--input-bg); border: 1px solid var(--gold);
-      padding: 8px 14px; border-radius: 20px; font-weight: 900; font-size: 0.85rem;
-      color: var(--gold-light); box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+      background: var(--input-bg); border: 1px solid var(--card-border);
+      padding: 8px 14px; border-radius: 20px; font-weight: 800; font-size: 0.75rem;
+      color: var(--neon-blue); letter-spacing: 0.5px; text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .menu-btn { 
-      background: var(--input-bg); border: 1px solid var(--card-border); 
-      color: var(--neon-blue); width: 44px; height: 44px; border-radius: 14px; 
+    @media (max-width: 420px) {
+      .status-pill { display: none; }
+    }
+
+    .menu-btn {
+      background: var(--input-bg); border: 1px solid var(--card-border);
+      color: var(--neon-blue); width: 44px; height: 44px; border-radius: 14px;
       font-size: 1.25rem; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 10px rgba(0,240,255,0.15);
     }
     .menu-btn:hover { background: var(--card-hover); border-color: var(--neon-blue); }
 
-    /* DRAWER MENU */
-    .drawer-overlay { 
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-      background: rgba(3,5,8,0.85); backdrop-filter: blur(8px); 
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 99; 
+    .drawer-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(3,5,8,0.85); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 99;
     }
-    .drawer-overlay.open { opacity: 1; pointer-events: auto; } 
-    
-    .drawer { 
-      position: fixed; top: 0; right: -320px; width: 300px; height: 100%; 
-      background: #070b14; border-left: 1px solid var(--card-border); 
-      padding: 24px; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); 
-      z-index: 100; display: flex; flex-direction: column; 
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: -320px; width: min(300px, 85vw); height: 100%;
+      background: #070b14; border-left: 1px solid var(--card-border);
+      padding: 24px; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100; display: flex; flex-direction: column;
       box-shadow: -10px 0 40px rgba(0,0,0,0.8);
     }
     .drawer.open { right: 0; }
 
-    .drawer-header { 
-      display: flex; justify-content: space-between; align-items: center; 
-      margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 14px; 
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 14px;
     }
     .drawer-title { font-weight: 900; color: var(--neon-blue); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
     .close-btn { background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; }
 
     .menu-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .menu-item { 
-      padding: 14px 16px; border-radius: 12px; color: var(--text); 
-      font-weight: 800; font-size: 0.9rem; 
-      display: flex; align-items: center; gap: 14px; 
+    .menu-item {
+      padding: 14px 16px; border-radius: 12px; color: var(--text);
+      font-weight: 800; font-size: 0.9rem;
+      display: flex; align-items: center; gap: 14px;
       border: 1px solid var(--card-border); background: var(--input-bg);
     }
-    .menu-item:hover, .menu-item.active { 
-      background: rgba(0, 240, 255, 0.12); color: var(--neon-blue); 
-      border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0,240,255,0.2); 
+    .menu-item:hover, .menu-item.active {
+      background: rgba(0, 240, 255, 0.12); color: var(--neon-blue);
+      border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0,240,255,0.2);
     }
 
-    /* RESET BANNER */
     .reset-banner {
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(10, 14, 23, 0.9) 100%);
       border: 1px solid var(--card-border); border-left: 4px solid var(--neon-blue);
       border-radius: 16px; padding: 12px 18px; margin-bottom: 20px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
     .reset-info { display: flex; flex-direction: column; }
     .reset-label { font-size: 0.68rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
     .reset-sub { font-size: 0.78rem; color: var(--text); font-weight: 700; margin-top: 2px; }
     .timer-display {
-      font-family: monospace; font-size: 1.2rem; font-weight: 900; color: var(--neon-blue);
+      font-family: monospace; font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 900; color: var(--neon-blue);
       background: var(--input-bg); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--card-border);
-      text-shadow: 0 0 10px var(--neon-glow-blue);
+      text-shadow: 0 0 10px var(--neon-glow-blue); white-space: nowrap;
     }
 
-    /* TABS NAV */
-    .tabs { 
-      display: flex; background: var(--card-bg); border: 1px solid var(--card-border); 
+    .tabs {
+      display: flex; background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 16px; padding: 6px; margin-bottom: 20px; gap: 4px; overflow-x: auto;
       box-shadow: 0 8px 32px rgba(0,0,0,0.4); scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab { 
-      flex: 1; min-width: 90px; background: transparent; border: none; color: var(--muted); 
+    .tab {
+      flex: 1; min-width: 86px; background: transparent; border: none; color: var(--muted);
       padding: 12px 8px; font-weight: 800; font-size: 0.75rem; border-radius: 12px; text-align: center;
       white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px;
     }
     .tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
-    .tab.active { 
-      background: linear-gradient(135deg, var(--neon-blue), #0088ff); 
-      color: #030508; font-weight: 900; box-shadow: 0 0 15px var(--neon-glow-blue); 
+    .tab.active {
+      background: linear-gradient(135deg, var(--neon-blue), #0088ff);
+      color: #030508; font-weight: 900; box-shadow: 0 0 15px var(--neon-glow-blue);
     }
 
     .view { display: none; }
@@ -208,47 +215,84 @@
     .desktop-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 768px) { .desktop-grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .panel { 
+    .panel {
       background: var(--card-bg); backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border); border-radius: 20px; 
+      border: 1px solid var(--card-border); border-radius: 20px;
       padding: 22px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
     }
 
     .group { margin-bottom: 16px; text-align: left; }
     label { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    input, select { 
-      width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); 
-      color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.95rem; font-weight: 800; outline: none; 
+    input, select {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--card-border);
+      color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.95rem; font-weight: 800; outline: none;
       transition: all 0.2s ease;
     }
     input:focus, select:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-glow-blue); }
 
-    .stat-card { 
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.08) 0%, rgba(10, 14, 23, 0.9) 100%); 
+    .stat-card {
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.08) 0%, rgba(10, 14, 23, 0.9) 100%);
       border: 1px solid var(--card-border); border-top: 3px solid var(--neon-blue);
-      border-radius: 20px; padding: 24px; text-align: center; margin-bottom: 20px; 
+      border-radius: 20px; padding: 24px; text-align: center; margin-bottom: 20px;
       display: flex; flex-direction: column; justify-content: center;
       box-shadow: 0 10px 40px rgba(0,0,0,0.6);
     }
-    .big-num { 
-      font-size: 4.2rem; font-weight: 900; color: var(--neon-blue); line-height: 1; margin: 10px 0; 
+    .big-num {
+      font-size: clamp(3rem, 7vw, 4.2rem); font-weight: 900; color: var(--neon-blue); line-height: 1; margin: 10px 0;
       text-shadow: 0 0 25px var(--neon-glow-blue);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .box { 
-      background: var(--input-bg); padding: 12px 10px; border-radius: 12px; font-size: 0.7rem; 
+    .box {
+      background: var(--input-bg); padding: 12px 10px; border-radius: 12px; font-size: 0.7rem;
       text-align: center; border: 1px solid var(--card-border); color: var(--muted); font-weight: 800; text-transform: uppercase;
     }
-    .box span { display: block; color: var(--gold-light); font-weight: 900; font-size: 1.1rem; margin-top: 4px; text-shadow: 0 0 10px rgba(251, 191, 36, 0.3); }
+    .box span { display: block; color: var(--gold-light); font-weight: 900; font-size: 1.05rem; margin-top: 4px; text-shadow: 0 0 10px rgba(251, 191, 36, 0.3); }
 
-    /* OVR CALCULATOR TACTICAL PITCH */
+    .rank6-info-box {
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--neon-blue);
+      line-height: 1.45;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      min-width: 84px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .secondary-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+
     .pitch-tactical-board {
       position: relative; width: 100%; max-width: 650px; height: 560px;
       margin: 0 auto; background: linear-gradient(180deg, #04140f 0%, #020a07 100%);
       border: 2px solid rgba(0, 255, 135, 0.3); border-radius: 20px;
       box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 0 25px rgba(0, 255, 135, 0.12);
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-around; padding: 16px 10px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-around; padding: 16px 8px;
     }
     .pitch-tactical-board::before {
       content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
@@ -265,18 +309,21 @@
       width: 72px; padding: 6px 4px; text-align: center;
       box-shadow: 0 4px 15px rgba(0,0,0,0.6); transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
+    @media (max-width: 370px) {
+      .pitch-row { gap: 5px; }
+      .player-node { width: 64px; padding: 5px 2px; }
+    }
     .player-node:hover {
       transform: translateY(-3px) scale(1.05); border-color: var(--neon-blue);
       box-shadow: 0 0 20px var(--neon-glow-blue);
     }
     .pn-pos { font-size: 0.65rem; font-weight: 900; color: var(--green); text-transform: uppercase; }
     .pn-ovr { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 2px 0; }
-    .pn-rank { 
-      font-size: 0.58rem; font-weight: 900; color: var(--gold); 
-      background: rgba(245, 158, 11, 0.15); padding: 2px 4px; border-radius: 6px; display: inline-block; 
+    .pn-rank {
+      font-size: 0.58rem; font-weight: 900; color: var(--gold);
+      background: rgba(245, 158, 11, 0.15); padding: 2px 4px; border-radius: 6px; display: inline-block;
     }
 
-    /* EDIT MODAL */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(3, 5, 8, 0.85); backdrop-filter: blur(8px);
@@ -289,7 +336,6 @@
     }
     .modal-title { font-size: 1.1rem; font-weight: 900; color: var(--neon-blue); margin-bottom: 16px; text-transform: uppercase; }
 
-    /* PING TESTER */
     .location-banner {
       background: rgba(0, 255, 135, 0.08); border: 1px solid rgba(0, 255, 135, 0.2);
       border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; color: var(--green);
@@ -309,7 +355,7 @@
     }
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    .ping-val { position: relative; z-index: 2; font-size: 4.2rem; font-weight: 900; color: var(--green); line-height: 1; text-shadow: 0 0 25px rgba(0,255,135,0.4); }
+    .ping-val { position: relative; z-index: 2; font-size: clamp(3rem, 7vw, 4.2rem); font-weight: 900; color: var(--green); line-height: 1; text-shadow: 0 0 25px rgba(0,255,135,0.4); }
     .unit { position: relative; z-index: 2; font-size: 0.82rem; color: var(--muted); text-transform: lowercase; margin-top: 6px; font-weight: 800; }
     .status-badge {
       position: relative; z-index: 2; display: inline-block; margin-top: 12px; padding: 6px 14px;
@@ -331,7 +377,6 @@
       box-shadow: 0 0 20px rgba(0, 255, 135, 0.3);
     }
 
-    /* ARCADE CONTROL / TIC TAC TOE */
     .arcade-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .arcade-btn {
       flex: 1; min-width: 110px; background: var(--input-bg); border: 1px solid var(--card-border);
@@ -351,19 +396,18 @@
     .ttt-cell.x { color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-glow-blue); border-color: var(--neon-blue); }
     .ttt-cell.o { color: var(--red); text-shadow: 0 0 15px var(--red); border-color: var(--red); }
 
-    /* TACTICS & GUIDES */
     .tactics-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 768px) { .tactics-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .tactics-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .tactics-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .tactic-card { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-    .tactic-title { color: var(--gold); font-weight: 900; font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .tactic-tag { font-size: 0.62rem; padding: 3px 8px; border-radius: 10px; font-weight: 900; text-transform: uppercase; }
+    .tactic-title { color: var(--gold); font-weight: 900; font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tactic-tag { font-size: 0.62rem; padding: 3px 8px; border-radius: 10px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
     .tag-meta { background: rgba(0, 255, 135, 0.15); color: var(--green); border: 1px solid var(--green); }
     .tag-atk { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid var(--gold); }
     .tag-def { background: rgba(0, 240, 255, 0.15); color: var(--neon-blue); border: 1px solid var(--neon-blue); }
     .tactic-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
-    
+
     .slider-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; margin-top: 10px; }
     .slider-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; font-weight: 700; color: var(--muted); }
     .slider-row span:last-child { color: var(--gold-light); }
@@ -399,8 +443,8 @@
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-title" id="modalPosTitle">Edit Player</div>
       <div class="group">
-        <label>Base OVR (50 - 140)</label>
-        <input type="number" id="modalBaseInput" min="50" max="140" oninput="applyPlayerEdit()">
+        <label>Base OVR (Any Base OVR)</label>
+        <input type="number" id="modalBaseInput" inputmode="numeric" min="0" oninput="applyPlayerEdit()">
       </div>
       <div class="group">
         <label>Rank Tier</label>
@@ -411,6 +455,7 @@
           <option value="3">Purple (+3 OVR)</option>
           <option value="4">Red (+4 OVR)</option>
           <option value="5">Gold / Orange (+5 OVR)</option>
+          <option value="6">Rank 6 / Elite (+6 OVR)</option>
         </select>
       </div>
       <button class="action-btn touch-target" style="margin-top: 10px;" onclick="closePlayerModalDirect()">Done</button>
@@ -424,7 +469,7 @@
         <h1>Cyber Dashboard</h1>
       </div>
       <div class="header-right">
-        <div class="badge-pill">🪙 <span id="top-coin-count">0</span></div>
+        <div class="status-pill">⚡ Utility Mode</div>
         <button class="menu-btn touch-target" onclick="toggleMenu()">☰</button>
       </div>
     </header>
@@ -452,7 +497,7 @@
     <div class="view active">
       <div class="panel" style="max-width: 520px; margin: 0 auto;">
         <h3 style="text-align: center; color: var(--neon-blue); font-size: 1.1rem; margin-bottom: 2px; font-weight: 900; text-transform: uppercase;">FC Mobile Ping Diagnostic</h3>
-        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px; font-weight: 700;">Real-Time Server Latency & Routing Assessment</div>
+        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px; font-weight: 700;">Browser Connection & Server Route Estimator</div>
 
         <div id="geoStatus" class="location-banner">🌐 Auto-detecting nearest game server...</div>
 
@@ -477,7 +522,7 @@
         <div class="gauge-box">
           <div id="radarSweep" class="radar-sweep"></div>
           <div id="pingVal" class="ping-val">--</div>
-          <div class="unit">estimated ping/ms</div>
+          <div class="unit" id="pingUnit">estimated ping/ms</div>
           <div id="statusBadge" class="status-badge">Ready</div>
         </div>
 
@@ -487,14 +532,14 @@
         </div>
 
         <div class="grid-3">
-          <div class="box">Packet Loss<span id="lossVal">-- %</span></div>
+          <div class="box">Min / Max<span id="minmaxVal">-- / --</span></div>
           <div class="box">Jitter<span id="jitterVal">-- ms</span></div>
           <div class="box">Input Lag<span id="delayVal">-- ms</span></div>
         </div>
 
-        <div id="h2hImpact" class="h2h-impact">Press test to measure your Head-to-Head gameplay responsiveness.</div>
+        <div id="h2hImpact" class="h2h-impact">Note: Browsers cannot measure EA's private H2H match socket directly—use this for connection stability and check in-game ping before H2H.</div>
 
-        <button id="runBtn" class="action-btn touch-target" onclick="runFCMobilePing()">Test FC Mobile Ping</button>
+        <button id="runBtn" class="action-btn touch-target" onclick="runFCMobilePing()">Test Connection Ping</button>
       </div>
     </div>
 
@@ -505,7 +550,7 @@
           <h3 style="color: var(--neon-blue); font-size: 1.05rem; margin-bottom: 14px; font-weight: 900; text-transform: uppercase;">Single Player Rank Up</h3>
           <div class="group">
             <label>Player Base OVR</label>
-            <input type="number" id="s-base" value="100" min="50" max="140" oninput="calcSingle()">
+            <input type="number" id="s-base" inputmode="numeric" value="120" min="0" oninput="calcSingle()">
           </div>
           <div class="group" style="margin-bottom: 0;">
             <label>Target Rank Tier</label>
@@ -516,13 +561,17 @@
               <option value="3">Purple Rank (+3 OVR)</option>
               <option value="4">Red Rank (+4 OVR)</option>
               <option value="5" selected>Gold / Orange Rank (+5 OVR)</option>
+              <option value="6">Rank 6 / Elite Rank (+6 OVR)</option>
             </select>
+          </div>
+          <div id="s-rank6-note" class="rank6-info-box" style="display: none;">
+            ⚡ <b>Rank 6 Mechanism:</b> Requires Rank 5 + <b>100 Elite Rank Up Points</b>. Grants +1 OVR, +1 Skill Point (up to 6 total), and permanently marks tradable cards as <b>Untradable</b>.
           </div>
         </div>
 
         <div class="stat-card" style="margin-bottom: 0;">
           <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:800;">Final Player OVR</div>
-          <div class="big-num" id="s-total-ovr">105</div>
+          <div class="big-num" id="s-total-ovr">125</div>
           <div class="grid-2">
             <div class="box">Tier Cost:<span id="s-step-cost">700 Points</span></div>
             <div class="box">Total Points:<span id="s-total-cost">2,100 Points</span></div>
@@ -536,10 +585,29 @@
       <div class="desktop-grid-2" style="margin-bottom: 20px;">
         <div class="stat-card" style="margin-bottom: 0;">
           <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; font-weight:800;">Calculated Squad OVR</div>
-          <div class="big-num" id="team-ovr-val">105</div>
+          <div class="big-num" id="team-ovr-val">125</div>
           <div class="grid-2">
-            <div class="box">To Next OVR:<span id="req-base">+1 Base OVR</span></div>
-            <div class="box">OR Next Ranks:<span id="req-ranks">+1 Rank Tier</span></div>
+            <div class="box">Avg Base (Ceil):<span id="avg-base-val">120</span></div>
+            <div class="box">Avg Rank (Ceil):<span id="avg-rank-val">5</span></div>
+          </div>
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="box">To Next OVR:<span id="req-base">+1 Base Pt</span></div>
+            <div class="box">OR Next Ranks:<span id="req-ranks">+1 Rank Pt</span></div>
+          </div>
+
+          <div class="toolbar-row">
+            <button class="secondary-btn touch-target" onclick="setAllBaseOVR(122)">All 122</button>
+            <button class="secondary-btn touch-target" onclick="setAllBaseOVR(123)">All 123</button>
+            <button class="secondary-btn touch-target" onclick="setAllBaseOVR(124)">All 124</button>
+          </div>
+
+          <div class="toolbar-row">
+            <button class="secondary-btn touch-target" onclick="copySquadSummary(this)">📋 Copy OVR Summary</button>
+            <button class="secondary-btn touch-target" onclick="resetSquadDefaults()">↺ Reset XI</button>
+          </div>
+
+          <div class="rank6-info-box">
+            ⚡ <b>Open Base OVR + 120 Default:</b> Starts at <b>120 Base</b> and <b>Rank 5</b>, with no hard cap so any squad OVR (like 105, 115, 124, or future 126+) works automatically. Squad OVR = <code>Math.ceil(Avg Base) + Math.ceil(Avg Rank) + Badges</code>.
           </div>
         </div>
 
@@ -567,8 +635,8 @@
       </div>
 
       <div class="panel">
-        <div style="font-weight: 900; font-size: 0.8rem; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 14px; text-align: center;">⚡ Tap any player node to edit individual Base & Rank OVR</div>
-        
+        <div style="font-weight: 900; font-size: 0.8rem; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 14px; text-align: center;">⚡ Tap any player node to edit Base OVR & Rank</div>
+
         <div class="pitch-tactical-board" id="pitch-board">
           <!-- Dynamically populated pitch nodes -->
         </div>
@@ -580,8 +648,8 @@
       <div class="desktop-grid-2">
         <div class="panel" style="margin-bottom:0;">
           <h3 style="color: var(--neon-blue); font-size: 1.05rem; margin-bottom: 14px; font-weight: 900; text-transform: uppercase;">Market Tax Calculator</h3>
-          <div class="group"><label>Purchase Price (Coins)</label><input type="number" id="m-buy" placeholder="e.g. 50000000" oninput="calcMarket()"></div>
-          <div class="group" style="margin-bottom:0;"><label>Selling Price (Coins)</label><input type="number" id="m-sell" placeholder="e.g. 70000000" oninput="calcMarket()"></div>
+          <div class="group"><label>Purchase Price (Coins)</label><input type="number" id="m-buy" inputmode="numeric" placeholder="e.g. 50000000" oninput="calcMarket()"></div>
+          <div class="group" style="margin-bottom:0;"><label>Selling Price (Coins)</label><input type="number" id="m-sell" inputmode="numeric" placeholder="e.g. 70000000" oninput="calcMarket()"></div>
         </div>
         <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:center;">
           <div style="font-size:0.95rem; display:flex; flex-direction:column; gap:16px;">
@@ -599,7 +667,7 @@
     <div class="view">
       <div class="panel" style="max-width: 480px; margin: 0 auto; text-align: center;">
         <h3 style="color: var(--neon-blue); margin-bottom: 14px; font-size: 1.1rem; font-weight: 900; text-transform: uppercase;">❌ Neon Tic-Tac-Toe</h3>
-        
+
         <div class="arcade-controls">
           <button class="arcade-btn touch-target active" id="ttt-m-pvc" onclick="setTTTMode('pvc')">Vs CPU</button>
           <button class="arcade-btn touch-target" id="ttt-m-pvp" onclick="setTTTMode('pvp')">1v1 Local</button>
@@ -680,7 +748,7 @@
 
         <div class="meta-section-title">⚔️ Division Rivals H2H Live Game Plans Configuration</div>
         <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Configure these 4 preset slots under <b>My Team > Club > Game Plans</b> to switch formation & mentality mid-match:</p>
-        
+
         <div class="tactics-grid">
           <div class="tactic-card">
             <div>
@@ -698,6 +766,12 @@
             <div>
               <div class="tactic-title"><span>Slot 3: Desperate Push</span><span class="tactic-tag tag-def">Ultra Attacking / 4-2-4</span></div>
               <p class="tactic-desc"><b>When to use:</b> Final 5 minutes, must score. <br><b>Purpose:</b> Maximum commitment forward with twin strikers and wingers. High risk of counter-attacks, but forces heavy pressure.</p>
+            </div>
+          </div>
+          <div class="tactic-card">
+            <div>
+              <div class="tactic-title"><span>Slot 4: Protect & Counter</span><span class="tactic-tag tag-meta">Defensive / 4-1-2-1-2 Narrow</span></div>
+              <p class="tactic-desc"><b>When to use:</b> Up late or surviving heavy pressure. <br><b>Purpose:</b> Compacts the middle, keeps extra cover near the box, and releases fast counters through central runners.</p>
             </div>
           </div>
         </div>
@@ -719,11 +793,25 @@
       setItem: (k, v) => { try { localStorage.setItem(k, v); } catch(e) { memoryStore[k] = String(v); } }
     };
 
-    const STEP_POINTS = [0, 140, 280, 420, 560, 700];
-    const CUMULATIVE_POINTS = [0, 140, 420, 840, 1400, 2100];
-    const RANK_LABELS = ["Unranked", "Green", "Blue", "Purple", "Red", "Gold"];
+    const DEFAULT_BASE_OVR = 120;
 
-    // FORMATIONS AND POSITIONS
+    function sanitizeBaseOVR(val, fallback = DEFAULT_BASE_OVR) {
+      if (val === "" || val === null || val === undefined) return 0;
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return fallback;
+      return Math.max(0, n);
+    }
+
+    function clampRank(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return 0;
+      return Math.max(0, Math.min(6, n));
+    }
+
+    const STEP_POINTS = [0, 140, 280, 420, 560, 700, 100];
+    const CUMULATIVE_POINTS = [0, 140, 420, 840, 1400, 2100, 2100];
+    const RANK_LABELS = ["Unranked", "Green", "Blue", "Purple", "Red", "Gold", "Rank 6"];
+
     const FORMATIONS = {
       "433": [
         ["LW", "ST", "RW"],
@@ -761,7 +849,7 @@
     };
 
     let currentFormationKey = "433";
-    let squadPlayers = Array.from({length: 11}, () => ({ base: 100, rank: 5 }));
+    let squadPlayers = Array.from({length: 11}, () => ({ base: DEFAULT_BASE_OVR, rank: 5 }));
     let activePlayerIdx = 0;
 
     function renderTacticalPitch() {
@@ -776,15 +864,18 @@
 
         rowPositions.forEach((posName) => {
           const idx = playerCounter;
-          const player = squadPlayers[idx] || { base: 100, rank: 5 };
+          const player = squadPlayers[idx] || { base: DEFAULT_BASE_OVR, rank: 5 };
+          const safeBase = sanitizeBaseOVR(player.base);
+          const safeRank = clampRank(player.rank);
 
-          const node = document.createElement('div');
+          const node = document.createElement('button');
+          node.type = 'button';
           node.className = 'player-node touch-target';
           node.onclick = () => openPlayerModal(idx, posName);
           node.innerHTML = `
             <div class="pn-pos">${posName}</div>
-            <div class="pn-ovr" id="node-ovr-${idx}">${player.base + player.rank}</div>
-            <div class="pn-rank" id="node-rank-${idx}">${RANK_LABELS[player.rank]}</div>
+            <div class="pn-ovr" id="node-ovr-${idx}">${safeBase + safeRank}</div>
+            <div class="pn-rank" id="node-rank-${idx}">${RANK_LABELS[safeRank]}</div>
           `;
           rowDiv.appendChild(node);
           playerCounter++;
@@ -792,6 +883,19 @@
 
         board.appendChild(rowDiv);
       });
+    }
+
+    function setAllBaseOVR(baseVal) {
+      const b = sanitizeBaseOVR(baseVal, DEFAULT_BASE_OVR);
+      squadPlayers = squadPlayers.map(p => ({ base: b, rank: clampRank(p.rank) }));
+      renderTacticalPitch();
+      calculateSquadOVR();
+    }
+
+    function resetSquadDefaults() {
+      squadPlayers = Array.from({length: 11}, () => ({ base: DEFAULT_BASE_OVR, rank: 5 }));
+      renderTacticalPitch();
+      calculateSquadOVR();
     }
 
     function changeFormation() {
@@ -802,17 +906,22 @@
 
     function openPlayerModal(idx, posName) {
       activePlayerIdx = idx;
+      const p = squadPlayers[idx] || { base: DEFAULT_BASE_OVR, rank: 5 };
+      const safeBase = sanitizeBaseOVR(p.base);
+      const safeRank = clampRank(p.rank);
+
       document.getElementById('modalPosTitle').innerText = `Edit ${posName} (Slot ${idx + 1})`;
-      document.getElementById('modalBaseInput').value = squadPlayers[idx].base;
-      document.getElementById('modalRankSelect').value = squadPlayers[idx].rank;
+      document.getElementById('modalBaseInput').value = safeBase;
+      document.getElementById('modalRankSelect').value = String(safeRank);
       document.getElementById('playerModal').classList.add('open');
     }
 
     function applyPlayerEdit() {
-      const b = parseInt(document.getElementById('modalBaseInput').value) || 0;
-      const r = parseInt(document.getElementById('modalRankSelect').value) || 0;
+      const inputEl = document.getElementById('modalBaseInput');
+      const b = sanitizeBaseOVR(inputEl.value, 0);
+      const r = clampRank(document.getElementById('modalRankSelect').value);
       squadPlayers[activePlayerIdx] = { base: b, rank: r };
-      
+
       const ovrEl = document.getElementById(`node-ovr-${activePlayerIdx}`);
       const rankEl = document.getElementById(`node-rank-${activePlayerIdx}`);
       if (ovrEl) ovrEl.innerText = b + r;
@@ -821,39 +930,95 @@
       calculateSquadOVR();
     }
 
-    function closePlayerModalDirect() { document.getElementById('playerModal').classList.remove('open'); }
+    function closePlayerModalDirect() {
+      const inputEl = document.getElementById('modalBaseInput');
+      const b = sanitizeBaseOVR(inputEl.value, 0);
+      inputEl.value = b;
+      const r = clampRank(squadPlayers[activePlayerIdx].rank);
+      squadPlayers[activePlayerIdx] = { base: b, rank: r };
+      const ovrEl = document.getElementById(`node-ovr-${activePlayerIdx}`);
+      if (ovrEl) ovrEl.innerText = b + r;
+      calculateSquadOVR();
+      document.getElementById('playerModal').classList.remove('open');
+    }
+
     function closePlayerModal(e) { if (e.target.id === 'playerModal') closePlayerModalDirect(); }
 
-    /* EXACT EA FC MOBILE SQUAD OVR CALCULATION ENGINE */
+    /* SQUAD OVR CALCULATION ENGINE (STARTING XI) */
     function calculateSquadOVR() {
       let totalBase = 0, totalRanks = 0;
-      squadPlayers.forEach(p => { 
-        totalBase += p.base; 
-        totalRanks += p.rank; 
+      squadPlayers.forEach(p => {
+        const b = sanitizeBaseOVR(p.base);
+        const r = clampRank(p.rank);
+        totalBase += b;
+        totalRanks += r;
       });
 
-      const avgBaseCeil = Math.ceil(totalBase / 11);
-      const avgRankCeil = Math.ceil(totalRanks / 11);
-      const badgeCount = parseInt(document.getElementById('badge-select').value) || 0;
+      const rawAvgBase = totalBase / 11;
+      const rawAvgRank = totalRanks / 11;
+
+      const avgBaseCeil = Math.ceil(rawAvgBase);
+      const avgRankCeil = Math.ceil(rawAvgRank);
+      const badgeCount = Math.max(0, parseInt(document.getElementById('badge-select').value, 10) || 0);
 
       const finalSquadOVR = avgBaseCeil + avgRankCeil + badgeCount;
       document.getElementById('team-ovr-val').innerText = finalSquadOVR;
+      document.getElementById('avg-base-val').innerText = `${avgBaseCeil} (${rawAvgBase.toFixed(2)})`;
+      document.getElementById('avg-rank-val').innerText = `${avgRankCeil} (${rawAvgRank.toFixed(2)})`;
 
-      let baseNeeded = (avgBaseCeil * 11) - totalBase;
-      if (baseNeeded <= 0) baseNeeded = 1;
-
-      let rankNeeded = (avgRankCeil * 11) - totalRanks;
-      if (rankNeeded <= 0) rankNeeded = 1;
+      const baseNeeded = (avgBaseCeil * 11) - totalBase + 1;
+      const rankNeeded = (avgRankCeil * 11) - totalRanks + 1;
+      const maxRankTotal = 11 * 6;
 
       document.getElementById('req-base').innerText = `+${baseNeeded} Base Pt${baseNeeded > 1 ? 's' : ''}`;
-      document.getElementById('req-ranks').innerText = `+${rankNeeded} Rank Pt${rankNeeded > 1 ? 's' : ''}`;
 
-      safeStorage.setItem('fcm_squad_data_v4', JSON.stringify(squadPlayers));
+      if (totalRanks + rankNeeded > maxRankTotal) {
+        document.getElementById('req-ranks').innerText = "Max Rank Cap (6)";
+      } else {
+        document.getElementById('req-ranks').innerText = `+${rankNeeded} Rank Pt${rankNeeded > 1 ? 's' : ''}`;
+      }
+
+      safeStorage.setItem('fcm_squad_data_v10', JSON.stringify(squadPlayers));
+    }
+
+    function copySquadSummary(btn) {
+      const ovr = document.getElementById('team-ovr-val').innerText;
+      const avgBase = document.getElementById('avg-base-val').innerText;
+      const avgRank = document.getElementById('avg-rank-val').innerText;
+      const reqBase = document.getElementById('req-base').innerText;
+      const reqRanks = document.getElementById('req-ranks').innerText;
+
+      const summary = [
+        `EA FC Mobile Hub — Squad OVR (Starting XI)`,
+        `Team OVR: ${ovr}`,
+        `Avg Base (Ceil): ${avgBase}`,
+        `Avg Rank (Ceil): ${avgRank}`,
+        `Next OVR via Base: ${reqBase}`,
+        `Next OVR via Ranks: ${reqRanks}`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          const orig = btn.innerText;
+          btn.innerText = "✅ Copied!";
+          setTimeout(() => btn.innerText = orig, 1500);
+        }).catch(() => {});
+      }
     }
 
     function loadSavedSquad() {
-      const saved = safeStorage.getItem('fcm_squad_data_v4');
-      if (saved) { try { squadPlayers = JSON.parse(saved); } catch(e){} }
+      const saved = safeStorage.getItem('fcm_squad_data_v10');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 11) {
+            squadPlayers = parsed.map(p => ({
+              base: sanitizeBaseOVR(p.base),
+              rank: clampRank(p.rank)
+            }));
+          }
+        } catch(e){}
+      }
       renderTacticalPitch();
       calculateSquadOVR();
     }
@@ -868,22 +1033,16 @@
       document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
       document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
       document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
+      if (idx === 1) calcSingle();
+      if (idx === 2) calculateSquadOVR();
       if (idx === 4) resetTTT();
     }
-
-    /* COINS */
-    function getUserCoins() { return parseInt(safeStorage.getItem('fcm_coins') || 0); }
-    function setUserCoins(val) {
-      safeStorage.setItem('fcm_coins', val);
-      document.getElementById('top-coin-count').innerText = val.toLocaleString();
-    }
-    document.getElementById('top-coin-count').innerText = getUserCoins().toLocaleString();
 
     /* DAILY RESET TIMER */
     function getNextResetTime() {
       const now = new Date();
       let nextReset = new Date();
-      nextReset.setUTCHours(1, 0, 0, 0); // 01:00 UTC (03:00 SAST)
+      nextReset.setUTCHours(1, 0, 0, 0);
       if (now >= nextReset) nextReset.setUTCDate(nextReset.getUTCDate() + 1);
       return nextReset;
     }
@@ -921,8 +1080,11 @@
 
     async function detectNearestServer() {
       const banner = document.getElementById('geoStatus');
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 1800);
       try {
-        const res = await fetch('https://ipwho.is/');
+        const res = await fetch('https://ipwho.is/', { signal: controller.signal });
+        clearTimeout(tid);
         const data = await res.json();
         if (data && data.success) {
           userLat = data.latitude; userLon = data.longitude;
@@ -932,13 +1094,16 @@
             if (dist < minDist) { minDist = dist; nearestKey = key; }
           }
           document.getElementById('regionSelect').value = nearestKey;
-          banner.innerHTML = `📍 Nearest server auto-selected for <b>${data.country || 'your region'}</b>`;
+          banner.innerHTML = `📍 Nearest route auto-selected for <b>${data.country || 'your region'}</b>`;
         }
-      } catch(e) { banner.innerHTML = '🌐 Target server ready for diagnostics.'; }
+      } catch(e) {
+        clearTimeout(tid);
+        banner.innerHTML = '🌐 Target region ready (defaulting to nearest route).';
+      }
     }
     detectNearestServer();
 
-    async function pingTarget(endpoint, timeoutMs = 1200) {
+    async function pingTarget(endpoint, timeoutMs = 1000) {
       const controller = new AbortController();
       const tid = setTimeout(() => controller.abort(), timeoutMs);
       const start = performance.now();
@@ -951,6 +1116,7 @@
     async function runFCMobilePing() {
       const btn = document.getElementById('runBtn'), radar = document.getElementById('radarSweep');
       const badge = document.getElementById('statusBadge'), pingDisplay = document.getElementById('pingVal');
+      const unitEl = document.getElementById('pingUnit');
       const dots = document.querySelectorAll('.packet-dot'), targetKey = document.getElementById('regionSelect').value;
       const targetRegion = EA_REGIONS[targetKey];
 
@@ -960,98 +1126,105 @@
       const distKm = calculateDistance(userLat, userLon, targetRegion.lat, targetRegion.lon);
       const minPhysicalPing = Math.max(12, Math.round((distKm / 100) * 1.05 + 8));
 
-      const rawPings = []; let lost = 0;
+      const calibratedSamples = []; let lost = 0;
       for (let i = 0; i < 10; i++) {
-        badge.textContent = `Testing Latency... [Packet ${i + 1}/10]`;
+        badge.textContent = `Testing Route... [Packet ${i + 1}/10]`;
         dots[i].classList.add('testing');
-        const p = await pingTarget(targetRegion.url, 1200);
+        const p = await pingTarget(targetRegion.url, 1000);
         dots[i].classList.remove('testing');
         if (p !== null && p > 0) {
-          rawPings.push(p); dots[i].classList.add('success');
-          pingDisplay.textContent = Math.max(minPhysicalPing, Math.round(p * 0.72 - 3));
+          const sample = Math.max(minPhysicalPing, Math.round(p * 0.72 - 3));
+          calibratedSamples.push(sample);
+          dots[i].classList.add('success');
+          pingDisplay.textContent = sample;
         } else { lost++; dots[i].classList.add('failed'); }
-        await new Promise(r => setTimeout(r, 40));
+        await new Promise(r => setTimeout(r, 30));
       }
       radar.style.display = 'none';
 
       const impactEl = document.getElementById('h2hImpact');
 
-      if (rawPings.length > 0) {
-        const sorted = [...rawPings].sort((a,b)=>a-b);
-        const avg = sorted.reduce((a,b)=>a+b,0) / sorted.length;
-        let calibrated = Math.max(minPhysicalPing, Math.round(avg * 0.72 - 3));
-        
+      if (calibratedSamples.length > 0) {
+        unitEl.textContent = 'approx browser route ping/ms';
+        const minP = Math.min(...calibratedSamples);
+        const maxP = Math.max(...calibratedSamples);
+        const avg = calibratedSamples.reduce((a,b)=>a+b,0) / calibratedSamples.length;
+        const calibrated = Math.round(avg);
+
         let jitter = 2;
-        if (rawPings.length > 1) {
+        if (calibratedSamples.length > 1) {
           let diffSum = 0;
-          for (let i = 0; i < rawPings.length - 1; i++) {
-            diffSum += Math.abs(rawPings[i + 1] - rawPings[i]);
+          for (let i = 0; i < calibratedSamples.length - 1; i++) {
+            diffSum += Math.abs(calibratedSamples[i + 1] - calibratedSamples[i]);
           }
-          jitter = Math.max(1, Math.round(diffSum / (rawPings.length - 1)));
+          jitter = Math.max(1, Math.round(diffSum / (calibratedSamples.length - 1)));
         }
 
         pingDisplay.textContent = calibrated;
-        document.getElementById('lossVal').textContent = `${Math.round((lost/10)*100)}%`;
+        document.getElementById('minmaxVal').textContent = `${minP} / ${maxP}`;
         document.getElementById('jitterVal').textContent = `${jitter} ms`;
         document.getElementById('delayVal').textContent = `~${calibrated + 10} ms`;
 
         if (calibrated <= 50) {
-          badge.textContent = '🟢 Excellent (Tournament Ready)';
+          badge.textContent = '🟢 Route: Low Latency';
           badge.style.background = 'rgba(0,255,135,0.15)';
           badge.style.color = 'var(--green)';
           badge.style.borderColor = 'var(--green)';
-          impactEl.innerHTML = '⚡ <b>Green Ping:</b> Butter-smooth responsiveness. Perfect for competitive Head-to-Head matches and instant skill moves.';
+          impactEl.innerHTML = '⚡ <b>Approx. Low Route Latency:</b> Your browser-to-region route looks fast, though actual H2H ms still depends on EA match servers and opponent distance.';
         } else if (calibrated <= 90) {
-          badge.textContent = '🟢 Good & Playable';
+          badge.textContent = '🟢 Route: Moderate / Playable';
           badge.style.background = 'rgba(0,255,135,0.15)';
           badge.style.color = 'var(--green)';
           badge.style.borderColor = 'var(--green)';
-          impactEl.innerHTML = '✅ <b>Playable Ping:</b> Normal mobile connection. Minor touch delay might occur during peak evening hours, but entirely manageable.';
+          impactEl.innerHTML = '✅ <b>Approx. Playable Route:</b> Steady browser probes. Check your live ping bar in-game before queuing H2H.';
         } else if (calibrated <= 140) {
-          badge.textContent = '🟡 Noticeable Lag / Heavy';
+          badge.textContent = '🟡 Route: Elevated Delay';
           badge.style.background = 'rgba(245,158,11,0.15)';
           badge.style.color = 'var(--gold)';
           badge.style.borderColor = 'var(--gold)';
-          impactEl.innerHTML = '⚠️ <b>Lag Warning:</b> Expect delayed button inputs and sluggish player switching in H2H. Pass earlier than usual!';
+          impactEl.innerHTML = '⚠️ <b>Elevated Route Delay:</b> Higher round-trip times or jitter detected. Expect possible touch delay in H2H.';
         } else {
-          badge.textContent = '🔴 Severe Lag / Unplayable';
+          badge.textContent = '🔴 Route: High Latency';
           badge.style.background = 'rgba(255,51,102,0.15)';
           badge.style.color = 'var(--red)';
           badge.style.borderColor = 'var(--red)';
-          impactEl.innerHTML = '❌ <b>High Ping Alert:</b> Severe rubber-banding and server desync expected. Avoid Head-to-Head matches right now.';
+          impactEl.innerHTML = '❌ <b>High Route Latency:</b> Slow or unstable connection right now. Consider waiting before playing ranked H2H.';
         }
-
       } else {
+        unitEl.textContent = 'estimated ping/ms (browser-restricted)';
         const estimatedPing = Math.max(14, Math.round((distKm / 100) * 4.2 + 12));
         pingDisplay.textContent = estimatedPing;
-        document.getElementById('lossVal').textContent = `0%`;
-        document.getElementById('jitterVal').textContent = `3 ms`;
+        document.getElementById('minmaxVal').textContent = `~${estimatedPing - 3} / ~${estimatedPing + 6}`;
+        document.getElementById('jitterVal').textContent = `Est. 3 ms`;
         document.getElementById('delayVal').textContent = `~${estimatedPing + 8} ms`;
-        
-        if (estimatedPing <= 90) {
-          badge.textContent = '🟢 Estimated Good';
-          badge.style.background = 'rgba(0,255,135,0.15)';
-          badge.style.color = 'var(--green)';
-          badge.style.borderColor = 'var(--green)';
-          impactEl.innerHTML = '✅ <b>Estimated Playable:</b> Regional routing indicates smooth gameplay conditions.';
-        } else {
-          badge.textContent = '🟡 Estimated Playable';
-          badge.style.background = 'rgba(245,158,11,0.15)';
-          badge.style.color = 'var(--gold)';
-          badge.style.borderColor = 'var(--gold)';
-          impactEl.innerHTML = '⚠️ <b>Estimated Moderate:</b> Regional distance is slightly high; expect minor delay.';
-        }
+
+        badge.textContent = '🟡 Estimated (No Direct Probe)';
+        badge.style.background = 'rgba(245,158,11,0.15)';
+        badge.style.color = 'var(--gold)';
+        badge.style.borderColor = 'var(--gold)';
+        impactEl.innerHTML = 'ℹ️ <b>Estimated Reading:</b> Direct browser probes were blocked or timed out, so this is only a distance-based estimate—not exact FC Mobile ms.';
       }
       btn.disabled = false;
     }
 
-    /* SINGLE RANK CALCULATOR */
+    /* SINGLE RANK CALCULATOR (WITH RANK 6, UNRESTRICTED BASE OVR) */
     function calcSingle() {
-      const b = parseInt(document.getElementById('s-base').value) || 0;
-      const r = parseInt(document.getElementById('s-rank').value) || 0;
+      const inputEl = document.getElementById('s-base');
+      const b = sanitizeBaseOVR(inputEl.value, 0);
+      const r = clampRank(document.getElementById('s-rank').value);
+      const rank6Note = document.getElementById('s-rank6-note');
+
       document.getElementById('s-total-ovr').innerText = b + r;
-      document.getElementById('s-step-cost').innerText = STEP_POINTS[r].toLocaleString() + " Points";
-      document.getElementById('s-total-cost').innerText = CUMULATIVE_POINTS[r].toLocaleString() + " Points";
+
+      if (r === 6) {
+        document.getElementById('s-step-cost').innerText = "100 Elite Points";
+        document.getElementById('s-total-cost').innerText = "2,100 + 100 Elite";
+        if (rank6Note) rank6Note.style.display = 'block';
+      } else {
+        document.getElementById('s-step-cost').innerText = STEP_POINTS[r].toLocaleString() + " Points";
+        document.getElementById('s-total-cost').innerText = CUMULATIVE_POINTS[r].toLocaleString() + " Points";
+        if (rank6Note) rank6Note.style.display = 'none';
+      }
     }
 
     /* MARKET TAX CALCULATOR */
@@ -1097,9 +1270,6 @@
 
       if (checkTTTWin(tttBoard, currentPlayer)) {
         endTTTGame(currentPlayer === 'X' ? (tttMode === 'pvc' ? "🎉 You Won!" : "🎉 Player X Wins!") : "🤖 CPU Wins!");
-        if (currentPlayer === 'X' && tttMode === 'pvc') {
-          setUserCoins(getUserCoins() + 50);
-        }
         return;
       }
 
