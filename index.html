@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#39ff14">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="theme-color" content="#030508">
   <title>EA FC Mobile Hub - Cyber HUD Edition</title>
 
@@ -84,7 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       padding: 14px 18px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
@@ -138,6 +138,143 @@
     }
     .menu-btn:hover { background: var(--card-hover); border-color: var(--neon-blue); }
 
+    /* PERMANENT PWA INSTALL BAR */
+    .install-bar {
+      background: linear-gradient(135deg, rgba(0, 255, 135, 0.08) 0%, rgba(10, 14, 23, 0.94) 100%);
+      border: 1px solid rgba(0, 255, 135, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      flex-wrap: wrap;
+    }
+    .install-bar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 190px;
+    }
+    .install-bar-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .install-bar-sub {
+      font-size: 0.74rem;
+      color: var(--text);
+      opacity: 0.9;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .install-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--green);
+      background: linear-gradient(135deg, var(--green), #00cc6a);
+      color: #030508;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px var(--green-glow);
+      white-space: nowrap;
+      min-height: 42px;
+    }
+    .install-hub-btn:hover {
+      box-shadow: 0 0 26px rgba(0, 255, 135, 0.65);
+      filter: brightness(1.06);
+    }
+    .install-hub-btn.installed {
+      background: rgba(0, 255, 135, 0.14);
+      color: var(--green);
+      border-color: rgba(0, 255, 135, 0.45);
+      box-shadow: none;
+    }
+    @media (max-width: 520px) {
+      .install-hub-btn {
+        width: 100%;
+      }
+    }
+
+    /* INSTALL GUIDE MODAL / BOTTOM SHEET */
+    .install-modal-card {
+      background: #070c16;
+      border: 2px solid var(--green);
+      box-shadow: 0 0 38px rgba(0, 255, 135, 0.25);
+      border-radius: 20px;
+      padding: 22px 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .install-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(0, 255, 135, 0.25);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .install-modal-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .install-detected-pill {
+      display: inline-block;
+      background: rgba(0, 255, 135, 0.12);
+      border: 1px solid rgba(0, 255, 135, 0.35);
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .install-steps-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .install-steps-list li::marker {
+      color: var(--green);
+      font-weight: 900;
+    }
+    .install-note-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .install-alt-select {
+      margin-bottom: 14px;
+    }
+
     .drawer-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(3,5,8,0.85); backdrop-filter: blur(8px);
@@ -159,9 +296,10 @@
       margin-bottom: 24px; border-bottom: 1px solid var(--card-border); padding-bottom: 14px;
     }
     .drawer-title { font-weight: 900; color: var(--neon-blue); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 2px 6px; }
+    .close-btn:hover { color: var(--text); }
 
-    .menu-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .menu-list { list-style: none; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
     .menu-item {
       padding: 14px 16px; border-radius: 12px; color: var(--text);
       font-weight: 800; font-size: 0.9rem;
@@ -244,7 +382,7 @@
       text-shadow: 0 0 25px var(--neon-glow-blue);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .box {
       background: var(--input-bg); padding: 12px 10px; border-radius: 12px; font-size: 0.7rem;
       text-align: center; border: 1px solid var(--card-border); color: var(--muted); font-weight: 800; text-transform: uppercase;
@@ -329,7 +467,7 @@
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(3, 5, 8, 0.85); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
     }
     .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
     .modal-card {
@@ -370,13 +508,48 @@
     .packet-dot.testing { background: var(--gold); box-shadow: 0 0 10px var(--gold); transform: scale(1.3); }
     .packet-dot.success { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .packet-dot.failed { background: var(--red); box-shadow: 0 0 8px var(--red); }
-    .h2h-impact { background: rgba(255,255,255,0.02); padding: 12px 16px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 18px; border-left: 4px solid var(--green); font-weight: 600; }
+    .h2h-impact {
+      background: rgba(255,255,255,0.02);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--green);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .ping-guide-box {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.75rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .ping-guide-box strong {
+      color: var(--neon-blue);
+    }
+    .ping-guide-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+    .ping-guide-box li {
+      margin-bottom: 4px;
+    }
 
     .action-btn {
       width: 100%; padding: 15px; border-radius: 14px; border: none;
       background: linear-gradient(135deg, var(--green), #00cc6a); color: #030508;
       font-weight: 900; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;
       box-shadow: 0 0 20px rgba(0, 255, 135, 0.3);
+    }
+    .action-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .arcade-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -428,7 +601,7 @@
   <div class="drawer" id="drawer">
     <div class="drawer-header">
       <span class="drawer-title">Cyber HUD Menu</span>
-      <button class="close-btn" onclick="toggleMenu()">&times;</button>
+      <button class="close-btn" aria-label="Close Menu" onclick="toggleMenu()">&times;</button>
     </div>
     <ul class="menu-list">
       <li class="menu-item touch-target active" onclick="selectNav(0)">📶 Ping Diagnostic</li>
@@ -437,7 +610,41 @@
       <li class="menu-item touch-target" onclick="selectNav(3)">💰 Market Tax Calculator</li>
       <li class="menu-item touch-target" onclick="selectNav(4)">❌ Neon Tic-Tac-Toe</li>
       <li class="menu-item touch-target" onclick="selectNav(5)">📋 Meta Tactics & Game Plans</li>
+      <li class="menu-item touch-target" id="drawerInstallItem" onclick="selectInstallFromDrawer()">📲 Install FC Mobile Hub</li>
     </ul>
+  </div>
+
+  <!-- PWA INSTALLATION GUIDE MODAL -->
+  <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" onclick="closeInstallModal(event)">
+    <div class="install-modal-card" onclick="event.stopPropagation()">
+      <div class="install-modal-header">
+        <span class="install-modal-title" id="installModalTitle">📲 Install FC Mobile Hub</span>
+        <button class="close-btn" aria-label="Close Install Guide" onclick="closeInstallModalDirect()">&times;</button>
+      </div>
+
+      <div id="installDetectedPill" class="install-detected-pill">Detecting browser & device...</div>
+
+      <div class="group install-alt-select">
+        <label for="installPlatformSelect">Browser / Device Guide</label>
+        <select id="installPlatformSelect" onchange="renderInstallGuide(this.value)">
+          <option value="android-chrome">Android — Google Chrome</option>
+          <option value="android-samsung">Android — Samsung Internet</option>
+          <option value="android-huawei">Android — Huawei Browser</option>
+          <option value="android-other">Android — Edge, Brave, Opera or Firefox</option>
+          <option value="ios-safari">iPhone & iPad — Safari</option>
+          <option value="ios-other">iPhone & iPad — Other Browsers</option>
+          <option value="desktop-chromium">Desktop — Chrome or Edge</option>
+          <option value="desktop-other">Desktop — Other Browsers</option>
+          <option value="general">General Browser Instructions</option>
+        </select>
+      </div>
+
+      <ol class="install-steps-list" id="installStepsList"></ol>
+
+      <div class="install-note-box" id="installNoteBox"></div>
+
+      <button class="action-btn touch-target" onclick="closeInstallModalDirect()">Got It</button>
+    </div>
   </div>
 
   <!-- PLAYER EDIT MODAL FOR OVR CALCULATOR -->
@@ -472,9 +679,25 @@
       </div>
       <div class="header-right">
         <div class="status-pill">⚡ Utility Mode</div>
-        <button class="menu-btn touch-target" onclick="toggleMenu()">☰</button>
+        <button class="menu-btn touch-target" aria-label="Open Navigation Menu" onclick="toggleMenu()">☰</button>
       </div>
     </header>
+
+    <!-- PERMANENT INSTALL FC MOBILE HUB BAR -->
+    <section class="install-bar" aria-label="App Installation">
+      <div class="install-bar-info">
+        <span class="install-bar-title" id="installBarTitle">📲 FC Mobile Hub App</span>
+        <span class="install-bar-sub" id="installBarStatus">Add to your Home Screen for fast full-screen access.</span>
+      </div>
+      <button type="button" id="installHubBtn" class="install-hub-btn touch-target" onclick="handleInstallClick()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="installHubBtnLabel">INSTALL FC MOBILE HUB</span>
+      </button>
+    </section>
 
     <!-- GLOBAL RESET BANNER -->
     <div class="reset-banner">
@@ -497,34 +720,34 @@
 
     <!-- TAB 0: PING TESTER -->
     <div class="view active">
-      <div class="panel" style="max-width: 520px; margin: 0 auto;">
+      <div class="panel" style="max-width: 560px; margin: 0 auto;">
         <h3 style="text-align: center; color: var(--neon-blue); font-size: 1.1rem; margin-bottom: 2px; font-weight: 900; text-transform: uppercase;">FC Mobile Ping Diagnostic</h3>
-        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px; font-weight: 700;">Browser Connection & Server Route Estimator</div>
+        <div style="font-size: 0.75rem; color: var(--muted); text-align: center; margin-bottom: 16px; font-weight: 700;">Browser-to-Test-Server Latency & Stability Check</div>
 
-        <div id="geoStatus" class="location-banner">🌐 Auto-detecting nearest game server...</div>
+        <div id="geoStatus" class="location-banner">🌐 Auto-detecting nearest test endpoint...</div>
 
         <div class="group">
-          <label>Target Server Region</label>
+          <label for="regionSelect">Target Test Endpoint Region</label>
           <select id="regionSelect">
-            <option value="af-south">🇿🇦 South Africa (Cape Town / JHB)</option>
-            <option value="ng-west">🇳🇬 Nigeria (Lagos)</option>
-            <option value="us-east">🇺🇸 United States (East)</option>
-            <option value="us-west">🇺🇸 United States (West)</option>
-            <option value="eu-central">🇪🇺 Europe (Central)</option>
-            <option value="eu-west">🇬🇧 United Kingdom</option>
-            <option value="in-south">🇮🇳 India</option>
-            <option value="ap-southeast">🇸🇬 Singapore</option>
-            <option value="ap-northeast">🇯🇵 Japan</option>
-            <option value="ap-southeast-2">🇦🇺 Australia</option>
-            <option value="me-south">🇦🇪 United Arab Emirates</option>
-            <option value="sa-east">🇧🇷 Brazil</option>
+            <option value="af-south">🇿🇦 South Africa (Cape Town / JHB Endpoint)</option>
+            <option value="ng-west">🇳🇬 West Africa (Nearest AWS Endpoint)</option>
+            <option value="us-east">🇺🇸 United States (East Endpoint)</option>
+            <option value="us-west">🇺🇸 United States (West Endpoint)</option>
+            <option value="eu-central">🇪🇺 Europe (Central Endpoint)</option>
+            <option value="eu-west">🇬🇧 United Kingdom (West Endpoint)</option>
+            <option value="in-south">🇮🇳 India (Mumbai Endpoint)</option>
+            <option value="ap-southeast">🇸🇬 Singapore Endpoint</option>
+            <option value="ap-northeast">🇯🇵 Japan (Tokyo Endpoint)</option>
+            <option value="ap-southeast-2">🇦🇺 Australia (Sydney Endpoint)</option>
+            <option value="me-south">🇦🇪 United Arab Emirates Endpoint</option>
+            <option value="sa-east">🇧🇷 Brazil (São Paulo Endpoint)</option>
           </select>
         </div>
 
         <div class="gauge-box">
           <div id="radarSweep" class="radar-sweep"></div>
           <div id="pingVal" class="ping-val">--</div>
-          <div class="unit" id="pingUnit">estimated ping/ms</div>
+          <div class="unit" id="pingUnit">browser-to-test-server latency (ms)</div>
           <div id="statusBadge" class="status-badge">Ready</div>
         </div>
 
@@ -534,14 +757,32 @@
         </div>
 
         <div class="grid-3">
+          <div class="box">Average<span id="avgVal">-- ms</span></div>
+          <div class="box">Median<span id="medianVal">-- ms</span></div>
           <div class="box">Min / Max<span id="minmaxVal">-- / --</span></div>
-          <div class="box">Jitter<span id="jitterVal">-- ms</span></div>
-          <div class="box">Input Lag<span id="delayVal">-- ms</span></div>
         </div>
 
-        <div id="h2hImpact" class="h2h-impact">Note: Browsers cannot measure EA's private H2H match socket directly—use this for connection stability and check in-game ping before H2H.</div>
+        <div class="grid-3">
+          <div class="box">Jitter<span id="jitterVal">-- ms</span></div>
+          <div class="box">Failed Tests<span id="failedVal">0 / 10</span></div>
+          <div class="box">Latest Sample<span id="latestVal">-- ms</span></div>
+        </div>
 
-        <button id="runBtn" class="action-btn touch-target" onclick="runFCMobilePing()">Test Connection Ping</button>
+        <div id="h2hImpact" class="h2h-impact">
+          <b>Honest Technical Notice:</b> This test measures your browser-to-test-server HTTP round-trip latency across 10 sequential probes. It is <b>not</b> a direct measurement of your EA FC Mobile game-server ping.
+        </div>
+
+        <div class="ping-guide-box">
+          <strong>Understanding Your Readings & Comparing Browsers:</strong>
+          <ul>
+            <li><b>Jitter</b> is the average change in latency between consecutive probes. High jitter means unstable timing, even when average latency looks low.</li>
+            <li><b>General Guidance (Not Official EA Rules):</b> Lower, steady latency (under ~60 ms with low jitter) is generally smoother for online play; 60–110 ms is moderate; above ~110 ms or high jitter can feel delayed.</li>
+            <li><b>Actual FC Mobile Gameplay</b> depends on EA's match servers, ISP routing, Wi-Fi/mobile signal strength, congestion, background apps, and the in-game ping bar.</li>
+            <li><b>Browser Comparison Tip:</b> Test the exact same endpoint region with background downloads closed. Browsers can still differ due to DNS caching, connection scheduling, and security restrictions.</li>
+          </ul>
+        </div>
+
+        <button id="runBtn" class="action-btn touch-target" onclick="runFCMobilePing()">Run 10-Sample Latency Test</button>
       </div>
     </div>
 
@@ -795,6 +1036,284 @@
       setItem: (k, v) => { try { localStorage.setItem(k, v); } catch(e) { memoryStore[k] = String(v); } }
     };
 
+    /* =========================================================================
+       PWA INSTALLATION ENGINE (NATIVE PROMPT + BROWSER-SPECIFIC FALLBACK GUIDE)
+       ========================================================================= */
+    let deferredInstallPrompt = null;
+    let isAppInstalled = false;
+
+    const INSTALL_GUIDES = {
+      'android-chrome': {
+        label: 'Android — Google Chrome',
+        steps: [
+          'Make sure you are viewing FC Mobile Hub inside Google Chrome.',
+          'Tap the three-dot menu icon (⋮) in the top-right corner of Chrome.',
+          'Tap "Install app" if it appears in the menu.',
+          'If "Install app" is not shown, tap "Add to Home screen".',
+          'Follow the on-screen confirmation prompt to add FC Mobile Hub.'
+        ],
+        note: 'If your Chrome version supports direct installation, tapping the green Install button may trigger the native prompt automatically.'
+      },
+      'android-samsung': {
+        label: 'Android — Samsung Internet',
+        steps: [
+          'Open FC Mobile Hub in Samsung Internet.',
+          'Tap the menu button (≡) at the bottom-right or top-right of the browser.',
+          'Look for "Add page to" and choose "Home screen" (or tap "Add to Home screen" directly, depending on your version).',
+          'Confirm the name and tap "Add" to finish.'
+        ],
+        note: 'Menu labels vary slightly across Samsung Internet versions and One UI releases.'
+      },
+      'android-huawei': {
+        label: 'Android — Huawei Browser',
+        steps: [
+          'Open FC Mobile Hub in Huawei Browser.',
+          'Tap the browser menu button (⋮ or ≡) at the bottom or top corner.',
+          'Look for "Add to Home screen" or "Add shortcut to Home screen" if available.',
+          'Confirm the prompt to place FC Mobile Hub on your home screen.'
+        ],
+        note: 'Installation options differ depending on Huawei Browser version and EMUI/HarmonyOS device settings. Some versions add a home-screen web shortcut rather than a full standalone app.'
+      },
+      'android-other': {
+        label: 'Android — Edge, Brave, Opera or Firefox',
+        steps: [
+          'Open FC Mobile Hub in your preferred Android browser (Edge, Brave, Opera, or Firefox).',
+          'Tap the browser menu icon (⋮ or ≡).',
+          'Select "Install app", "Add to Home screen", or "Add to phone", depending on what your browser offers.',
+          'Confirm to add FC Mobile Hub to your device.'
+        ],
+        note: 'Not all Android browsers support full standalone PWA installation; some browsers add a standard home-screen shortcut instead.'
+      },
+      'ios-safari': {
+        label: 'iPhone & iPad — Safari',
+        steps: [
+          'Open FC Mobile Hub in Apple Safari.',
+          'Tap the Share button (square with an upward arrow) in the Safari toolbar.',
+          'Scroll down through the list of share actions.',
+          'Tap "Add to Home Screen".',
+          'Confirm the app name ("FC Mobile Hub") and tap "Add" in the top-right corner.'
+        ],
+        note: 'Button placement varies slightly between iOS and iPadOS versions (bottom bar on iPhone, top toolbar on iPad).'
+      },
+      'ios-other': {
+        label: 'iPhone & iPad — Other Browsers',
+        steps: [
+          'On iOS 16.4 or newer, tap the Share button in your browser if available and look for "Add to Home Screen".',
+          'If "Add to Home Screen" is missing in your current iOS browser, copy this page URL and open it in Apple Safari.',
+          'In Safari, tap Share → "Add to Home Screen" → "Add".'
+        ],
+        note: 'Apple restricts home-screen web app installation on older iOS versions primarily to Safari.'
+      },
+      'desktop-chromium': {
+        label: 'Desktop — Chrome or Edge',
+        steps: [
+          'Look at the right side of the browser address bar for an Install icon (monitor/plus or app icon).',
+          'Alternatively, open the browser menu (⋮ in Chrome or ⋯ in Edge) and select "Install FC Mobile Hub" or "Apps → Install this site as an app".',
+          'Click "Install" in the confirmation dialog.'
+        ],
+        note: 'The address-bar install option appears automatically once the browser verifies the site manifest and service worker.'
+      },
+      'desktop-other': {
+        label: 'Desktop — Firefox, Safari & Others',
+        steps: [
+          'In macOS Safari (Sonoma or newer), click File → "Add to Dock" from the top menu bar.',
+          'In Firefox or browsers without built-in desktop PWA installation, bookmark this page (Ctrl+D / Cmd+D) for quick access.'
+        ],
+        note: 'Even if your desktop browser does not support standalone app installation, all FC Mobile Hub calculators and tools work normally in the browser tab.'
+      },
+      'general': {
+        label: 'General Browser Instructions',
+        steps: [
+          'Open your browser menu (usually three dots ⋮, three lines ≡, or a Share button).',
+          'Look for an option labeled "Install app", "Add to Home screen", or "Add to Dock".',
+          'Follow your browser’s confirmation prompts.'
+        ],
+        note: 'Exact wording depends on your browser and operating system.'
+      }
+    };
+
+    function detectPlatformKey() {
+      const ua = navigator.userAgent || '';
+      const platform = navigator.platform || '';
+      const maxTouch = navigator.maxTouchPoints || 0;
+
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+        return isSafari ? 'ios-safari' : 'ios-other';
+      }
+
+      if (isAndroid) {
+        if (/HuaweiBrowser|HMSCore/i.test(ua)) return 'android-huawei';
+        if (/SamsungBrowser/i.test(ua)) return 'android-samsung';
+        if (/EdgA|Brave|OPR|Opera|Firefox|FxiOS/i.test(ua)) return 'android-other';
+        if (/Chrome/i.test(ua)) return 'android-chrome';
+        return 'android-other';
+      }
+
+      if (/Chrome|Edg/i.test(ua) && !/OPR|Opera/i.test(ua)) {
+        return 'desktop-chromium';
+      }
+
+      return 'desktop-other';
+    }
+
+    function checkStandaloneInstalled() {
+      const standaloneMedia = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      const iosStandalone = window.navigator.standalone === true;
+      const storedInstalled = safeStorage.getItem('fcm_pwa_installed') === '1';
+      return Boolean(standaloneMedia || iosStandalone || storedInstalled);
+    }
+
+    function updateInstallUI(statusOverride) {
+      const btn = document.getElementById('installHubBtn');
+      const btnLabel = document.getElementById('installHubBtnLabel');
+      const barTitle = document.getElementById('installBarTitle');
+      const barStatus = document.getElementById('installBarStatus');
+      const drawerItem = document.getElementById('drawerInstallItem');
+
+      if (!btn || !btnLabel || !barStatus) return;
+
+      if (isAppInstalled) {
+        btn.classList.add('installed');
+        btnLabel.textContent = 'FC MOBILE HUB IS ALREADY INSTALLED';
+        barTitle.textContent = '✅ App Installed';
+        barStatus.textContent = statusOverride || 'FC Mobile Hub is already installed on this device.';
+        if (drawerItem) drawerItem.textContent = '✅ FC Mobile Hub Installed';
+        return;
+      }
+
+      btn.classList.remove('installed');
+      btnLabel.textContent = 'INSTALL FC MOBILE HUB';
+      barTitle.textContent = '📲 FC Mobile Hub App';
+      if (statusOverride) {
+        barStatus.textContent = statusOverride;
+      } else if (deferredInstallPrompt) {
+        barStatus.textContent = 'Ready for one-tap installation on your device.';
+      } else {
+        barStatus.textContent = 'Install or add to your Home Screen for quick access.';
+      }
+    }
+
+    function renderInstallGuide(platformKey) {
+      const guide = INSTALL_GUIDES[platformKey] || INSTALL_GUIDES['general'];
+      const selectEl = document.getElementById('installPlatformSelect');
+      const pillEl = document.getElementById('installDetectedPill');
+      const listEl = document.getElementById('installStepsList');
+      const noteEl = document.getElementById('installNoteBox');
+
+      if (selectEl && selectEl.value !== platformKey) {
+        selectEl.value = platformKey;
+      }
+      if (pillEl) {
+        pillEl.textContent = `Guide: ${guide.label}`;
+      }
+      if (listEl) {
+        listEl.innerHTML = '';
+        guide.steps.forEach((stepText) => {
+          const li = document.createElement('li');
+          li.textContent = stepText;
+          listEl.appendChild(li);
+        });
+      }
+      if (noteEl) {
+        noteEl.textContent = guide.note;
+      }
+    }
+
+    function openInstallGuideModal() {
+      const detectedKey = detectPlatformKey();
+      renderInstallGuide(detectedKey);
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeInstallModalDirect() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    function closeInstallModal(e) {
+      if (e.target && e.target.id === 'installModal') {
+        closeInstallModalDirect();
+      }
+    }
+
+    function selectInstallFromDrawer() {
+      toggleMenu();
+      handleInstallClick();
+    }
+
+    async function handleInstallClick() {
+      if (checkStandaloneInstalled()) {
+        isAppInstalled = true;
+        updateInstallUI('FC Mobile Hub is already installed on this device.');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const choiceResult = await promptEvent.userChoice;
+          if (choiceResult && choiceResult.outcome === 'accepted') {
+            updateInstallUI('Installing FC Mobile Hub... Waiting for browser confirmation.');
+          } else {
+            updateInstallUI('Installation dismissed. Tap INSTALL FC MOBILE HUB anytime to view steps.');
+          }
+        } catch (err) {
+          openInstallGuideModal();
+        }
+        return;
+      }
+
+      openInstallGuideModal();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isAppInstalled) {
+        updateInstallUI('Native app install is ready — tap INSTALL FC MOBILE HUB.');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      isAppInstalled = true;
+      deferredInstallPrompt = null;
+      safeStorage.setItem('fcm_pwa_installed', '1');
+      closeInstallModalDirect();
+      updateInstallUI('FC Mobile Hub is already installed.');
+    });
+
+    if (window.matchMedia) {
+      const displayModeQuery = window.matchMedia('(display-mode: standalone)');
+      const onDisplayModeChange = (e) => {
+        if (e.matches) {
+          isAppInstalled = true;
+          safeStorage.setItem('fcm_pwa_installed', '1');
+          updateInstallUI('FC Mobile Hub is already installed.');
+        }
+      };
+      if (displayModeQuery.addEventListener) {
+        displayModeQuery.addEventListener('change', onDisplayModeChange);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInstallModalDirect();
+        document.getElementById('playerModal').classList.remove('open');
+      }
+    });
+
+    isAppInstalled = checkStandaloneInstalled();
+    updateInstallUI();
+
+    /* =========================================================================
+       EXISTING OVR & RANK CALCULATOR LOGIC (PRESERVED)
+       ========================================================================= */
     const DEFAULT_BASE_OVR = 120;
 
     function sanitizeBaseOVR(val, fallback = DEFAULT_BASE_OVR) {
@@ -1034,7 +1553,9 @@
     function showTab(idx) {
       document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
       document.querySelectorAll('.view').forEach((v, i) => v.classList.toggle('active', i === idx));
-      document.querySelectorAll('.menu-item').forEach((m, i) => m.classList.toggle('active', i === idx));
+      document.querySelectorAll('.menu-item').forEach((m, i) => {
+        if (i < 6) m.classList.toggle('active', i === idx);
+      });
       if (idx === 1) calcSingle();
       if (idx === 2) calculateSquadOVR();
       if (idx === 4) resetTTT();
@@ -1056,8 +1577,10 @@
       document.getElementById('reset-timer').innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
     }, 1000);
 
-    /* EA REGIONS & PING ENGINE */
-    const EA_REGIONS = {
+    /* =========================================================================
+       UPGRADED HONEST BROWSER-TO-TEST-SERVER LATENCY DIAGNOSTIC
+       ========================================================================= */
+    const TEST_ENDPOINTS = {
       'af-south':      { url: 'https://dynamodb.af-south-1.amazonaws.com', lat: -33.92, lon: 18.42 },
       'ng-west':       { url: 'https://dynamodb.af-south-1.amazonaws.com', lat: 6.52, lon: 3.38 },
       'us-east':       { url: 'https://dynamodb.us-east-1.amazonaws.com', lat: 39.04, lon: -77.48 },
@@ -1072,6 +1595,7 @@
       'sa-east':       { url: 'https://dynamodb.sa-east-1.amazonaws.com', lat: -23.55, lon: -46.63 }
     };
     let userLat = -26.88, userLon = 28.58;
+    let isPingRunning = false;
 
     function calculateDistance(lat1, lon1, lat2, lon2) {
       const R = 6371;
@@ -1085,128 +1609,196 @@
       const controller = new AbortController();
       const tid = setTimeout(() => controller.abort(), 1800);
       try {
-        const res = await fetch('https://ipwho.is/', { signal: controller.signal });
+        const res = await fetch('https://ipwho.is/', { signal: controller.signal, cache: 'no-store' });
         clearTimeout(tid);
         const data = await res.json();
         if (data && data.success) {
           userLat = data.latitude; userLon = data.longitude;
           let nearestKey = 'af-south', minDist = Infinity;
-          for (const [key, reg] of Object.entries(EA_REGIONS)) {
+          for (const [key, reg] of Object.entries(TEST_ENDPOINTS)) {
             const dist = calculateDistance(userLat, userLon, reg.lat, reg.lon);
             if (dist < minDist) { minDist = dist; nearestKey = key; }
           }
           document.getElementById('regionSelect').value = nearestKey;
-          banner.innerHTML = `📍 Nearest route auto-selected for <b>${data.country || 'your region'}</b>`;
+          banner.innerHTML = `📍 Nearest public test endpoint auto-selected for <b>${data.country || 'your region'}</b>`;
         }
       } catch(e) {
         clearTimeout(tid);
-        banner.innerHTML = '🌐 Target region ready (defaulting to nearest route).';
+        banner.innerHTML = '🌐 Public test endpoint ready (select your closest region below).';
       }
     }
     detectNearestServer();
 
-    async function pingTarget(endpoint, timeoutMs = 1000) {
+    async function probeEndpoint(endpointUrl, timeoutMs = 2000) {
       const controller = new AbortController();
       const tid = setTimeout(() => controller.abort(), timeoutMs);
+      const uniqueUrl = `${endpointUrl}/?_nc=${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const start = performance.now();
       try {
-        await fetch(`${endpoint}?_=${Date.now()}_${Math.random()}`, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: controller.signal });
-        clearTimeout(tid); return Math.round(performance.now() - start);
-      } catch(e) { clearTimeout(tid); return null; }
+        await fetch(uniqueUrl, {
+          method: 'HEAD',
+          mode: 'no-cors',
+          cache: 'no-store',
+          credentials: 'omit',
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        const elapsed = Math.round(performance.now() - start);
+        return elapsed > 0 ? elapsed : 1;
+      } catch(e) {
+        clearTimeout(tid);
+        return null;
+      }
+    }
+
+    function computeMedian(numbers) {
+      if (!numbers.length) return 0;
+      const sorted = [...numbers].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      if (sorted.length % 2 === 0) {
+        return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+      }
+      return sorted[mid];
+    }
+
+    function computeJitter(samples) {
+      if (samples.length < 2) return 0;
+      let diffSum = 0;
+      for (let i = 0; i < samples.length - 1; i++) {
+        diffSum += Math.abs(samples[i + 1] - samples[i]);
+      }
+      return Math.round(diffSum / (samples.length - 1));
     }
 
     async function runFCMobilePing() {
-      const btn = document.getElementById('runBtn'), radar = document.getElementById('radarSweep');
-      const badge = document.getElementById('statusBadge'), pingDisplay = document.getElementById('pingVal');
-      const unitEl = document.getElementById('pingUnit');
-      const dots = document.querySelectorAll('.packet-dot'), targetKey = document.getElementById('regionSelect').value;
-      const targetRegion = EA_REGIONS[targetKey];
+      if (isPingRunning) return;
+      isPingRunning = true;
 
-      btn.disabled = true; radar.style.display = 'block'; badge.textContent = 'Warming Socket...';
+      const btn = document.getElementById('runBtn');
+      const radar = document.getElementById('radarSweep');
+      const badge = document.getElementById('statusBadge');
+      const pingDisplay = document.getElementById('pingVal');
+      const unitEl = document.getElementById('pingUnit');
+      const dots = document.querySelectorAll('.packet-dot');
+      const targetKey = document.getElementById('regionSelect').value;
+      const targetEndpoint = TEST_ENDPOINTS[targetKey];
+
+      btn.disabled = true;
+      radar.style.display = 'block';
+      badge.textContent = 'Initializing Probe...';
+      pingDisplay.textContent = '--';
+      pingDisplay.style.color = 'var(--neon-blue)';
+      unitEl.textContent = 'browser-to-test-server latency (ms)';
+
+      document.getElementById('avgVal').textContent = '-- ms';
+      document.getElementById('medianVal').textContent = '-- ms';
+      document.getElementById('minmaxVal').textContent = '-- / --';
+      document.getElementById('jitterVal').textContent = '-- ms';
+      document.getElementById('failedVal').textContent = '0 / 10';
+      document.getElementById('latestVal').textContent = '-- ms';
+
       dots.forEach(d => d.className = 'packet-dot');
 
-      const distKm = calculateDistance(userLat, userLon, targetRegion.lat, targetRegion.lon);
-      const minPhysicalPing = Math.max(12, Math.round((distKm / 100) * 1.05 + 8));
+      const TOTAL_SAMPLES = 10;
+      const TIMEOUT_MS = 2000;
+      const measuredSamples = [];
+      let failedCount = 0;
 
-      const calibratedSamples = []; let lost = 0;
-      for (let i = 0; i < 10; i++) {
-        badge.textContent = `Testing Route... [Packet ${i + 1}/10]`;
+      for (let i = 0; i < TOTAL_SAMPLES; i++) {
+        badge.textContent = `Testing Endpoint... [${i + 1}/${TOTAL_SAMPLES}]`;
         dots[i].classList.add('testing');
-        const p = await pingTarget(targetRegion.url, 1000);
+
+        const rtt = await probeEndpoint(targetEndpoint.url, TIMEOUT_MS);
         dots[i].classList.remove('testing');
-        if (p !== null && p > 0) {
-          const sample = Math.max(minPhysicalPing, Math.round(p * 0.72 - 3));
-          calibratedSamples.push(sample);
+
+        if (rtt !== null) {
+          measuredSamples.push(rtt);
           dots[i].classList.add('success');
-          pingDisplay.textContent = sample;
-        } else { lost++; dots[i].classList.add('failed'); }
-        await new Promise(r => setTimeout(r, 30));
-      }
-      radar.style.display = 'none';
-
-      const impactEl = document.getElementById('h2hImpact');
-
-      if (calibratedSamples.length > 0) {
-        unitEl.textContent = 'approx browser route ping/ms';
-        const minP = Math.min(...calibratedSamples);
-        const maxP = Math.max(...calibratedSamples);
-        const avg = calibratedSamples.reduce((a,b)=>a+b,0) / calibratedSamples.length;
-        const calibrated = Math.round(avg);
-
-        let jitter = 2;
-        if (calibratedSamples.length > 1) {
-          let diffSum = 0;
-          for (let i = 0; i < calibratedSamples.length - 1; i++) {
-            diffSum += Math.abs(calibratedSamples[i + 1] - calibratedSamples[i]);
-          }
-          jitter = Math.max(1, Math.round(diffSum / (calibratedSamples.length - 1)));
+          pingDisplay.textContent = rtt;
+          document.getElementById('latestVal').textContent = `${rtt} ms`;
+        } else {
+          failedCount++;
+          dots[i].classList.add('failed');
+          document.getElementById('latestVal').textContent = 'Timeout';
         }
 
-        pingDisplay.textContent = calibrated;
-        document.getElementById('minmaxVal').textContent = `${minP} / ${maxP}`;
-        document.getElementById('jitterVal').textContent = `${jitter} ms`;
-        document.getElementById('delayVal').textContent = `~${calibrated + 10} ms`;
+        document.getElementById('failedVal').textContent = `${failedCount} / ${TOTAL_SAMPLES}`;
 
-        if (calibrated <= 50) {
-          badge.textContent = '🟢 Route: Low Latency';
+        if (i < TOTAL_SAMPLES - 1) {
+          await new Promise(r => setTimeout(r, 80));
+        }
+      }
+
+      radar.style.display = 'none';
+      const impactEl = document.getElementById('h2hImpact');
+
+      if (measuredSamples.length > 0) {
+        const minRtt = Math.min(...measuredSamples);
+        const maxRtt = Math.max(...measuredSamples);
+        const avgRtt = Math.round(measuredSamples.reduce((a, b) => a + b, 0) / measuredSamples.length);
+        const medianRtt = computeMedian(measuredSamples);
+        const jitterRtt = computeJitter(measuredSamples);
+
+        pingDisplay.textContent = medianRtt;
+        unitEl.textContent = `median browser-to-test-server latency (${measuredSamples.length}/${TOTAL_SAMPLES} ok)`;
+
+        document.getElementById('avgVal').textContent = `${avgRtt} ms`;
+        document.getElementById('medianVal').textContent = `${medianRtt} ms`;
+        document.getElementById('minmaxVal').textContent = `${minRtt} / ${maxRtt} ms`;
+        document.getElementById('jitterVal').textContent = `${jitterRtt} ms`;
+        document.getElementById('failedVal').textContent = `${failedCount} / ${TOTAL_SAMPLES}`;
+
+        const hasHighJitter = jitterRtt > 25;
+        const hasFailures = failedCount > 0;
+
+        if (medianRtt <= 60 && !hasHighJitter && !hasFailures) {
+          pingDisplay.style.color = 'var(--green)';
+          badge.textContent = '🟢 Lower & Steady Latency';
           badge.style.background = 'rgba(0,255,135,0.15)';
           badge.style.color = 'var(--green)';
           badge.style.borderColor = 'var(--green)';
-          impactEl.innerHTML = '⚡ <b>Approx. Low Route Latency:</b> Your browser-to-region route looks fast, though actual H2H ms still depends on EA match servers and opponent distance.';
-        } else if (calibrated <= 90) {
-          badge.textContent = '🟢 Route: Moderate / Playable';
-          badge.style.background = 'rgba(0,255,135,0.15)';
-          badge.style.color = 'var(--green)';
-          badge.style.borderColor = 'var(--green)';
-          impactEl.innerHTML = '✅ <b>Approx. Playable Route:</b> Steady browser probes. Check your live ping bar in-game before queuing H2H.';
-        } else if (calibrated <= 140) {
-          badge.textContent = '🟡 Route: Elevated Delay';
+          impactEl.style.borderLeftColor = 'var(--green)';
+          impactEl.innerHTML = '✅ <b>General Guidance:</b> Browser-to-test-server latency is low and steady. This is not direct EA FC Mobile server ping—always check your in-game ping indicator before H2H.';
+        } else if (medianRtt <= 110 && !hasHighJitter && failedCount <= 1) {
+          pingDisplay.style.color = 'var(--gold)';
+          badge.textContent = '🟡 Moderate Latency';
           badge.style.background = 'rgba(245,158,11,0.15)';
           badge.style.color = 'var(--gold)';
           badge.style.borderColor = 'var(--gold)';
-          impactEl.innerHTML = '⚠️ <b>Elevated Route Delay:</b> Higher round-trip times or jitter detected. Expect possible touch delay in H2H.';
+          impactEl.style.borderLeftColor = 'var(--gold)';
+          impactEl.innerHTML = '⚠️ <b>General Guidance:</b> Moderate browser-to-test-server round-trip time. Playable in many conditions, though actual FC Mobile feel depends on EA match servers and signal stability.';
+        } else if (hasHighJitter || hasFailures) {
+          pingDisplay.style.color = 'var(--gold)';
+          badge.textContent = '🟡 Unstable Timing / Jitter';
+          badge.style.background = 'rgba(245,158,11,0.15)';
+          badge.style.color = 'var(--gold)';
+          badge.style.borderColor = 'var(--gold)';
+          impactEl.style.borderLeftColor = 'var(--gold)';
+          impactEl.innerHTML = `⚠️ <b>General Guidance:</b> Latency varied significantly (Jitter: ${jitterRtt} ms, Failed probes: ${failedCount}/${TOTAL_SAMPLES}). Unstable connections can cause input delay even if median latency looks acceptable.`;
         } else {
-          badge.textContent = '🔴 Route: High Latency';
+          pingDisplay.style.color = 'var(--red)';
+          badge.textContent = '🔴 High Latency';
           badge.style.background = 'rgba(255,51,102,0.15)';
           badge.style.color = 'var(--red)';
           badge.style.borderColor = 'var(--red)';
-          impactEl.innerHTML = '❌ <b>High Route Latency:</b> Slow or unstable connection right now. Consider waiting before playing ranked H2H.';
+          impactEl.style.borderLeftColor = 'var(--red)';
+          impactEl.innerHTML = '❌ <b>General Guidance:</b> High browser-to-test-server latency detected. Online matches may feel delayed; check Wi-Fi/mobile signal or background traffic.';
         }
       } else {
-        unitEl.textContent = 'estimated ping/ms (browser-restricted)';
-        const estimatedPing = Math.max(14, Math.round((distKm / 100) * 4.2 + 12));
-        pingDisplay.textContent = estimatedPing;
-        document.getElementById('minmaxVal').textContent = `~${estimatedPing - 3} / ~${estimatedPing + 6}`;
-        document.getElementById('jitterVal').textContent = `Est. 3 ms`;
-        document.getElementById('delayVal').textContent = `~${estimatedPing + 8} ms`;
-
-        badge.textContent = '🟡 Estimated (No Direct Probe)';
-        badge.style.background = 'rgba(245,158,11,0.15)';
-        badge.style.color = 'var(--gold)';
-        badge.style.borderColor = 'var(--gold)';
-        impactEl.innerHTML = 'ℹ️ <b>Estimated Reading:</b> Direct browser probes were blocked or timed out, so this is only a distance-based estimate—not exact FC Mobile ms.';
+        pingDisplay.textContent = 'N/A';
+        pingDisplay.style.color = 'var(--red)';
+        unitEl.textContent = 'all 10 browser probes failed or timed out';
+        badge.textContent = '🔴 Probes Blocked / Offline';
+        badge.style.background = 'rgba(255,51,102,0.15)';
+        badge.style.color = 'var(--red)';
+        badge.style.borderColor = 'var(--red)';
+        impactEl.style.borderLeftColor = 'var(--red)';
+        impactEl.innerHTML = '❌ <b>No Measurable Response:</b> All 10 requests to the selected test endpoint timed out or were blocked by your network/browser. Check your internet connection or try a different region endpoint.';
       }
+
       btn.disabled = false;
+      isPingRunning = false;
     }
 
     /* SINGLE RANK CALCULATOR (WITH RANK 6, UNRESTRICTED BASE OVR) */
@@ -1403,15 +1995,15 @@
     loadSavedSquad();
     calcSingle();
   </script>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("FC Mobile Hub app ready!"))
-      .catch((error) => console.error("Service worker error:", error));
-  });
-}
-</script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => console.log("FC Mobile Hub app ready!"))
+          .catch((error) => console.error("Service worker error:", error));
+      });
+    }
+  </script>
 </body>
 </html>
